@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     #app-header { padding-top: env(safe-area-inset-top, 0px); }
-    .mob-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .mob-nav { padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px); }
     html { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     body { overflow-x: clip; overflow-y: visible; touch-action: pan-y; overscroll-behavior-y: contain; }
     button, nav { user-select: none; -webkit-user-select: none; }
@@ -88,8 +88,8 @@
           class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-md ring-2 ring-emerald-400/50 shrink-0" />
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="font-bold text-sm sm:text-lg tracking-tight leading-none truncate">QuoteFlow Pro</h1>
-            <span id="plan-badge" class="text-[9px] sm:text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">Free</span>
+            <h1 class="font-extrabold text-[13px] sm:text-lg tracking-tight leading-none whitespace-nowrap">QuoteFlow Pro</h1>
+            <span id="plan-badge" class="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">Free</span>
           </div>
           <p class="hidden sm:block text-[11px] text-slate-400 mt-0.5 truncate">GST/VAT • Color PDF • Cloud Sync</p>
         </div>
@@ -606,34 +606,34 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-500 mb-2">Select Brand & PDF Color Theme</label>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            <button data-theme="emerald" class="theme-card p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left">
-              <span class="block w-5 h-5 rounded-full bg-emerald-500 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Emerald</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button data-theme="emerald" class="theme-card p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #0f172a, #10b981);"></span>
+              <span class="text-xs font-bold text-slate-900">Emerald Pro</span>
             </button>
-            <button data-theme="indigo" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-              <span class="block w-5 h-5 rounded-full bg-indigo-600 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Indigo</span>
+            <button data-theme="indigo" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #1e1b4b, #6366f1);"></span>
+              <span class="text-xs font-bold text-slate-900">Royal Indigo</span>
             </button>
-            <button data-theme="crimson" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-              <span class="block w-5 h-5 rounded-full bg-rose-600 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Crimson</span>
+            <button data-theme="violet" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #2e1065, #8b5cf6);"></span>
+              <span class="text-xs font-bold text-slate-900">Royal Violet</span>
             </button>
-            <button data-theme="amber" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-              <span class="block w-5 h-5 rounded-full bg-amber-500 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Gold</span>
+            <button data-theme="cobalt" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #0c1e3e, #3b82f6);"></span>
+              <span class="text-xs font-bold text-slate-900">Ocean Cobalt</span>
             </button>
-            <button data-theme="teal" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-              <span class="block w-5 h-5 rounded-full bg-teal-600 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Teal</span>
+            <button data-theme="crimson" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #450a0a, #e11d48);"></span>
+              <span class="text-xs font-bold text-slate-900">Crimson Exec</span>
             </button>
-            <button data-theme="violet" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-              <span class="block w-5 h-5 rounded-full bg-violet-600 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Violet</span>
+            <button data-theme="amber" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #27272a, #f59e0b);"></span>
+              <span class="text-xs font-bold text-slate-900">Luxury Gold</span>
             </button>
-            <button data-theme="cobalt" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
-              <span class="block w-5 h-5 rounded-full bg-blue-600 mb-1"></span>
-              <span class="text-xs font-bold text-slate-900">Cobalt</span>
+            <button data-theme="teal" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left shadow-sm">
+              <span class="block w-full h-3 rounded-md mb-1.5" style="background: linear-gradient(90deg, #134e4a, #14b8a6);"></span>
+              <span class="text-xs font-bold text-slate-900">Teal Ocean</span>
             </button>
           </div>
         </div>
@@ -1432,7 +1432,11 @@
       }
     }
 
+    let currentTab = 'builder';
+    let lastBackPress = 0;
+
     function switchTab(tabId) {
+      currentTab = tabId;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabId}`).classList.remove('hidden');
 
@@ -1954,6 +1958,50 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     renderLedger();
     renderCRMAndCatalog();
     safeIcons();
+
+    function handleAppBack() {
+      const proModal = document.getElementById('pro-modal');
+      if (proModal && !proModal.classList.contains('hidden')) {
+        proModal.classList.add('hidden');
+        proModal.classList.remove('flex');
+        return;
+      }
+      const welcomeModal = document.getElementById('welcome-modal');
+      if (welcomeModal && !welcomeModal.classList.contains('hidden')) {
+        welcomeModal.classList.add('hidden');
+        welcomeModal.classList.remove('flex');
+        return;
+      }
+      if (currentTab !== 'builder') {
+        switchTab('builder');
+        return;
+      }
+      const now = Date.now();
+      if (now - lastBackPress < 2200) {
+        try {
+          if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+            window.Capacitor.Plugins.App.exitApp();
+          }
+        } catch (e) {}
+      } else {
+        lastBackPress = now;
+        showToast('Press Back again to exit QuoteFlow Pro');
+      }
+    }
+
+    try {
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.addListener('backButton', handleAppBack);
+      }
+    } catch (e) {}
+
+    try {
+      history.pushState({ qf: 1 }, '');
+      window.addEventListener('popstate', () => {
+        history.pushState({ qf: 1 }, '');
+        handleAppBack();
+      });
+    } catch (e) {}
   </script>
 </body>
 </html>
