@@ -1959,7 +1959,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     renderCRMAndCatalog();
     safeIcons();
 
-    function handleAppBack() {
+    window.handleAppBack = function handleAppBack() {
       const proModal = document.getElementById('pro-modal');
       if (proModal && !proModal.classList.contains('hidden')) {
         proModal.classList.add('hidden');
@@ -1991,7 +1991,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
 
     try {
       if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-        window.Capacitor.Plugins.App.addListener('backButton', handleAppBack);
+        window.Capacitor.Plugins.App.addListener('backButton', window.handleAppBack);
       }
     } catch (e) {}
 
@@ -1999,7 +1999,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       history.pushState({ qf: 1 }, '');
       window.addEventListener('popstate', () => {
         history.pushState({ qf: 1 }, '');
-        handleAppBack();
+        window.handleAppBack();
       });
     } catch (e) {}
   </script>
