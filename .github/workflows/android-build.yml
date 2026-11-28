@@ -49,21 +49,27 @@ jobs:
           sed -i 's/targetSdkVersion = .*/targetSdkVersion = 35/' android/variables.gradle
           sed -i 's/minSdkVersion = .*/minSdkVersion = 24/' android/variables.gradle
 
-      - name: Build Debug APK
+      - name: Inbuilt Keystore Check or Auto-Generate
+        run: |
+          if [ ! -f release-key.jks ]; then
+            keytool -genkey -v \
+              -keystore release-key.jks \
+              -alias quoteflow \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass QuoteFlow2026 \
+              -keypass QuoteFlow2026 \
+              -dname "CN=QuoteFlow Pro, OU=Mobile, O=QuoteFlow, L=Ahmedabad, ST=Gujarat, C=IN"
+          fi
+
+      - name: Build Debug APK & Signed Release AAB
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Build Signed Release AAB (if release-key.jks exists)
-        if: hashFiles('release-key.jks') != ''
-        run: |
-          cd android
-          ./gradlew bundleRelease \
+          ./gradlew assembleDebug bundleRelease \
             -Pandroid.injected.signing.store.file=${{ github.workspace }}/release-key.jks \
-            -Pandroid.injected.signing.store.password=${{ secrets.KEYSTORE_PASSWORD }} \
-            -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS }} \
-            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD }}
+            -Pandroid.injected.signing.store.password=${{ secrets.KEYSTORE_PASSWORD || 'QuoteFlow2026' }} \
+            -Pandroid.injected.signing.key.alias=${{ secrets.KEY_ALIAS || 'quoteflow' }} \
+            -Pandroid.injected.signing.key.password=${{ secrets.KEY_PASSWORD || 'QuoteFlow2026' }}
 
       - uses: actions/upload-artifact@v4
         with:
@@ -71,7 +77,11 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - uses: actions/upload-artifact@v4
-        if: hashFiles('android/app/build/outputs/bundle/release/app-release.aab') != ''
         with:
           name: QuoteFlowPro-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QuoteFlowPro-keystore-backup
+          path: release-key.jks
