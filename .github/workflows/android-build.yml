@@ -23,14 +23,49 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
-      - name: Apply Universal Safe-Area Fix (All Android Brands & Versions)
+      - name: Apply Native Back-Button & Safe-Area Fix in MainActivity.java
         run: |
           python3 - << 'PY'
-          p = "android/app/src/main/res/values/styles.xml"
-          s = open(p).read()
-          if "windowOptOutEdgeToEdgeEnforcement" not in s:
-              s = s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n    </style>', 1)
-              open(p, "w").write(s)
+          import glob, os
+          # 1. Patch styles.xml
+          st = "android/app/src/main/res/values/styles.xml"
+          if os.path.exists(st):
+              s = open(st).read()
+              if "windowOptOutEdgeToEdgeEnforcement" not in s:
+                  s = s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n    <item name="android:fitsSystemWindows">true</item>\n    </style>', 1)
+                  open(st, "w").write(s)
+
+          # 2. Patch activity_main.xml
+          lay = "android/app/src/main/res/layout/activity_main.xml"
+          if os.path.exists(lay):
+              lx = open(lay).read()
+              if "fitsSystemWindows" not in lx:
+                  lx = lx.replace('android:layout_height="match_parent"', 'android:layout_height="match_parent"\n    android:fitsSystemWindows="true"', 1)
+                  open(lay, "w").write(lx)
+
+          # 3. Patch MainActivity.java with OnBackPressedCallback + WindowCompat
+          for ma in glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True):
+              txt = open(ma).read()
+              if "OnBackPressedCallback" not in txt:
+                  addition = """
+    @Override
+    public void onCreate(android.os.Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (getBridge() != null) {
+                    getBridge().eval("if(window.handleAppBack){window.handleAppBack();}", null);
+                }
+            }
+        });
+    }
+}"""
+                  idx = txt.rfind("}")
+                  txt = txt[:idx] + addition
+                  open(ma, "w").write(txt)
+                  print("Patched", ma)
           PY
 
       - name: Apply Custom 3D App Launcher Icon
