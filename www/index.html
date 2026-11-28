@@ -712,6 +712,7 @@
       teal:    { primary: '#134e4a', accent: '#0d9488', gradEnd: '#115e59', softBg: '#f0fdfa', softText: '#115e59' }
     };
 
+    function safeIcons() { try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {} }
     const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
     const state = {
@@ -886,7 +887,7 @@
         `;
         container.appendChild(row);
       });
-      lucide.createIcons();
+      safeIcons();
     }
 
     function calculateTotals() {
@@ -1119,7 +1120,7 @@
         `;
         list.appendChild(card);
       });
-      lucide.createIcons();
+      safeIcons();
     }
 
     function renderCRMAndCatalog() {
@@ -1158,7 +1159,7 @@
         `;
         catList.appendChild(el);
       });
-      lucide.createIcons();
+      safeIcons();
     }
 
     function renderAnalytics() {
@@ -1182,7 +1183,7 @@
       const ctx = document.getElementById('cashflow-chart').getContext('2d');
       if (chartInstance) chartInstance.destroy();
       const th = THEMES[state.theme] || THEMES.emerald;
-      chartInstance = new Chart(ctx, {
+      try { if (typeof Chart !== 'undefined') { chartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: ['Collected (Paid)', 'Pending Balance', 'Open Quotes', 'Est. Net Profit'],
@@ -1194,7 +1195,7 @@
           }]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      });
+      }); } } catch (e) {}
     }
 
     function downloadPngReceipt() {
@@ -1485,7 +1486,7 @@
       const upiLine = state.profile.upi ? `%0AUPI: ${state.profile.upi}` : '';
       const msg = `Hello ${client},%0AHere is your *${prefix} #${state.docType === 'quote' ? 'QT' : 'INV'}-${state.docNum}* from *${state.profile.name}*:%0A${itemLines}%0A*Total: ${fmt(totals.grandTotal)}*${balLine}%0ADue: ${document.getElementById('doc-due').value}${upiLine}`;
       const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
-      window.open(url, '_blank');
+      const w = window.open(url, '_blank'); if (!w) window.location.href = url;
     });
 
     // Ledger Actions
@@ -1542,7 +1543,7 @@
         if (rec) {
           const msg = buildReminderMessage(rec);
           const phone = (rec.phone || '').replace(/[^0-9]/g, '');
-          window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+          const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`; const w = window.open(waUrl, '_blank'); if (!w) window.location.href = waUrl;
           showToast('Opening WhatsApp reminder...');
         }
       }
@@ -1785,7 +1786,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       const splash = document.getElementById('splash-screen');
       if (splash) {
         splash.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => splash.remove(), 500);
+        setTimeout(() => { splash.style.display = 'none'; try { splash.remove(); } catch(e){} }, 450);
       }
       try {
         if (!localStorage.getItem('quoteflow_welcomed_v1')) {
@@ -1831,7 +1832,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     updatePreview();
     renderLedger();
     renderCRMAndCatalog();
-    lucide.createIcons();
+    safeIcons();
   </script>
 </body>
 </html>
