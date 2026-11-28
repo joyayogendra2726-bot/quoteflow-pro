@@ -23,40 +23,58 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
-      - name: Apply Native Back-Button & Safe-Area Fix in MainActivity.java
+      - name: Apply Native Back-Button & WindowInsets Safe-Area Fix
         run: |
           python3 - << 'PY'
           import glob, os
-          st = "android/app/src/main/res/values/styles.xml"
-          if os.path.exists(st):
-              s = open(st).read()
-              if "windowOptOutEdgeToEdgeEnforcement" not in s:
-                  s = s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n    <item name="android:fitsSystemWindows">true</item>\n    </style>', 1)
-                  open(st, "w").write(s)
 
-          lay = "android/app/src/main/res/layout/activity_main.xml"
-          if os.path.exists(lay):
-              lx = open(lay).read()
-              if "fitsSystemWindows" not in lx:
-                  lx = lx.replace('android:layout_height="match_parent"', 'android:layout_height="match_parent"\n    android:fitsSystemWindows="true"', 1)
-                  open(lay, "w").write(lx)
+          # 1. Disable Android 15 predictive back kill in AndroidManifest.xml + add RECORD_AUDIO
+          mf = "android/app/src/main/AndroidManifest.xml"
+          if os.path.exists(mf):
+              txt = open(mf).read()
+              perm = '<uses-permission android:name="android.permission.RECORD_AUDIO" />'
+              if perm not in txt:
+                  txt = txt.replace('<application', perm + '\n    <application', 1)
+              if 'enableOnBackInvokedCallback' not in txt:
+                  txt = txt.replace('<application', '<application\n        android:enableOnBackInvokedCallback="false"', 1)
+              open(mf, "w").write(txt)
 
+          # 2. Patch MainActivity.java with WindowInsets padding (fixes bottom 3-button overlap on ALL phones) + OnBackPressedCallback
           for ma in glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True):
               txt = open(ma).read()
-              if "OnBackPressedCallback" not in txt:
+              if "setOnApplyWindowInsetsListener" not in txt:
                   addition = (
-                      "\n    @Override\n"
+                      "\n    private boolean backCallbackRegistered = false;\n\n"
+                      "    @Override\n"
                       "    public void onCreate(android.os.Bundle savedInstanceState) {\n"
                       "        super.onCreate(savedInstanceState);\n"
-                      "        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);\n"
-                      "        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {\n"
-                      "            @Override\n"
-                      "            public void handleOnBackPressed() {\n"
-                      "                if (getBridge() != null) {\n"
-                      "                    getBridge().eval(\"if(window.handleAppBack){window.handleAppBack();}\", null);\n"
-                      "                }\n"
+                      "        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(\n"
+                      "            findViewById(android.R.id.content),\n"
+                      "            (v, windowInsets) -> {\n"
+                      "                androidx.core.graphics.Insets insets = windowInsets.getInsets(\n"
+                      "                    androidx.core.view.WindowInsetsCompat.Type.systemBars() | androidx.core.view.WindowInsetsCompat.Type.ime()\n"
+                      "                );\n"
+                      "                v.setPadding(insets.left, insets.top, insets.right, insets.bottom);\n"
+                      "                return androidx.core.view.WindowInsetsCompat.CONSUMED;\n"
                       "            }\n"
-                      "        });\n"
+                      "        );\n"
+                      "    }\n\n"
+                      "    @Override\n"
+                      "    public void onStart() {\n"
+                      "        super.onStart();\n"
+                      "        if (!backCallbackRegistered) {\n"
+                      "            backCallbackRegistered = true;\n"
+                      "            getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {\n"
+                      "                @Override\n"
+                      "                public void handleOnBackPressed() {\n"
+                      "                    runOnUiThread(() -> {\n"
+                      "                        if (getBridge() != null && getBridge().getWebView() != null) {\n"
+                      "                            getBridge().getWebView().evaluateJavascript(\"if(window.handleAppBack){window.handleAppBack();}\", null);\n"
+                      "                        }\n"
+                      "                    });\n"
+                      "                }\n"
+                      "            });\n"
+                      "        }\n"
                       "    }\n"
                       "}\n"
                   )
@@ -75,17 +93,6 @@ jobs:
             cp assets/icon-512.png "$dir/ic_launcher.png"
             cp assets/icon-512.png "$dir/ic_launcher_round.png"
           done
-
-      - name: Add Microphone Permission for Voice-to-Quote
-        run: |
-          python3 - << 'PY2'
-          m = "android/app/src/main/AndroidManifest.xml"
-          txt = open(m).read()
-          perm = '<uses-permission android:name="android.permission.RECORD_AUDIO" />'
-          if perm not in txt:
-              txt = txt.replace('<application', perm + '\n    <application', 1)
-              open(m, "w").write(txt)
-          PY2
 
       - name: Enforce Android SDK 35 (Play Store Requirement)
         run: |
