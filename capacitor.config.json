@@ -1,0 +1,8 @@
+{
+  "appId": "com.quoteflow.pro",
+  "appName": "QuoteFlow Pro",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
