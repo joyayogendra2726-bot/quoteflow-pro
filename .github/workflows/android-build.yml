@@ -35,12 +35,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Build Signed Release AAB (if keystore exists)
-        if: ${{ hashFiles('release-key.jks') != '' || secrets.KEYSTORE_BASE64 != '' }}
+      - name: Build Signed Release AAB (if release-key.jks exists)
+        if: hashFiles('release-key.jks') != ''
         run: |
-          if [ ! -f release-key.jks ] && [ -n "${{ secrets.KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > release-key.jks
-          fi
           cd android
           ./gradlew bundleRelease \
             -Pandroid.injected.signing.store.file=${{ github.workspace }}/release-key.jks \
@@ -54,7 +51,7 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - uses: actions/upload-artifact@v4
-        if: ${{ hashFiles('android/app/build/outputs/bundle/release/app-release.aab') != '' }}
+        if: hashFiles('android/app/build/outputs/bundle/release/app-release.aab') != ''
         with:
           name: QuoteFlowPro-release-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
