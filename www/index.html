@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="overflow-x-hidden">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -13,7 +13,9 @@
   <style>
     #app-header { padding-top: env(safe-area-inset-top, 0px); }
     .mob-nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    html, body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; overflow-x: hidden; max-width: 100%; overscroll-behavior-y: contain; user-select: none; -webkit-user-select: none; }
+    html { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    body { overflow-x: clip; overflow-y: visible; touch-action: pan-y; overscroll-behavior-y: contain; }
+    button, nav { user-select: none; -webkit-user-select: none; }
     input, textarea, select { user-select: text; -webkit-user-select: text; }
     @keyframes tabIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .tab-panel:not(.hidden) { animation: tabIn 0.22s ease-out; }
@@ -141,7 +143,7 @@
     <section id="tab-builder" class="tab-panel space-y-4">
 
       <!-- Voice / Smart Text Bar -->
-      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white rounded-2xl p-3.5 sm:p-5 shadow-md border border-slate-800">
+      <div id="hero-parser-card" class="text-white rounded-2xl p-3.5 sm:p-5 shadow-lg border border-white/10" style="background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);">
         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
@@ -155,15 +157,19 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1 min-w-0">
             <input id="smart-input" type="text" placeholder="200 HDPE Bottles @ 48 + 18% GST for Apex Pharma"
-              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl pl-3.5 pr-11 py-2.5 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
-            <button id="btn-voice" title="Speak Quote"
-              class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition">
-              <i data-lucide="mic" class="w-4 h-4"></i>
+              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div class="grid grid-cols-2 sm:flex gap-2 shrink-0">
+            <button id="btn-voice" type="button" title="Speak Quote"
+              class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-3.5 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <span>Voice</span>
+            </button>
+            <button id="btn-parse" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>Auto-Fill</span>
             </button>
           </div>
-          <button id="btn-parse" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
-            <i data-lucide="wand-2" class="w-4 h-4"></i> Auto-Fill
-          </button>
         </div>
 
         <div class="flex flex-wrap gap-1.5 mt-2.5">
@@ -196,6 +202,8 @@
               <div id="quick-theme-dots" class="flex items-center gap-1.5">
                 <button data-theme="emerald" title="Midnight Emerald" class="theme-dot w-5 h-5 rounded-full bg-emerald-500 ring-2 ring-offset-1 ring-slate-900"></button>
                 <button data-theme="indigo" title="Royal Indigo" class="theme-dot w-5 h-5 rounded-full bg-indigo-600"></button>
+                <button data-theme="violet" title="Royal Violet" class="theme-dot w-5 h-5 rounded-full bg-violet-600"></button>
+                <button data-theme="cobalt" title="Ocean Cobalt" class="theme-dot w-5 h-5 rounded-full bg-blue-600"></button>
                 <button data-theme="crimson" title="Crimson Executive" class="theme-dot w-5 h-5 rounded-full bg-rose-600"></button>
                 <button data-theme="amber" title="Amber Gold" class="theme-dot w-5 h-5 rounded-full bg-amber-500"></button>
                 <button data-theme="teal" title="Teal Ocean" class="theme-dot w-5 h-5 rounded-full bg-teal-600"></button>
@@ -619,6 +627,14 @@
               <span class="block w-5 h-5 rounded-full bg-teal-600 mb-1"></span>
               <span class="text-xs font-bold text-slate-900">Teal</span>
             </button>
+            <button data-theme="violet" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+              <span class="block w-5 h-5 rounded-full bg-violet-600 mb-1"></span>
+              <span class="text-xs font-bold text-slate-900">Violet</span>
+            </button>
+            <button data-theme="cobalt" class="theme-card p-2.5 rounded-xl border border-slate-200 bg-white text-left">
+              <span class="block w-5 h-5 rounded-full bg-blue-600 mb-1"></span>
+              <span class="text-xs font-bold text-slate-900">Cobalt</span>
+            </button>
           </div>
         </div>
 
@@ -707,9 +723,11 @@
     const THEMES = {
       emerald: { primary: '#0f172a', accent: '#10b981', gradEnd: '#065f46', softBg: '#ecfdf5', softText: '#065f46' },
       indigo:  { primary: '#1e1b4b', accent: '#6366f1', gradEnd: '#4338ca', softBg: '#eef2ff', softText: '#3730a3' },
+      violet:  { primary: '#2e1065', accent: '#8b5cf6', gradEnd: '#6d28d9', softBg: '#f5f3ff', softText: '#5b21b6' },
+      cobalt:  { primary: '#0c1e3e', accent: '#3b82f6', gradEnd: '#1d4ed8', softBg: '#eff6ff', softText: '#1e40af' },
       crimson: { primary: '#450a0a', accent: '#e11d48', gradEnd: '#9f1239', softBg: '#fff1f2', softText: '#9f1239' },
-      amber:   { primary: '#27272a', accent: '#d97706', gradEnd: '#92400e', softBg: '#fffbeb', softText: '#92400e' },
-      teal:    { primary: '#134e4a', accent: '#0d9488', gradEnd: '#115e59', softBg: '#f0fdfa', softText: '#115e59' }
+      amber:   { primary: '#27272a', accent: '#f59e0b', gradEnd: '#b45309', softBg: '#fffbeb', softText: '#92400e' },
+      teal:    { primary: '#134e4a', accent: '#14b8a6', gradEnd: '#0f766e', softBg: '#f0fdfa', softText: '#115e59' }
     };
 
     function safeIcons() { try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {} }
@@ -805,7 +823,10 @@
 
     function applyTheme() {
       const th = THEMES[state.theme] || THEMES.emerald;
-      document.getElementById('pdf-banner').style.background = `linear-gradient(135deg, ${th.primary} 0%, ${th.gradEnd} 100%)`;
+      const grad = `linear-gradient(135deg, ${th.primary} 0%, ${th.gradEnd} 100%)`;
+      document.getElementById('app-header').style.background = grad;
+      document.getElementById('hero-parser-card').style.background = grad;
+      document.getElementById('pdf-banner').style.background = grad;
       document.getElementById('pdf-client-box').style.borderColor = th.accent;
       document.getElementById('pdf-table-head').style.backgroundColor = th.primary;
       document.getElementById('pdf-total-box').style.backgroundColor = th.softBg;
@@ -1198,12 +1219,12 @@
       }); } } catch (e) {}
     }
 
-    function downloadPngReceipt() {
+    function renderInvoiceCanvas() {
       const totals = calculateTotals();
       const th = THEMES[state.theme] || THEMES.emerald;
       const canvas = document.createElement('canvas');
       canvas.width = 900;
-      canvas.height = 760 + state.items.length * 42;
+      canvas.height = 780 + state.items.length * 42;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#ffffff';
@@ -1221,38 +1242,43 @@
       }
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 28px Inter, sans-serif';
+      ctx.font = 'bold 28px sans-serif';
       ctx.fillText(state.profile.name, 132, 60);
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '15px Inter, sans-serif';
+      ctx.font = '15px sans-serif';
       ctx.fillText(state.profile.sub, 132, 92);
 
       const prefix = state.docType === 'quote' ? 'QUOTATION' : 'TAX INVOICE';
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.font = 'bold 22px sans-serif';
       ctx.fillText(prefix, 660, 55);
       ctx.font = '16px monospace';
       ctx.fillText(`#${state.docType === 'quote' ? 'QT' : 'INV'}-${state.docNum}`, 660, 88);
 
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 20px Inter, sans-serif';
-      ctx.fillText(`To: ${document.getElementById('client-name').value}`, 40, 180);
-      ctx.fillStyle = '#64748b';
-      ctx.font = '15px Inter, sans-serif';
-      ctx.fillText(`Date: ${document.getElementById('doc-date').value}   |   Due: ${document.getElementById('doc-due').value}`, 40, 210);
+      ctx.fillStyle = th.softBg;
+      ctx.fillRect(40, 150, 820, 74);
+      ctx.fillStyle = th.accent;
+      ctx.fillRect(40, 150, 8, 74);
 
-      let y = 265;
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`To: ${document.getElementById('client-name').value}`, 64, 182);
+      ctx.fillStyle = '#475569';
+      ctx.font = '15px sans-serif';
+      ctx.fillText(`Date: ${document.getElementById('doc-date').value}   |   Due: ${document.getElementById('doc-due').value}`, 64, 208);
+
+      let y = 270;
       ctx.fillStyle = th.primary;
       ctx.fillRect(40, y - 28, 820, 38);
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.font = 'bold 15px sans-serif';
       ctx.fillText('Item', 55, y - 3);
       ctx.fillText('Qty', 480, y - 3);
       ctx.fillText('Rate', 590, y - 3);
       ctx.fillText('Amount', 730, y - 3);
 
       y += 32;
-      ctx.font = '16px Inter, sans-serif';
+      ctx.font = '16px sans-serif';
       state.items.forEach(it => {
         ctx.fillStyle = '#0f172a';
         ctx.fillText(String(it.name).slice(0, 36), 55, y);
@@ -1268,7 +1294,7 @@
       y += 38;
 
       ctx.fillStyle = '#475569';
-      ctx.font = '17px Inter, sans-serif';
+      ctx.font = '17px sans-serif';
       ctx.fillText(`Subtotal: ${fmt(totals.subtotal)}`, 540, y); y += 28;
       if (totals.discAmt > 0) { ctx.fillText(`Discount: -${fmt(totals.discAmt)}`, 540, y); y += 28; }
       if (totals.shipping > 0) { ctx.fillText(`Shipping: ${fmt(totals.shipping)}`, 540, y); y += 28; }
@@ -1282,20 +1308,100 @@
       ctx.fillStyle = th.softBg;
       ctx.fillRect(520, y - 30, 340, 44);
       ctx.fillStyle = th.softText;
-      ctx.font = 'bold 23px Inter, sans-serif';
+      ctx.font = 'bold 23px sans-serif';
       ctx.fillText(`Total: ${fmt(totals.grandTotal)}`, 535, y);
       if (totals.advance > 0) {
         y += 42;
         ctx.fillStyle = '#be123c';
-        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.font = 'bold 18px sans-serif';
         ctx.fillText(`Balance Due: ${fmt(totals.balanceDue)}`, 535, y);
       }
 
-      const link = document.createElement('a');
-      link.download = `${state.docType}-${state.docNum}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Color-coded PNG Invoice downloaded!');
+      ctx.fillStyle = '#64748b';
+      ctx.font = '13px sans-serif';
+      ctx.fillText(`Payment: UPI ${state.profile.upi || '-'} | ${document.getElementById('doc-notes').value.slice(0, 65)}`, 40, canvas.height - 32);
+      return canvas;
+    }
+
+    function buildColoredPdfBlob(canvas) {
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const binStr = atob(dataUrl.split(',')[1]);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+      const w = canvas.width, h = canvas.height;
+      const pw = 595, ph = Math.round((595 * h) / w);
+      const enc = new TextEncoder();
+      const parts = [];
+      const offsets = [];
+      let len = 0;
+      const pushStr = (str) => { const b = enc.encode(str); parts.push(b); len += b.length; };
+      const pushBytes = (b) => { parts.push(b); len += b.length; };
+
+      pushStr('%PDF-1.4\n');
+      offsets.push(len); pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      offsets.push(len); pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+      offsets.push(len); pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+      offsets.push(len); pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+      pushBytes(imgBytes);
+      pushStr('\nendstream\nendobj\n');
+      const content = `q\n${pw} 0 0 ${ph} 0 0 cm\n/Im0 Do\nQ\n`;
+      offsets.push(len); pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
+      const xrefPos = len;
+      pushStr(`xref\n0 6\n0000000000 65535 f \n`);
+      offsets.forEach(o => pushStr(String(o).padStart(10, '0') + ' 00000 n \n'));
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+      return new Blob(parts, { type: 'application/pdf' });
+    }
+
+    async function shareOrDownloadFile(blob, filename, shareTitle, shareText) {
+      try {
+        const file = new File([blob], filename, { type: blob.type });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: shareTitle, text: shareText, files: [file] });
+          showToast('Shared ' + filename + '!');
+          return true;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return false;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast('Saved ' + filename + '!');
+      return false;
+    }
+
+    async function downloadPngReceipt() {
+      const canvas = renderInvoiceCanvas();
+      canvas.toBlob(async (blob) => {
+        if (blob) await shareOrDownloadFile(blob, `${state.docType}-${state.docNum}.png`, 'QuoteFlow Pro Invoice', 'Colored Invoice Image');
+      }, 'image/png');
+    }
+
+    async function shareColoredPdf(openWhatsAppFallback = false) {
+      const canvas = renderInvoiceCanvas();
+      const pdfBlob = buildColoredPdfBlob(canvas);
+      const code = `${state.docType === 'quote' ? 'QT' : 'INV'}-${state.docNum}`;
+      const client = document.getElementById('client-name').value || 'Customer';
+      const totals = calculateTotals();
+      const shared = await shareOrDownloadFile(
+        pdfBlob,
+        `QuoteFlow-${code}.pdf`,
+        `${code} - ${state.profile.name}`,
+        `Hello ${client}, please find your colored ${state.docType === 'quote' ? 'Quotation' : 'Tax Invoice'} #${code} for ${fmt(totals.grandTotal)}.`
+      );
+      if (!shared && openWhatsAppFallback) {
+        const phone = (document.getElementById('client-phone').value || '').replace(/[^0-9]/g, '');
+        const msg = `Hello ${client}, here is your *${code}* from *${state.profile.name}* for *${fmt(totals.grandTotal)}*.`;
+        const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        const w = window.open(url, '_blank'); if (!w) window.location.href = url;
+      }
     }
 
     function switchTab(tabId) {
@@ -1474,20 +1580,9 @@
     });
 
     document.getElementById('btn-download-png').addEventListener('click', downloadPngReceipt);
-    document.getElementById('btn-print-pdf').addEventListener('click', () => window.print());
+    document.getElementById('btn-print-pdf').addEventListener('click', () => shareColoredPdf(false));
 
-    document.getElementById('btn-whatsapp').addEventListener('click', () => {
-      const totals = calculateTotals();
-      const client = document.getElementById('client-name').value || 'Customer';
-      const phone = (document.getElementById('client-phone').value || '').replace(/[^0-9]/g, '');
-      const prefix = state.docType === 'quote' ? 'Quotation' : 'Tax Invoice';
-      const itemLines = state.items.map(i => `• ${i.name} (${i.qty} x ${fmt(i.rate)})`).join('%0A');
-      const balLine = totals.advance > 0 ? `%0AAdvance: ${fmt(totals.advance)}%0A*Balance Due: ${fmt(totals.balanceDue)}*` : '';
-      const upiLine = state.profile.upi ? `%0AUPI: ${state.profile.upi}` : '';
-      const msg = `Hello ${client},%0AHere is your *${prefix} #${state.docType === 'quote' ? 'QT' : 'INV'}-${state.docNum}* from *${state.profile.name}*:%0A${itemLines}%0A*Total: ${fmt(totals.grandTotal)}*${balLine}%0ADue: ${document.getElementById('doc-due').value}${upiLine}`;
-      const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
-      const w = window.open(url, '_blank'); if (!w) window.location.href = url;
-    });
+    document.getElementById('btn-whatsapp').addEventListener('click', () => shareColoredPdf(true));
 
     // Ledger Actions
     document.getElementById('filter-status').addEventListener('change', renderLedger);
@@ -1651,12 +1746,9 @@
       document.getElementById('last-sync-badge').textContent = 'Restored: ' + state.lastSync;
     }
 
-    document.getElementById('btn-export-json').addEventListener('click', () => {
+    document.getElementById('btn-export-json').addEventListener('click', async () => {
       const blob = new Blob([JSON.stringify(getFullBackupPayload(), null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `quoteflow-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
+      await shareOrDownloadFile(blob, `quoteflow-backup-${new Date().toISOString().slice(0, 10)}.json`, 'QuoteFlow Pro Backup', 'Save this backup file to Google Drive or WhatsApp.');
       state.lastSync = new Date().toLocaleString();
       saveStorage();
       document.getElementById('last-sync-badge').textContent = 'Backed up: ' + state.lastSync;
