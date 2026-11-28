@@ -23,6 +23,26 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
+      - name: Apply Universal Safe-Area Fix (All Android Brands & Versions)
+        run: |
+          python3 - << 'PY'
+          p = "android/app/src/main/res/values/styles.xml"
+          s = open(p).read()
+          if "windowOptOutEdgeToEdgeEnforcement" not in s:
+              s = s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n    </style>', 1)
+              open(p, "w").write(s)
+          PY
+
+      - name: Apply Custom 3D App Launcher Icon
+        if: hashFiles('assets/icon-512.png') != ''
+        run: |
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+            mkdir -p "$dir"
+            cp assets/icon-512.png "$dir/ic_launcher.png"
+            cp assets/icon-512.png "$dir/ic_launcher_round.png"
+          done
+
       - name: Enforce Android SDK 35 (Play Store Requirement)
         run: |
           sed -i 's/compileSdkVersion = .*/compileSdkVersion = 35/' android/variables.gradle
