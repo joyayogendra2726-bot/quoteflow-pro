@@ -27,7 +27,6 @@ jobs:
         run: |
           python3 - << 'PY'
           import glob, os
-          # 1. Patch styles.xml
           st = "android/app/src/main/res/values/styles.xml"
           if os.path.exists(st):
               s = open(st).read()
@@ -35,7 +34,6 @@ jobs:
                   s = s.replace('</style>', '    <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>\n    <item name="android:fitsSystemWindows">true</item>\n    </style>', 1)
                   open(st, "w").write(s)
 
-          # 2. Patch activity_main.xml
           lay = "android/app/src/main/res/layout/activity_main.xml"
           if os.path.exists(lay):
               lx = open(lay).read()
@@ -43,25 +41,25 @@ jobs:
                   lx = lx.replace('android:layout_height="match_parent"', 'android:layout_height="match_parent"\n    android:fitsSystemWindows="true"', 1)
                   open(lay, "w").write(lx)
 
-          # 3. Patch MainActivity.java with OnBackPressedCallback + WindowCompat
           for ma in glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True):
               txt = open(ma).read()
               if "OnBackPressedCallback" not in txt:
-                  addition = """
-    @Override
-    public void onCreate(android.os.Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
-        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
-            @Override
-            public void handleOnBackPressed() {
-                if (getBridge() != null) {
-                    getBridge().eval("if(window.handleAppBack){window.handleAppBack();}", null);
-                }
-            }
-        });
-    }
-}"""
+                  addition = (
+                      "\n    @Override\n"
+                      "    public void onCreate(android.os.Bundle savedInstanceState) {\n"
+                      "        super.onCreate(savedInstanceState);\n"
+                      "        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);\n"
+                      "        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {\n"
+                      "            @Override\n"
+                      "            public void handleOnBackPressed() {\n"
+                      "                if (getBridge() != null) {\n"
+                      "                    getBridge().eval(\"if(window.handleAppBack){window.handleAppBack();}\", null);\n"
+                      "                }\n"
+                      "            }\n"
+                      "        });\n"
+                      "    }\n"
+                      "}\n"
+                  )
                   idx = txt.rfind("}")
                   txt = txt[:idx] + addition
                   open(ma, "w").write(txt)
