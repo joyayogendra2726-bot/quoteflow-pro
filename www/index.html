@@ -6,6 +6,7 @@
   <title>QuoteFlow Pro — 3D Branded Quote, Color PDF, WhatsApp & Cloud Sync</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -158,8 +159,11 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg> Ledger & WhatsApp
       <span id="pending-count-pill" class="bg-rose-100 text-rose-700 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
     </button>
+    <button data-tab="stock" class="nav-tab bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 transition flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Add Stock &amp; PDF
+    </button>
     <button data-tab="catalog" class="nav-tab bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 transition flex items-center gap-2">
-      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Clients & Catalog
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> CRM &amp; Staff
     </button>
     <button data-tab="analytics" class="nav-tab bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 transition flex items-center gap-2">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Profit & Cashflow
@@ -519,6 +523,86 @@
       </div>
     </section>
 
+    <!-- DEDICATED STOCK & PURCHASE PDF TAB -->
+    <section id="tab-stock" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <p class="text-[10px] sm:text-xs font-semibold text-slate-500">Total Products</p>
+          <p id="stk-kpi-skus" class="text-lg sm:text-xl font-extrabold mt-0.5">0</p>
+        </div>
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <p class="text-[10px] sm:text-xs font-semibold text-slate-500">Stock Value</p>
+          <p id="stk-kpi-val" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-0.5 break-words">₹0</p>
+        </div>
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-sm">
+          <p class="text-[10px] sm:text-xs font-semibold text-slate-500">Low Stock (&le;10)</p>
+          <p id="stk-kpi-low" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-0.5">0</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Manual Stock Entry -->
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <h2 class="text-base font-bold">Manual Stock Entry (Purchase / New Item)</h2>
+          <p class="text-xs text-slate-500">Add stock to an existing product or create a brand-new item in one tap.</p>
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Select Existing Product (or leave blank for new)</label>
+              <select id="stk-existing-sel" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-slate-50">
+                <option value="">-- New Product --</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="stk-name" type="text" placeholder="Product Name" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Add Qty</label>
+                <input id="stk-qty" type="number" min="1" placeholder="e.g. 100" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Purchase Cost</label>
+                <input id="stk-cost" type="number" min="0" step="any" placeholder="e.g. 30" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div class="col-span-2">
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Selling Rate</label>
+                <input id="stk-rate" type="number" min="0" step="any" placeholder="e.g. 45" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+            </div>
+            <button id="btn-stk-manual-add" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
+              + Add Stock Manually
+            </button>
+          </div>
+        </div>
+
+        <!-- Auto Purchase PDF Reader -->
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">Auto Purchase PDF Reader</h2>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Auto-Extract</span>
+          </div>
+          <p class="text-xs text-slate-500">Upload a supplier purchase bill (<code>.pdf</code>, <code>.txt</code>, or <code>.csv</code>). The app reads items, quantities &amp; rates automatically.</p>
+          <label class="flex flex-col items-center justify-center border-2 border-dashed border-indigo-300 bg-indigo-50/50 hover:bg-indigo-50 rounded-xl p-4 cursor-pointer transition text-center">
+            <span class="text-xs font-bold text-indigo-700">Tap to Upload Supplier Bill (.pdf / .csv / .txt)</span>
+            <span class="text-[10px] text-slate-500 mt-0.5">Supports multi-item purchase invoices</span>
+            <input id="input-stock-pdf" type="file" accept=".pdf,.txt,.csv" class="hidden" />
+          </label>
+          <div id="pdf-parse-status" class="text-[11px] font-semibold text-slate-500"></div>
+          <div id="pdf-parsed-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+          <button id="btn-import-parsed-stock" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold py-2.5 rounded-xl hidden">
+            Import All Parsed Items to Stock →
+          </button>
+        </div>
+      </div>
+
+      <!-- Full Stock Inventory List -->
+      <div class="surface-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">All Stock Inventory</h3>
+          <input id="stk-search" type="text" placeholder="Search product..." class="field-input px-3 py-1.5 rounded-xl border border-slate-200 text-xs w-full sm:w-48" />
+        </div>
+        <div id="stk-full-list" class="space-y-2"></div>
+      </div>
+    </section>
+
     <!-- TAB 3: CLIENTS (CRM), STOCK CATALOG & STAFF ATTENDANCE -->
     <section id="tab-catalog" class="tab-panel hidden space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -760,12 +844,15 @@
   </main>
 
   <!-- Mobile Bottom Navigation (All 6 Tabs Accessible!) -->
-  <nav class="mob-nav md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] z-30 grid grid-cols-6 px-1 py-1 gap-0.5">
+  <nav class="mob-nav md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] z-30 grid grid-cols-7 px-0.5 py-1 gap-0.5">
     <button data-tab="builder" class="mob-tab py-1.5 rounded-xl bg-emerald-50 text-emerald-700 flex flex-col items-center gap-0.5 font-bold text-[9px] transition">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M3 15h6"/><path d="M6 12v6"/></svg> Quote
     </button>
     <button data-tab="ledger" class="mob-tab py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-slate-500 font-medium text-[9px] transition">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg> Ledger
+    </button>
+    <button data-tab="stock" class="mob-tab py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-slate-500 font-medium text-[8.5px] transition">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Stock
     </button>
     <button data-tab="catalog" class="mob-tab py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-slate-500 font-medium text-[9px] transition">
       <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> CRM
@@ -1620,7 +1707,213 @@
       saveStorage();
       updatePreview();
       renderLedger();
+  
+    // Dedicated Stock Page + Auto PDF Reader
+    let parsedPdfItems = [];
+
+    function renderStockPage() {
+      const skus = state.catalog.length;
+      let val = 0, low = 0;
+      state.catalog.forEach(p => {
+        const q = Number(p.stock) || 0;
+        const c = Number(p.cost) || 0;
+        val += q * c;
+        if (q <= 10) low += 1;
+      });
+      document.getElementById('stk-kpi-skus').textContent = skus;
+      document.getElementById('stk-kpi-val').textContent = fmt(val);
+      document.getElementById('stk-kpi-low').textContent = low;
+
+      const sel = document.getElementById('stk-existing-sel');
+      sel.innerHTML = '<option value="">-- New Product --</option>';
+      state.catalog.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.name} (Stock: ${p.stock ?? 0})`;
+        sel.appendChild(opt);
+      });
+
+      const q = (document.getElementById('stk-search').value || '').trim().toLowerCase();
+      const list = document.getElementById('stk-full-list');
+      list.innerHTML = '';
+      state.catalog.filter(p => !q || p.name.toLowerCase().includes(q)).forEach(p => {
+        const st = Number(p.stock) || 0;
+        const row = document.createElement('div');
+        row.className = 'surface-sub p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-xs font-bold break-words">${p.name}</p>
+            <p class="text-[11px] text-slate-500">Cost: ${fmt(p.cost)} • Sell: ${fmt(p.rate)} • Stock: <strong class="${st <= 10 ? 'text-rose-600' : 'text-emerald-700'}">${st}</strong>${st <= 10 ? ' (Low)' : ''}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-stk-dec="${p.id}" class="text-xs font-bold bg-slate-200 text-slate-800 px-2.5 py-1 rounded-lg">-1</button>
+            <button data-stk-inc="${p.id}" class="text-xs font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-lg">+10</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById('stk-search').addEventListener('input', renderStockPage);
+
+    document.getElementById('stk-existing-sel').addEventListener('change', (e) => {
+      const p = state.catalog.find(x => String(x.id) === e.target.value);
+      if (p) {
+        document.getElementById('stk-name').value = p.name;
+        document.getElementById('stk-cost').value = p.cost;
+        document.getElementById('stk-rate').value = p.rate;
+      } else {
+        document.getElementById('stk-name').value = '';
+      }
+    });
+
+    document.getElementById('btn-stk-manual-add').addEventListener('click', () => {
+      const selId = document.getElementById('stk-existing-sel').value;
+      const name = document.getElementById('stk-name').value.trim();
+      const qty = Number(document.getElementById('stk-qty').value) || 0;
+      const cost = Number(document.getElementById('stk-cost').value) || 0;
+      const rate = Number(document.getElementById('stk-rate').value) || Math.round(cost * 1.25);
+      if (!name || qty <= 0) { showToast('Enter product name and valid qty!'); return; }
+      const existing = state.catalog.find(x => String(x.id) === selId || x.name.trim().toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.stock = (Number(existing.stock) || 0) + qty;
+        if (cost > 0) existing.cost = cost;
+        if (rate > 0) existing.rate = rate;
+      } else {
+        state.catalog.unshift({ id: Date.now(), name, rate, cost, stock: qty });
+      }
+      document.getElementById('stk-qty').value = '';
+      saveStorage();
+      renderStockPage();
       renderCRMAndCatalog();
+      renderQuickDropdowns();
+      showToast(`Added +${qty} stock for ${name}!`);
+    });
+
+    document.getElementById('stk-full-list').addEventListener('click', (e) => {
+      const inc = e.target.closest('[data-stk-inc]');
+      if (inc) {
+        const p = state.catalog.find(x => String(x.id) === inc.dataset.stkInc);
+        if (p) { p.stock = (Number(p.stock) || 0) + 10; saveStorage(); renderStockPage(); renderCRMAndCatalog(); renderQuickDropdowns(); }
+      }
+      const dec = e.target.closest('[data-stk-dec]');
+      if (dec) {
+        const p = state.catalog.find(x => String(x.id) === dec.dataset.stkDec);
+        if (p) { p.stock = Math.max(0, (Number(p.stock) || 0) - 1); saveStorage(); renderStockPage(); renderCRMAndCatalog(); renderQuickDropdowns(); }
+      }
+    });
+
+    function parseSupplierLines(rawText) {
+      const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const found = [];
+      lines.forEach(line => {
+        if (/total|subtotal|gst|cgst|sgst|invoice|date|bill|address|phone/i.test(line) && !/@/.test(line)) return;
+        // Match: "Item Name, 100, 45" OR "Item Name 100 45" OR "100 Item Name @ 45"
+        let m = line.match(/^(\d+(?:\.\d+)?)\s+(.+?)\s+@\s*(\d+(?:\.\d+)?)/i);
+        if (m) {
+          found.push({ name: m[2].trim(), qty: Number(m[1]), cost: Number(m[3]) });
+          return;
+        }
+        m = line.match(/^(.+?)[,\s]+(\d+(?:\.\d+)?)[,\s]+(\d+(?:\.\d+)?)(?:[,\s]+\d+(?:\.\d+)?)?$/);
+        if (m && m[1].replace(/[^a-zA-Z]/g, '').length >= 2) {
+          found.push({ name: m[1].trim(), qty: Number(m[2]), cost: Number(m[3]) });
+        }
+      });
+      return found;
+    }
+
+    function renderParsedPdfList() {
+      const box = document.getElementById('pdf-parsed-list');
+      const btn = document.getElementById('btn-import-parsed-stock');
+      box.innerHTML = '';
+      if (!parsedPdfItems.length) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      parsedPdfItems.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between gap-2 text-xs';
+        row.innerHTML = `
+          <span class="font-semibold truncate flex-1">${it.name}</span>
+          <span class="text-emerald-700 font-bold">+${it.qty}</span>
+          <span class="text-slate-500">@ ${fmt(it.cost)}</span>
+          <button data-rm-parsed="${idx}" class="text-rose-500 font-bold px-1">×</button>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById('pdf-parsed-list').addEventListener('click', (e) => {
+      const rm = e.target.closest('[data-rm-parsed]');
+      if (rm) {
+        parsedPdfItems.splice(Number(rm.dataset.rmParsed), 1);
+        renderParsedPdfList();
+      }
+    });
+
+    document.getElementById('input-stock-pdf').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('pdf-parse-status');
+      status.textContent = 'Reading ' + file.name + '...';
+      try {
+        let extracted = '';
+        if (file.name.toLowerCase().endsWith('.pdf') && typeof pdfjsLib !== 'undefined') {
+          pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            let lastY = null, line = '';
+            tc.items.forEach(item => {
+              const y = Math.round(item.transform[5]);
+              if (lastY !== null && Math.abs(y - lastY) > 4) { extracted += line + '\n'; line = ''; }
+              line += item.str + ' ';
+              lastY = y;
+            });
+            extracted += line + '\n';
+          }
+        } else {
+          extracted = await file.text();
+        }
+        parsedPdfItems = parseSupplierLines(extracted);
+        if (parsedPdfItems.length) {
+          status.textContent = `Found ${parsedPdfItems.length} item(s) in ${file.name}. Review & Import below:`;
+        } else {
+          status.textContent = 'No structured item rows detected. Use Manual Stock Entry on the left.';
+        }
+        renderParsedPdfList();
+      } catch (err) {
+        status.textContent = 'Could not read PDF automatically. Use Manual Stock Entry.';
+      }
+    });
+
+    document.getElementById('btn-import-parsed-stock').addEventListener('click', () => {
+      if (!parsedPdfItems.length) return;
+      parsedPdfItems.forEach(it => {
+        const ex = state.catalog.find(c => c.name.trim().toLowerCase() === it.name.toLowerCase());
+        if (ex) {
+          ex.stock = (Number(ex.stock) || 0) + it.qty;
+          if (it.cost > 0) ex.cost = it.cost;
+        } else {
+          state.catalog.unshift({ id: Date.now() + Math.floor(Math.random()*1000), name: it.name, rate: Math.round(it.cost * 1.25), cost: it.cost, stock: it.qty });
+        }
+      });
+      const cnt = parsedPdfItems.length;
+      parsedPdfItems = [];
+      renderParsedPdfList();
+      document.getElementById('pdf-parse-status').textContent = `Imported ${cnt} item(s) into Stock!`;
+      saveStorage();
+      renderStockPage();
+      renderCRMAndCatalog();
+      renderQuickDropdowns();
+      showToast(`Imported ${cnt} items to Stock!`);
+    });
+
+    renderStockPage();
+    renderCRMAndCatalog();
       renderQuickDropdowns();
       if (!silent) showToast(`Saved ${id} & updated stock!`);
       return rec;
@@ -1677,6 +1970,7 @@
       });
 
       if (tabId === 'ledger') renderLedger();
+      if (tabId === 'stock') renderStockPage();
       if (tabId === 'catalog') renderCRMAndCatalog();
       if (tabId === 'analytics') renderAnalytics();
     }
