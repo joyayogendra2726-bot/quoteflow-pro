@@ -1070,7 +1070,7 @@
 
     function calculateTotals() {
       let subtotal = 0, totalCost = 0;
-      itemsList.forEach(it => {
+      state.items.forEach(it => {
         const q = Math.max(0, Number(it.qty) || 0);
         const r = Math.max(0, Number(it.rate) || 0);
         const c = Math.max(0, Number(it.cost) || 0);
@@ -1451,7 +1451,7 @@
 
       y += 32;
       ctx.font = '16px sans-serif';
-      state.items.forEach(it => {
+      itemsList.forEach(it => {
         ctx.fillStyle = '#0f172a';
         ctx.fillText(String(it.name).slice(0, 36), 55, y);
         ctx.fillText(String(it.qty), 480, y);
