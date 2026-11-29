@@ -546,6 +546,14 @@
             <input id="cat-stock" type="number" placeholder="Stock Qty" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
           </div>
           <button id="btn-add-cat" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">+ Add Product</button>
+          <div class="surface-sub p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+            <p class="text-[11px] font-bold text-indigo-800">Purchase / Stock-In (Add Purchased Qty)</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <select id="purchase-prod-select" class="field-input col-span-2 px-2 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"></select>
+              <input id="purchase-qty" type="number" min="1" placeholder="+Qty" class="field-input px-2 py-1.5 rounded-lg border border-slate-200 text-xs bg-white" />
+            </div>
+            <button id="btn-purchase-in" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-1.5 rounded-lg">+ Add Purchased Stock</button>
+          </div>
           <div id="catalog-list" class="space-y-2 pt-2"></div>
         </div>
 
@@ -1007,11 +1015,19 @@
 
       const pSel = document.getElementById('quick-catalog-select');
       pSel.innerHTML = '<option value="">+ Catalog Item</option>';
+      const purSel = document.getElementById('purchase-prod-select');
+      if (purSel) purSel.innerHTML = '';
       state.catalog.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.id;
         opt.textContent = `${p.name} (${fmt(p.rate)})`;
         pSel.appendChild(opt);
+        if (purSel) {
+          const opt2 = document.createElement('option');
+          opt2.value = p.id;
+          opt2.textContent = `${p.name} (Stock: ${p.stock ?? 0})`;
+          purSel.appendChild(opt2);
+        }
       });
     }
 
@@ -1054,7 +1070,7 @@
 
     function calculateTotals() {
       let subtotal = 0, totalCost = 0;
-      state.items.forEach(it => {
+      itemsList.forEach(it => {
         const q = Math.max(0, Number(it.qty) || 0);
         const r = Math.max(0, Number(it.rate) || 0);
         const c = Math.max(0, Number(it.cost) || 0);
@@ -1277,6 +1293,7 @@
             <button data-repeat="${rec.id}" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Repeat</button>
             ${rec.status === 'quote' ? `<button data-convert="${rec.id}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">To Invoice</button>` : ''}
             ${rec.status !== 'paid' ? `<button data-mark-paid="${rec.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Mark Paid</button>` : ''}
+            <button data-send-pdf="${rec.id}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">PDF</button>
             <button data-chase="${rec.id}" class="bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Chase
             </button>
@@ -1363,12 +1380,22 @@
       }); } } catch (e) {}
     }
 
-    function renderInvoiceCanvas() {
-      const totals = calculateTotals();
+    function renderInvoiceCanvas(recOverride = null) {
+      const totals = recOverride ? {
+        subtotal: recOverride.total, discAmt: 0, shipping: 0, taxMode: 'single', taxPct: 0, taxAmt: 0,
+        cgstAmt: 0, sgstAmt: 0, grandTotal: recOverride.total, advance: recOverride.paidAmt || 0,
+        balanceDue: Math.max(0, round2(recOverride.total - (recOverride.paidAmt || 0)))
+      } : calculateTotals();
+      const docLabel = recOverride ? (recOverride.type === 'invoice' ? 'TAX INVOICE' : recOverride.type === 'pos' ? 'POS RECEIPT' : recOverride.type === 'proforma' ? 'PROFORMA INVOICE' : 'QUOTATION') : (DOC_META[state.docType] || DOC_META.quote).label;
+      const docCode = recOverride ? recOverride.id : `${(DOC_META[state.docType] || DOC_META.quote).prefix}-${state.docNum}`;
+      const clientNameVal = recOverride ? recOverride.client : document.getElementById('client-name').value;
+      const dateVal = recOverride ? recOverride.date : document.getElementById('doc-date').value;
+      const dueVal = recOverride ? recOverride.due : document.getElementById('doc-due').value;
+      const itemsList = (recOverride && Array.isArray(recOverride.items) && recOverride.items.length) ? recOverride.items : state.items;
       const th = THEMES[state.theme] || THEMES.emerald;
       const canvas = document.createElement('canvas');
       canvas.width = 900;
-      canvas.height = 780 + state.items.length * 42;
+      canvas.height = 780 + itemsList.length * 42;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#ffffff';
@@ -1407,10 +1434,10 @@
 
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 20px sans-serif';
-      ctx.fillText(`To: ${document.getElementById('client-name').value}`, 64, 182);
+      ctx.fillText(`To: ${clientNameVal}`, 64, 182);
       ctx.fillStyle = '#475569';
       ctx.font = '15px sans-serif';
-      ctx.fillText(`Date: ${document.getElementById('doc-date').value}   |   Due: ${document.getElementById('doc-due').value}`, 64, 208);
+      ctx.fillText(`Date: ${dateVal}   |   Due: ${dueVal}`, 64, 208);
 
       let y = 270;
       ctx.fillStyle = th.primary;
@@ -1557,21 +1584,70 @@
       }, 'image/png');
     }
 
-    async function shareColoredPdf(openWhatsAppFallback = false) {
-      const canvas = renderInvoiceCanvas();
-      const pdfBlob = buildColoredPdfBlob(canvas);
-      const code = `${(DOC_META[state.docType] || DOC_META.quote).prefix}-${state.docNum}`;
-      const client = document.getElementById('client-name').value || 'Customer';
+    let lastSavedDocNum = null;
+
+    function saveCurrentDocAndDeductStock(silent = false) {
+      if (lastSavedDocNum === state.docNum) return state.ledger[0];
       const totals = calculateTotals();
+      const meta = DOC_META[state.docType] || DOC_META.quote;
+      const id = `${meta.prefix}-${state.docNum}`;
+      const status = (state.docType === 'quote' || state.docType === 'proforma') ? 'quote' : (totals.balanceDue <= 0 ? 'paid' : 'pending');
+      if (state.docType === 'invoice' || state.docType === 'pos') {
+        state.items.forEach(it => {
+          const cat = state.catalog.find(c => c.name.trim().toLowerCase() === String(it.name).trim().toLowerCase());
+          if (cat && typeof cat.stock === 'number') {
+            cat.stock = Math.max(0, cat.stock - (Number(it.qty) || 0));
+          }
+        });
+      }
+      const rec = {
+        id,
+        type: state.docType,
+        client: document.getElementById('client-name').value || 'Client',
+        phone: document.getElementById('client-phone').value,
+        date: document.getElementById('doc-date').value,
+        due: document.getElementById('doc-due').value,
+        items: JSON.parse(JSON.stringify(state.items)),
+        total: totals.grandTotal,
+        paidAmt: totals.advance,
+        profit: totals.netProfit,
+        currency: state.currency,
+        status
+      };
+      state.ledger.unshift(rec);
+      lastSavedDocNum = state.docNum;
+      state.docNum += 1;
+      saveStorage();
+      updatePreview();
+      renderLedger();
+      renderCRMAndCatalog();
+      renderQuickDropdowns();
+      if (!silent) showToast(`Saved ${id} & updated stock!`);
+      return rec;
+    }
+
+    async function shareColoredPdf(openWhatsAppFallback = false, recOverride = null) {
+      let targetRec = recOverride;
+      if (!targetRec && openWhatsAppFallback) {
+        targetRec = saveCurrentDocAndDeductStock(true);
+      }
+      const canvas = renderInvoiceCanvas(targetRec);
+      const pdfBlob = buildColoredPdfBlob(canvas);
+      const code = targetRec ? targetRec.id : `${(DOC_META[state.docType] || DOC_META.quote).prefix}-${state.docNum}`;
+      const client = targetRec ? targetRec.client : (document.getElementById('client-name').value || 'Customer');
+      const phone = ((targetRec ? targetRec.phone : document.getElementById('client-phone').value) || '').replace(/[^0-9]/g, '');
+      const grand = targetRec ? targetRec.total : calculateTotals().grandTotal;
+      if (openWhatsAppFallback && phone) {
+        showToast(`Saved & Stock Updated! Select ${client} (${phone}) in WhatsApp`);
+      }
       const shared = await shareOrDownloadFile(
         pdfBlob,
         `QuoteFlow-${code}.pdf`,
         `${code} - ${state.profile.name}`,
-        `Hello ${client}, please find your colored ${state.docType === 'quote' ? 'Quotation' : 'Tax Invoice'} #${code} for ${fmt(totals.grandTotal)}.`
+        `Hello ${client}, please find your colored PDF #${code} for ${fmt(grand, targetRec ? targetRec.currency : state.currency)}.`
       );
       if (!shared && openWhatsAppFallback) {
-        const phone = (document.getElementById('client-phone').value || '').replace(/[^0-9]/g, '');
-        const msg = `Hello ${client}, here is your *${code}* from *${state.profile.name}* for *${fmt(totals.grandTotal)}*.`;
+        const msg = `Hello ${client}, here is your *${code}* from *${state.profile.name}* for *${fmt(grand, targetRec ? targetRec.currency : state.currency)}*.`;
         const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
         const w = window.open(url, '_blank'); if (!w) window.location.href = url;
       }
@@ -1737,37 +1813,8 @@
     });
 
     document.getElementById('btn-save-doc').addEventListener('click', () => {
-      const totals = calculateTotals();
-      const meta = DOC_META[state.docType] || DOC_META.quote;
-      const id = `${meta.prefix}-${state.docNum}`;
-      const status = (state.docType === 'quote' || state.docType === 'proforma') ? 'quote' : (totals.balanceDue <= 0 ? 'paid' : 'pending');
-      if (state.docType === 'invoice' || state.docType === 'pos') {
-        state.items.forEach(it => {
-          const cat = state.catalog.find(c => c.name.toLowerCase() === String(it.name).toLowerCase());
-          if (cat && typeof cat.stock === 'number') {
-            cat.stock = Math.max(0, cat.stock - (Number(it.qty) || 0));
-          }
-        });
-      }
-      state.ledger.unshift({
-        id,
-        type: state.docType,
-        client: document.getElementById('client-name').value || 'Client',
-        phone: document.getElementById('client-phone').value,
-        date: document.getElementById('doc-date').value,
-        due: document.getElementById('doc-due').value,
-        items: JSON.parse(JSON.stringify(state.items)),
-        total: totals.grandTotal,
-        paidAmt: totals.advance,
-        profit: totals.netProfit,
-        currency: state.currency,
-        status
-      });
-      state.docNum += 1;
-      saveStorage();
-      updatePreview();
-      renderLedger();
-      showToast(`Saved ${id} to Ledger!`);
+      lastSavedDocNum = null;
+      saveCurrentDocAndDeductStock(false);
     });
 
     document.getElementById('btn-download-png').addEventListener('click', downloadPngReceipt);
@@ -1779,6 +1826,12 @@
     document.getElementById('filter-status').addEventListener('change', renderLedger);
     document.getElementById('ledger-search').addEventListener('input', renderLedger);
     document.getElementById('ledger-list').addEventListener('click', (e) => {
+      const pdfBtn = e.target.closest('[data-send-pdf]');
+      if (pdfBtn) {
+        const rec = state.ledger.find(r => r.id === pdfBtn.dataset.sendPdf);
+        if (rec) shareColoredPdf(true, rec);
+        return;
+      }
       const repBtn = e.target.closest('[data-repeat]');
       if (repBtn) {
         const rec = state.ledger.find(r => r.id === repBtn.dataset.repeat);
@@ -2282,6 +2335,20 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       renderBizSwitcher();
       updatePreview();
       showToast('Added business: ' + name);
+    });
+
+    // Purchase / Stock-In Add Purchased Qty
+    document.getElementById('btn-purchase-in').addEventListener('click', () => {
+      const pid = document.getElementById('purchase-prod-select').value;
+      const qty = Number(document.getElementById('purchase-qty').value) || 0;
+      const p = state.catalog.find(x => String(x.id) === pid);
+      if (!p || qty <= 0) { showToast('Select product and enter valid qty!'); return; }
+      p.stock = (Number(p.stock) || 0) + qty;
+      document.getElementById('purchase-qty').value = '';
+      saveStorage();
+      renderCRMAndCatalog();
+      renderQuickDropdowns();
+      showToast(`Added +${qty} to ${p.name} (Stock: ${p.stock})`);
     });
 
     // Restock +10 in Catalog
