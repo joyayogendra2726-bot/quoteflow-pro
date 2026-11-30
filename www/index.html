@@ -14,7 +14,13 @@
   <style id="offline-tailwind-fallback">
 *,::before,::after{box-sizing:border-box;border:0 solid #e2e8f0;}
 button,input,select,textarea{font:inherit;color:inherit;margin:0;}
-button{background:transparent;cursor:pointer;}
+button{cursor:pointer;}
+.-inset-3{inset:-0.75rem}
+.-translate-x-1\/2{transform:translateX(-50%)}
+.absolute{position:absolute}
+.backdrop-blur-md{backdrop-filter:blur(12px)}
+.backdrop-blur-sm{backdrop-filter:blur(4px)}
+.bg-amber-100{background-color:#fef3c7}
 .bg-amber-400{background-color:#fbbf24}
 .bg-amber-400\/20{background-color:rgba(251,191,36,0.2)}
 .bg-amber-50{background-color:#fffbeb}
@@ -28,10 +34,8 @@ button{background:transparent;cursor:pointer;}
 .bg-emerald-50{background-color:#ecfdf5}
 .bg-emerald-50\/70{background-color:rgba(236,253,245,0.7)}
 .bg-emerald-500{background-color:#10b981}
-.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
 .bg-emerald-500\/25{background-color:rgba(16,185,129,0.25)}
 .bg-emerald-600{background-color:#059669}
-.bg-emerald-600\/25{background-color:rgba(5,150,105,0.25)}
 .bg-indigo-100{background-color:#e0e7ff}
 .bg-indigo-50{background-color:#eef2ff}
 .bg-indigo-50\/50{background-color:rgba(238,242,255,0.5)}
@@ -40,6 +44,7 @@ button{background:transparent;cursor:pointer;}
 .bg-indigo-600{background-color:#4f46e5}
 .bg-rose-100{background-color:#ffe4e6}
 .bg-rose-50{background-color:#fff1f2}
+.bg-rose-50\/50{background-color:rgba(255,241,242,0.5)}
 .bg-rose-500\/90{background-color:rgba(244,63,94,0.9)}
 .bg-rose-600{background-color:#e11d48}
 .bg-sky-50{background-color:#f0f9ff}
@@ -78,7 +83,6 @@ button{background:transparent;cursor:pointer;}
 .border-cyan-600{border-color:#0891b2}
 .border-dashed{border-style:dashed}
 .border-emerald-200{border-color:#a7f3d0}
-.border-emerald-400\/40{border-color:rgba(52,211,153,0.4)}
 .border-emerald-500{border-color:#10b981}
 .border-emerald-600{border-color:#059669}
 .border-indigo-200{border-color:#c7d2fe}
@@ -106,15 +110,24 @@ button{background:transparent;cursor:pointer;}
 .border-white\/15{border-color:rgba(255,255,255,0.15)}
 .border-white\/20{border-color:rgba(255,255,255,0.2)}
 .bottom-0{bottom:0}
+.bottom-20{bottom:5rem}
+.break-all{word-break:break-all}
 .break-words{overflow-wrap:break-word}
 .col-span-2{grid-column:span 2 / span 2}
 .cursor-pointer{cursor:pointer}
+.divide-slate-300>*+*{border-color:#cbd5e1}
 .divide-y>*+*{border-top-width:1px;border-top-style:solid}
+.duration-500{transition-duration:500ms}
 .fixed{position:fixed}
 .flex{display:flex}
 .flex-1{flex:1 1 0%}
 .flex-col{flex-direction:column}
 .flex-wrap{flex-wrap:wrap}
+.focus\:border-emerald-500:focus{border-color:#10b981}
+.focus\:border-indigo-600:focus{border-color:#4f46e5}
+.focus\:border-slate-400:focus{border-color:#94a3b8}
+.focus\:border-slate-900:focus{border-color:#0f172a}
+.focus\:outline-none:focus{outline:none}
 .font-bold{font-weight:700}
 .font-extrabold{font-weight:800}
 .font-medium{font-weight:500}
@@ -151,13 +164,14 @@ button{background:transparent;cursor:pointer;}
 .h-full{height:100%}
 .hidden{display:none}
 .hover\:bg-amber-100:hover{background-color:#fef3c7}
+.hover\:bg-amber-200:hover{background-color:#fde68a}
 .hover\:bg-amber-300:hover{background-color:#fcd34d}
 .hover\:bg-amber-400:hover{background-color:#fbbf24}
 .hover\:bg-blue-500:hover{background-color:#3b82f6}
 .hover\:bg-emerald-100:hover{background-color:#d1fae5}
 .hover\:bg-emerald-400:hover{background-color:#34d399}
 .hover\:bg-emerald-500:hover{background-color:#10b981}
-.hover\:bg-emerald-500\/40:hover{background-color:rgba(16,185,129,0.4)}
+.hover\:bg-indigo-100:hover{background-color:#e0e7ff}
 .hover\:bg-indigo-50:hover{background-color:#eef2ff}
 .hover\:bg-indigo-500:hover{background-color:#6366f1}
 .hover\:bg-rose-100:hover{background-color:#ffe4e6}
@@ -165,6 +179,7 @@ button{background:transparent;cursor:pointer;}
 .hover\:bg-rose-500:hover{background-color:#f43f5e}
 .hover\:bg-slate-100:hover{background-color:#f1f5f9}
 .hover\:bg-slate-200:hover{background-color:#e2e8f0}
+.hover\:bg-slate-700:hover{background-color:#334155}
 .hover\:bg-slate-800:hover{background-color:#1e293b}
 .hover\:bg-violet-500:hover{background-color:#8b5cf6}
 .hover\:bg-white\/20:hover{background-color:rgba(255,255,255,0.2)}
@@ -180,6 +195,7 @@ button{background:transparent;cursor:pointer;}
 .items-stretch{align-items:stretch}
 .justify-between{justify-content:space-between}
 .justify-center{justify-content:center}
+.leading-none{line-height:1}
 .leading-relaxed{line-height:1.625}
 .leading-tight{line-height:1.25}
 .left-0{left:0}
@@ -187,10 +203,13 @@ button{background:transparent;cursor:pointer;}
 .max-h-48{max-height:12rem}
 .max-h-\[90vh\]{max-height:90vh}
 .max-w-2xl{max-width:42rem}
+.max-w-6xl{max-width:72rem}
 .max-w-\[140px\]{max-width:140px}
-.max-w-\[160px\]{max-width:160px}
+.max-w-\[150px\]{max-width:150px}
 .max-w-\[90vw\]{max-width:90vw}
 .max-w-lg{max-width:32rem}
+.max-w-md{max-width:28rem}
+.max-w-sm{max-width:24rem}
 .mb-0\.5{margin-bottom:0.125rem}
 .mb-1{margin-bottom:0.25rem}
 .mb-1\.5{margin-bottom:0.375rem}
@@ -200,6 +219,7 @@ button{background:transparent;cursor:pointer;}
 .mb-4{margin-bottom:1rem}
 .mb-5{margin-bottom:1.25rem}
 .min-h-\[36px\]{min-height:36px}
+.min-h-screen{min-height:100vh}
 .min-w-0{min-width:0}
 .min-w-\[36px\]{min-width:36px}
 .ml-1{margin-left:0.25rem}
@@ -218,6 +238,7 @@ button{background:transparent;cursor:pointer;}
 .opacity-0{opacity:0}
 .overflow-hidden{overflow:hidden}
 .overflow-x-auto{overflow-x:auto}
+.overflow-x-hidden{overflow-x:hidden}
 .overflow-y-auto{overflow-y:auto}
 .p-0\.5{padding:0.125rem}
 .p-1{padding:0.25rem}
@@ -255,6 +276,7 @@ button{background:transparent;cursor:pointer;}
 .py-8{padding-block:2rem}
 .relative{position:relative}
 .right-0{right:0}
+.ring-2{box-shadow:0 0 0 2px rgba(15,23,42,0.25)}
 .rounded{border-radius:0.25rem}
 .rounded-2xl{border-radius:1rem}
 .rounded-3xl{border-radius:1.5rem}
@@ -289,7 +311,6 @@ button{background:transparent;cursor:pointer;}
 .text-amber-900{color:#78350f}
 .text-base{font-size:1rem;line-height:1.5rem}
 .text-center{text-align:center}
-.text-emerald-200{color:#a7f3d0}
 .text-emerald-300{color:#6ee7b7}
 .text-emerald-400{color:#34d399}
 .text-emerald-500{color:#10b981}
@@ -308,7 +329,6 @@ button{background:transparent;cursor:pointer;}
 .text-rose-700{color:#be123c}
 .text-sky-900{color:#0c4a6e}
 .text-slate-100{color:#f1f5f9}
-.text-slate-300{color:#cbd5e1}
 .text-slate-400{color:#94a3b8}
 .text-slate-500{color:#64748b}
 .text-slate-600{color:#475569}
@@ -391,6 +411,7 @@ button{background:transparent;cursor:pointer;}
 .sm\:w-48{width:12rem}
 }
 @media(min-width:768px){
+.md\:bottom-6{bottom:1.5rem}
 .md\:flex{display:flex}
 .md\:hidden{display:none}
 .md\:pb-8{padding-bottom:2rem}
@@ -520,7 +541,7 @@ button{background:transparent;cursor:pointer;}
           class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-cover shadow-md ring-2 ring-emerald-400/50 shrink-0" />
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <h1 class="font-extrabold text-[12.5px] sm:text-lg tracking-tight leading-none whitespace-nowrap">QuoteFlow Pro</h1>
+            <h1 class="font-extrabold text-[12px] sm:text-lg tracking-tight leading-none truncate">QuoteFlow Pro</h1>
             <span id="plan-badge" class="hidden sm:inline-block text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 shrink-0">Free</span>
           </div>
           <p class="hidden sm:block text-[11px] text-slate-400 mt-0.5 truncate">GST/VAT • Color PDF • Cloud Sync</p>
@@ -538,7 +559,7 @@ button{background:transparent;cursor:pointer;}
           <option value="EUR">€ EUR</option>
           <option value="GBP">£ GBP</option>
         </select>
-        <button id="btn-open-pro" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] sm:text-xs font-extrabold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg transition flex items-center gap-1">
+        <button id="btn-open-pro" class="bg-amber-100 hover:bg-amber-200 text-slate-900 text-[11px] sm:text-xs font-extrabold px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg transition flex items-center gap-1">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
           <span>Pro</span>
         </button>
@@ -578,30 +599,30 @@ button{background:transparent;cursor:pointer;}
     <!-- TAB 1: QUICK QUOTE & COLOR PDF BUILDER -->
     <section id="tab-builder" class="tab-panel space-y-4">
 
-      <!-- Voice / Smart Text Bar -->
-      <div id="hero-parser-card" class="text-white rounded-2xl p-3.5 sm:p-5 shadow-lg border border-white/10" style="background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);">
+      <!-- Voice / Smart Text Bar (English Pearl-Slate Minimalist) -->
+      <div id="hero-parser-card" class="surface-card bg-white text-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-sm border border-slate-200">
         <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 shrink-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-600 shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
             </span>
-            <h2 class="text-xs sm:text-sm font-bold tracking-wide uppercase text-emerald-300">Instant Voice / Smart Text Parser</h2>
+            <h2 class="text-xs sm:text-sm font-bold tracking-wide uppercase text-slate-700">Instant Voice / Smart Text Parser</h2>
           </div>
-          <span class="text-[10px] sm:text-[11px] text-slate-300">e.g. "500 jars @ 45 + 18% GST for Patel Traders"</span>
+          <span class="text-[10px] sm:text-[11px] text-slate-500">e.g. "500 jars @ 45 + 18% GST for Patel Traders"</span>
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="relative flex-1 min-w-0">
             <input id="smart-input" type="text" placeholder="200 HDPE Bottles @ 48 + 18% GST for Apex Pharma"
-              class="w-full bg-slate-950/70 border border-slate-700 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+              class="field-input w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-slate-400" />
           </div>
           <div class="grid grid-cols-2 sm:flex gap-2 shrink-0">
             <button id="btn-voice" type="button" title="Speak Quote"
-              class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm px-3.5 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+              class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs sm:text-sm px-3.5 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
               <span>Voice</span>
             </button>
-            <button id="btn-parse" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+            <button id="btn-parse" type="button" class="bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 sm:py-3 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
               <span>Auto-Fill</span>
             </button>
@@ -609,15 +630,15 @@ button{background:transparent;cursor:pointer;}
         </div>
 
         <div class="flex flex-wrap gap-1.5 mt-2.5">
-          <button class="sample-chip text-[11px] bg-emerald-600/25 hover:bg-emerald-500/40 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/40 font-semibold transition"
+          <button class="sample-chip text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 font-semibold transition"
             data-sample="500 Plastic Containers @ 45 + 18% GST for Patel Traders">
             + 500 Containers @ 45
           </button>
-          <button class="sample-chip text-[11px] bg-emerald-600/25 hover:bg-emerald-500/40 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/40 font-semibold transition"
+          <button class="sample-chip text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 font-semibold transition"
             data-sample="10 Whey Protein 2kg @ 3200 + 18% GST for FitZone Gym">
             + 10 Whey Protein @ 3200
           </button>
-          <button class="sample-chip text-[11px] bg-emerald-600/25 hover:bg-emerald-500/40 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/40 font-semibold transition"
+          <button class="sample-chip text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 font-semibold transition"
             data-sample="1 Mobile App UI Design @ 850 + 0% GST for NovaTech LLC">
             + Freelance $850
           </button>
@@ -639,14 +660,14 @@ button{background:transparent;cursor:pointer;}
               <button id="type-credit" data-dtype="credit" class="doc-type-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Credit Note</button>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
-              <div id="quick-theme-dots" class="flex items-center gap-1.5">
-                <button data-theme="emerald" title="Midnight Emerald" class="theme-dot w-5 h-5 rounded-full bg-emerald-500 ring-2 ring-offset-1 ring-slate-900"></button>
-                <button data-theme="indigo" title="Royal Indigo" class="theme-dot w-5 h-5 rounded-full bg-indigo-600"></button>
-                <button data-theme="violet" title="Royal Violet" class="theme-dot w-5 h-5 rounded-full bg-violet-600"></button>
-                <button data-theme="cobalt" title="Ocean Cobalt" class="theme-dot w-5 h-5 rounded-full bg-blue-600"></button>
-                <button data-theme="crimson" title="Crimson Executive" class="theme-dot w-5 h-5 rounded-full bg-rose-600"></button>
-                <button data-theme="amber" title="Amber Gold" class="theme-dot w-5 h-5 rounded-full bg-amber-500"></button>
-                <button data-theme="teal" title="Teal Ocean" class="theme-dot w-5 h-5 rounded-full bg-teal-600"></button>
+              <div id="quick-theme-dots" class="flex items-center gap-1">
+                <button data-theme="emerald" title="Sage Mist" class="theme-dot w-3.5 h-3.5 rounded-full ring-2 ring-offset-1 ring-slate-900" style="background:#52796f"></button>
+                <button data-theme="indigo" title="Dusty Indigo" class="theme-dot w-3.5 h-3.5 rounded-full" style="background:#5c6b9c"></button>
+                <button data-theme="violet" title="Mauve Taupe" class="theme-dot w-3.5 h-3.5 rounded-full" style="background:#7c6a8a"></button>
+                <button data-theme="cobalt" title="Nordic Slate" class="theme-dot w-3.5 h-3.5 rounded-full" style="background:#4a7096"></button>
+                <button data-theme="crimson" title="Muted Rose" class="theme-dot w-3.5 h-3.5 rounded-full" style="background:#9d5c6b"></button>
+                <button data-theme="amber" title="Warm Sand" class="theme-dot w-3.5 h-3.5 rounded-full" style="background:#9c7e54"></button>
+                <button data-theme="teal" title="Seafoam Teal" class="theme-dot w-3.5 h-3.5 rounded-full" style="background:#4a7c7a"></button>
               </div>
               <span class="text-xs font-mono text-slate-500 ml-1" id="doc-number-display">QT-1042</span>
             </div>
@@ -704,7 +725,7 @@ button{background:transparent;cursor:pointer;}
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Line Items & Margin</label>
               <div class="flex items-center gap-2 flex-wrap">
-                <button id="btn-scan-bill" type="button" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+                <button id="btn-scan-bill" type="button" onclick="window.openBarcodeScanner && window.openBarcodeScanner('bill')" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M12 8v8"/><path d="M17 8v8"/></svg> Scan
                 </button>
                 <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[150px]">
@@ -997,7 +1018,7 @@ button{background:transparent;cursor:pointer;}
               <input id="stk-name" type="text" placeholder="Product Name" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
               <div class="col-span-2 flex gap-1.5">
                 <input id="stk-barcode" type="text" placeholder="Barcode / SKU (e.g. 890101)" class="field-input flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                <button id="btn-scan-stock" type="button" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-xl shrink-0">Scan</button>
+                <button id="btn-scan-stock" type="button" onclick="window.openBarcodeScanner && window.openBarcodeScanner('stock')" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-xl shrink-0">Scan</button>
               </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Add Qty</label>
@@ -1158,7 +1179,7 @@ button{background:transparent;cursor:pointer;}
             <h3 class="text-sm font-bold">GSTR-1 &amp; HSN-Wise Tax Summary (For CA Filing)</h3>
             <p class="text-[11px] text-slate-500">Auto-computed from your saved Invoices &amp; Credit Notes.</p>
           </div>
-          <button id="btn-export-gstr" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm">Export GSTR-1 / HSN CSV</button>
+          <button id="btn-export-gstr" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm">Export GSTR-1 / HSN CSV</button>
         </div>
         <div id="gstr-summary-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
       </div>
@@ -1231,7 +1252,18 @@ button{background:transparent;cursor:pointer;}
           </div>
         </div>
       </div>
-      <!-- Shop PC / Laptop Access Card (Visible ONLY for Pro Max Users) -->
+      <!-- Secure App Reset Card -->
+        <div class="surface-card bg-white rounded-2xl border border-rose-200 p-4 sm:p-5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Secure Reset Provision</h3>
+              <p class="text-[11px] text-slate-500">Clear trial/demo entries or perform a full factory reset with confirmation.</p>
+            </div>
+            <button id="btn-open-reset" type="button" onclick="window.openResetModal && window.openResetModal()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">Reset App</button>
+          </div>
+        </div>
+
+        <!-- Shop PC / Laptop Access Card (Visible ONLY for Pro Max Users) -->
       <div id="pc-access-card" class="surface-card bg-gradient-to-r from-indigo-950 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md border border-indigo-500/30 hidden space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -1302,7 +1334,7 @@ button{background:transparent;cursor:pointer;}
             <div class="min-w-0 flex-1 space-y-1">
               <p class="text-xs font-bold text-slate-800">Your Own Company Logo (For Invoice &amp; PDF)</p>
               <div class="flex flex-wrap gap-2">
-                <label class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                <label class="bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer">
                   Upload Logo
                   <input id="input-biz-logo" type="file" accept="image/*" class="hidden" />
                 </label>
@@ -1316,7 +1348,7 @@ button{background:transparent;cursor:pointer;}
             <div class="min-w-0 flex-1 space-y-1">
               <p class="text-xs font-bold text-slate-800">Authorized Signature / Rubber Stamp (For Print &amp; PDF)</p>
               <div class="flex flex-wrap gap-2">
-                <label class="bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                <label class="bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer">
                   Upload Sign / Stamp
                   <input id="input-biz-sign" type="file" accept="image/*" class="hidden" />
                 </label>
@@ -1383,7 +1415,7 @@ button{background:transparent;cursor:pointer;}
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="btn-save-settings"  class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+          <button id="btn-save-settings"  class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
           Save Business Profile
           </button>
           <button id="btn-add-business" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">+ Add 2nd Business</button>
@@ -1533,7 +1565,7 @@ button{background:transparent;cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Google Sheet Cloud Sync &amp; સ્માર્ટ Back</span>
-          <p class="text-slate-700">• <strong>Google Sheet Sync:</strong> <strong>Copy Apps Script Code</strong> Google Sheet ના <code>Extensions → Apps Script</code> માં પેસ્ટ કરી Web App (<code>Anyone</code>) Deploy કરો અને URL + Sync ID + PIN થી <strong>Backup / Restore</strong> કરો (<strong>.json</strong> અને <strong>Recovery Key</strong> પણ છે).</p>
+          <p class="text-slate-700">• <strong>Google Sheet Sync:</strong> <strong>Copy Apps Script Code</strong> Google Sheet ના <code>Extensions → Apps Script</code> માં પેસ્ટ કરી Web App (<code>Anyone</code>) Deploy કરો અને URL + Sync ID + PIN થી <strong>Backup / Restore</strong> કરો (<strong>.json</strong>, <strong>Recovery Key</strong> અને <strong>Secure Reset</strong> પણ છે).</p>
           <p class="text-slate-700">• <strong>સ્માર્ટ Back:</strong> એપમાં Back દબાવતા Quote ટેબ પર આવશો અને 2 વાર Back થી જ એપ બંધ થશે.</p>
         </div>
 
@@ -1585,7 +1617,7 @@ button{background:transparent;cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Google Sheet Cloud Sync &amp; Smart Back</span>
-          <p class="text-slate-700">• Paste <strong>Apps Script Code</strong> in Google Sheets (<code>Extensions → Apps Script</code>), deploy Web App (<code>Anyone</code>), and sync across phone &amp; PC. Also includes <strong>.json</strong> &amp; <strong>Recovery Key</strong> + double-tap Back protection.</p>
+          <p class="text-slate-700">• Paste <strong>Apps Script Code</strong> in Google Sheets (<code>Extensions → Apps Script</code>), deploy Web App (<code>Anyone</code>), and sync across phone &amp; PC. Includes <strong>.json</strong>, <strong>Recovery Key</strong>, <strong>Secure Reset</strong> &amp; double-tap Back protection.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
@@ -1598,7 +1630,7 @@ button{background:transparent;cursor:pointer;}
   </div>
 
   <!-- Cross-Platform Barcode Scanner Modal (Mobile Camera + PC Webcam + USB Gun) -->
-  <div id="barcode-modal" style="z-index:999;position:fixed;inset:0;background:rgba(2,6,23,0.84);align-items:center;justify-content:center;padding:12px;" class="fixed inset-0 bg-slate-950/80 hidden items-center justify-center p-3">
+  <div id="barcode-modal" style="display:none;z-index:999;position:fixed;inset:0;background:rgba(2,6,23,0.84);align-items:center;justify-content:center;padding:12px;">
     <div class="surface-card bg-white text-slate-900 rounded-2xl max-w-md w-full p-4 space-y-3 shadow-2xl border border-slate-200">
       <div class="flex items-center justify-between">
         <div>
@@ -1622,19 +1654,50 @@ button{background:transparent;cursor:pointer;}
     </div>
   </div>
 
+  <!-- Secure Reset Modal -->
+  <div id="reset-modal" style="display:none;z-index:999;position:fixed;inset:0;background:rgba(2,6,23,0.84);align-items:center;justify-content:center;padding:12px;">
+    <div class="surface-card bg-white text-slate-900 rounded-2xl max-w-md w-full p-4 sm:p-5 space-y-3 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-rose-700">Secure App Reset</h3>
+          <p class="text-[11px] text-slate-500">Protected reset — prevents accidental data loss.</p>
+        </div>
+        <button id="btn-close-reset" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-lg">Close</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+          <input type="radio" name="reset-mode" value="demo" checked class="mt-0.5" />
+          <span><b>Clear Trial / Demo Data Only</b><br><span class="text-[11px] text-slate-500">Keeps your Shop Profile, Logo, Sign &amp; Numbering; clears Ledger, Stock, CRM &amp; Expenses to start fresh.</span></span>
+        </label>
+        <label class="flex items-start gap-2 p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 cursor-pointer">
+          <input type="radio" name="reset-mode" value="full" class="mt-0.5" />
+          <span><b class="text-rose-700">Full Factory Reset</b><br><span class="text-[11px] text-slate-500">Wipes all saved data &amp; settings back to initial state.</span></span>
+        </label>
+      </div>
+      <div>
+        <label class="block text-[11px] font-bold text-slate-600 mb-1">Type <code class="text-rose-700 font-extrabold">RESET</code> to confirm</label>
+        <input id="reset-confirm-input" type="text" placeholder="Type RESET" class="field-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase" />
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="btn-reset-backup-first" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl">Backup .json First</button>
+        <button id="btn-confirm-reset" type="button" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-4 py-2 rounded-xl">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity z-50 max-w-[90vw] text-center"></div>
 
   <script>
     const CURRENCIES = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
     const THEMES = {
-      emerald: { primary: '#0f172a', accent: '#10b981', gradEnd: '#065f46', softBg: '#ecfdf5', softText: '#065f46', pageBg: 'linear-gradient(160deg, #d1fae5 0%, #ecfdf5 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #022c22 0%, #090d16 55%, #0f172a 100%)' },
-      indigo:  { primary: '#1e1b4b', accent: '#6366f1', gradEnd: '#4338ca', softBg: '#eef2ff', softText: '#3730a3', pageBg: 'linear-gradient(160deg, #c7d2fe 0%, #eef2ff 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #1e1b4b 0%, #090d16 55%, #0f172a 100%)' },
-      violet:  { primary: '#2e1065', accent: '#8b5cf6', gradEnd: '#6d28d9', softBg: '#f5f3ff', softText: '#5b21b6', pageBg: 'linear-gradient(160deg, #ddd6fe 0%, #f5f3ff 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #2e1065 0%, #090d16 55%, #0f172a 100%)' },
-      cobalt:  { primary: '#0c1e3e', accent: '#3b82f6', gradEnd: '#1d4ed8', softBg: '#eff6ff', softText: '#1e40af', pageBg: 'linear-gradient(160deg, #bfdbfe 0%, #eff6ff 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #0c1e3e 0%, #090d16 55%, #0f172a 100%)' },
-      crimson: { primary: '#450a0a', accent: '#e11d48', gradEnd: '#9f1239', softBg: '#fff1f2', softText: '#9f1239', pageBg: 'linear-gradient(160deg, #fecdd3 0%, #fff1f2 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #450a0a 0%, #090d16 55%, #0f172a 100%)' },
-      amber:   { primary: '#27272a', accent: '#f59e0b', gradEnd: '#b45309', softBg: '#fffbeb', softText: '#92400e', pageBg: 'linear-gradient(160deg, #fde68a 0%, #fffbeb 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #451a03 0%, #090d16 55%, #0f172a 100%)' },
-      teal:    { primary: '#134e4a', accent: '#14b8a6', gradEnd: '#0f766e', softBg: '#f0fdfa', softText: '#115e59', pageBg: 'linear-gradient(160deg, #99f6e4 0%, #f0fdfa 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #134e4a 0%, #090d16 55%, #0f172a 100%)' }
+      emerald: { primary: '#2d4739', accent: '#4a7c59', gradEnd: '#3d634d', softBg: '#eef5f0', softText: '#2d4739', pageBg: '#f4f7f5', heroBg: 'linear-gradient(135deg, #dfeae2 0%, #eef4f0 100%)', darkBg: '#0b1612', heroDark: 'linear-gradient(135deg, #162920 0%, #0f1f18 100%)' },
+      indigo:  { primary: '#2e3654', accent: '#5c6b9c', gradEnd: '#475580', softBg: '#eef0f8', softText: '#2e3654', pageBg: '#f4f5fa', heroBg: 'linear-gradient(135deg, #dfe3f2 0%, #eef0f8 100%)', darkBg: '#11152c', heroDark: 'linear-gradient(135deg, #1b2138 0%, #131729 100%)' },
+      violet:  { primary: '#443850', accent: '#7c6a8a', gradEnd: '#5f4f6e', softBg: '#f4eff8', softText: '#443850', pageBg: '#f7f4f9', heroBg: 'linear-gradient(135deg, #e8dff0 0%, #f3eef8 100%)', darkBg: '#1b112c', heroDark: 'linear-gradient(135deg, #271b38 0%, #1a1226 100%)' },
+      cobalt:  { primary: '#263d52', accent: '#4a7096', gradEnd: '#385878', softBg: '#edf4fa', softText: '#263d52', pageBg: '#f2f6fa', heroBg: 'linear-gradient(135deg, #dce8f4 0%, #ecf3fa 100%)', darkBg: '#0c1729', heroDark: 'linear-gradient(135deg, #162638 0%, #101b29 100%)' },
+      crimson: { primary: '#52343b', accent: '#9d5c6b', gradEnd: '#754651', softBg: '#faeff1', softText: '#52343b', pageBg: '#faf4f5', heroBg: 'linear-gradient(135deg, #f2dfe3 0%, #f9eef0 100%)', darkBg: '#210d12', heroDark: 'linear-gradient(135deg, #331820 0%, #241016 100%)' },
+      amber:   { primary: '#4d4335', accent: '#9c7e54', gradEnd: '#706049', softBg: '#f8f3eb', softText: '#4d4335', pageBg: '#faf7f2', heroBg: 'linear-gradient(135deg, #efe6d8 0%, #f7f2e9 100%)', darkBg: '#1f160a', heroDark: 'linear-gradient(135deg, #302517 0%, #21190f 100%)' },
+      teal:    { primary: '#284746', accent: '#4a7c7a', gradEnd: '#39615f', softBg: '#edf6f5', softText: '#284746', pageBg: '#f2f8f7', heroBg: 'linear-gradient(135deg, #dceceb 0%, #ecf5f4 100%)', darkBg: '#0b1c1a', heroDark: 'linear-gradient(135deg, #152b2a 0%, #0e1f1e 100%)' }
     };
 
     function safeIcons() { try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {} }
@@ -1901,7 +1964,11 @@ button{background:transparent;cursor:pointer;}
       const th = THEMES[state.theme] || THEMES.emerald;
       const grad = `linear-gradient(135deg, ${th.primary} 0%, ${th.gradEnd} 100%)`;
       document.getElementById('app-header').style.background = grad;
-      document.getElementById('hero-parser-card').style.background = grad;
+      const heroCard = document.getElementById('hero-parser-card');
+      if (heroCard) {
+        heroCard.style.background = state.darkMode ? (th.heroDark || '#1e293b') : (th.heroBg || th.softBg);
+        heroCard.style.borderColor = th.accent + '55';
+      }
       document.getElementById('pdf-banner').style.background = grad;
       document.getElementById('pdf-client-box').style.borderColor = th.accent;
       document.getElementById('pdf-table-head').style.backgroundColor = th.primary;
@@ -3677,6 +3744,43 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
           saveStorage();
       
     
+    
+    // Secure App Reset Logic
+    window.openResetModal = function() {
+      const m = document.getElementById('reset-modal');
+      const inp = document.getElementById('reset-confirm-input');
+      if (inp) inp.value = '';
+      if (m) m.style.display = 'flex';
+    };
+    document.getElementById('btn-close-reset')?.addEventListener('click', () => {
+      document.getElementById('reset-modal').style.display = 'none';
+    });
+    document.getElementById('btn-reset-backup-first')?.addEventListener('click', () => {
+      document.getElementById('btn-export-json')?.click();
+    });
+    document.getElementById('btn-confirm-reset')?.addEventListener('click', () => {
+      const val = (document.getElementById('reset-confirm-input')?.value || '').trim().toUpperCase();
+      if (val !== 'RESET') { showToast('Please type RESET to confirm!'); return; }
+      const mode = document.querySelector('input[name="reset-mode"]:checked')?.value || 'demo';
+      if (mode === 'demo') {
+        state.ledger = [];
+        state.expenses = [];
+        state.clients = [];
+        state.catalog = [];
+        state.docCounters = { quote: 1, proforma: 1, invoice: 1, pos: 1, challan: 1, credit: 1 };
+        saveStorage();
+        document.getElementById('reset-modal').style.display = 'none';
+        renderLedger(); renderStockPage(); renderCRMAndCatalog(); renderAnalytics(); renderGstrSummary(); syncDocSettingsInputs(); updatePreview();
+        showToast('Trial/Demo data cleared! Ready for live billing.');
+      } else {
+        localStorage.removeItem('quoteflow_pro_v2');
+        localStorage.removeItem('quoteflow_pro_v1');
+        localStorage.removeItem('quoteflow_welcomed');
+        showToast('Full Factory Reset complete — reloading...');
+        setTimeout(() => location.reload(), 500);
+      }
+    });
+
     // Cross-Platform Camera + USB/Manual Barcode Scanner
     let barcodeStream = null, barcodeTimer = null, barcodeTargetMode = 'bill';
     function stopBarcodeCam() {
@@ -3689,8 +3793,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       const clean = String(code || '').trim();
       if (!clean) return;
       stopBarcodeCam();
-      document.getElementById('barcode-modal').classList.add('hidden');
-      document.getElementById('barcode-modal').classList.remove('flex');
+      document.getElementById('barcode-modal').style.display = 'none';
       const prod = state.catalog.find(p => (p.barcode && String(p.barcode).trim().toLowerCase() === clean.toLowerCase()) || String(p.id) === clean);
       if (barcodeTargetMode === 'stock') {
         const bcEl = document.getElementById('stk-barcode');
@@ -3715,14 +3818,13 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
         showToast('Barcode ' + clean + ' not in Stock — save it in Stock tab first!');
       }
     }
-    async function openBarcodeScanner(mode) {
+    window.openBarcodeScanner = async function openBarcodeScanner(mode) {
       barcodeTargetMode = mode;
       const modal = document.getElementById('barcode-modal');
       const st = document.getElementById('barcode-cam-status');
       const inp = document.getElementById('barcode-manual-input');
       if (inp) inp.value = '';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.style.display = 'flex';
       setTimeout(() => inp && inp.focus(), 120);
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         if (st) st.textContent = 'Camera unavailable — use USB Gun or type code below';
@@ -3754,8 +3856,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     document.getElementById('btn-scan-stock')?.addEventListener('click', () => openBarcodeScanner('stock'));
     document.getElementById('btn-close-barcode')?.addEventListener('click', () => {
       stopBarcodeCam();
-      document.getElementById('barcode-modal').classList.add('hidden');
-      document.getElementById('barcode-modal').classList.remove('flex');
+      document.getElementById('barcode-modal').style.display = 'none';
     });
     document.getElementById('btn-barcode-apply')?.addEventListener('click', () => handleScannedBarcode(document.getElementById('barcode-manual-input').value));
     document.getElementById('barcode-manual-input')?.addEventListener('keydown', (e) => {
