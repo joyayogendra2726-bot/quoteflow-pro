@@ -32,7 +32,7 @@ jobs:
           mf = "android/app/src/main/AndroidManifest.xml"
           if os.path.exists(mf):
               txt = open(mf).read()
-              perm = '<uses-permission android:name="android.permission.RECORD_AUDIO" />'
+              perm = '<uses-permission android:name="android.permission.CAMERA" />\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
               if perm not in txt:
                   txt = txt.replace('<application', perm + '\n    <application', 1)
               if 'enableOnBackInvokedCallback' not in txt:
@@ -62,7 +62,10 @@ jobs:
                       "    @Override\n"
                       "    public void onStart() {\n"
                       "        super.onStart();\n"
-                      "        if (!backCallbackRegistered) {\n"
+                      "        if (android.os.Build.VERSION.SDK_INT >= 23) {\n"
+                    "            requestPermissions(new String[]{android.Manifest.permission.CAMERA, android.Manifest.permission.RECORD_AUDIO}, 101);\n"
+                    "        }\n"
+                    "        if (!backCallbackRegistered) {\n"
                       "            backCallbackRegistered = true;\n"
                       "            getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {\n"
                       "                @Override\n"
