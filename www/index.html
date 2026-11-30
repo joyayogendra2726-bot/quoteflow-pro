@@ -1675,8 +1675,8 @@ button{cursor:pointer;}
         </label>
       </div>
       <div>
-        <label class="block text-[11px] font-bold text-slate-600 mb-1">Type <code class="text-rose-700 font-extrabold">RESET</code> to confirm</label>
-        <input id="reset-confirm-input" type="text" placeholder="Type RESET" class="field-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase" />
+        <label class="block text-[11px] font-bold text-slate-600 mb-1">Type <code class="text-rose-700 font-extrabold">RESET</code> (or <code>REST</code>) to confirm</label>
+        <input id="reset-confirm-input" type="text" placeholder="Type RESET or REST" class="field-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold uppercase" />
       </div>
       <div class="flex items-center justify-between gap-2 pt-1">
         <button id="btn-reset-backup-first" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl">Backup .json First</button>
@@ -3828,7 +3828,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     });
     document.getElementById('btn-confirm-reset')?.addEventListener('click', () => {
       const val = (document.getElementById('reset-confirm-input')?.value || '').trim().toUpperCase();
-      if (val !== 'RESET') { showToast('Please type RESET to confirm!'); return; }
+      if (val !== 'RESET' && val !== 'REST') { showToast('Please type RESET or REST to confirm!'); return; }
       const mode = document.querySelector('input[name="reset-mode"]:checked')?.value || 'demo';
       if (mode === 'demo') {
         state.ledger = [];
@@ -3841,11 +3841,10 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
         renderLedger(); renderStockPage(); renderCRMAndCatalog(); renderAnalytics(); renderGstrSummary(); syncDocSettingsInputs(); updatePreview();
         showToast('Trial/Demo data cleared! Ready for live billing.');
       } else {
-        localStorage.removeItem('quoteflow_pro_v2');
-        localStorage.removeItem('quoteflow_pro_v1');
-        localStorage.removeItem('quoteflow_welcomed');
+        try { localStorage.clear(); } catch (e) {}
+        document.getElementById('reset-modal').style.display = 'none';
         showToast('Full Factory Reset complete — reloading...');
-        setTimeout(() => location.reload(), 500);
+        setTimeout(() => { window.location.href = window.location.pathname; }, 350);
       }
     });
 
@@ -4263,32 +4262,49 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     safeIcons();
 
     window.handleAppBack = function handleAppBack() {
+      const helpM = document.getElementById('help-modal');
+      if (helpM && helpM.style.display !== 'none' && !helpM.classList.contains('hidden')) {
+        helpM.style.display = 'none'; helpM.classList.add('hidden');
+        return 'HANDLED';
+      }
+      const bcM = document.getElementById('barcode-modal');
+      if (bcM && bcM.style.display === 'flex') {
+        stopBarcodeCam(); bcM.style.display = 'none';
+        return 'HANDLED';
+      }
+      const rstM = document.getElementById('reset-modal');
+      if (rstM && rstM.style.display === 'flex') {
+        rstM.style.display = 'none';
+        return 'HANDLED';
+      }
       const proModal = document.getElementById('pro-modal');
       if (proModal && !proModal.classList.contains('hidden')) {
         proModal.classList.add('hidden');
         proModal.classList.remove('flex');
-        return;
+        return 'HANDLED';
       }
       const welcomeModal = document.getElementById('welcome-modal');
       if (welcomeModal && !welcomeModal.classList.contains('hidden')) {
         welcomeModal.classList.add('hidden');
         welcomeModal.classList.remove('flex');
-        return;
+        return 'HANDLED';
       }
-      if (currentTab !== 'builder') {
+      if (typeof currentTab !== 'undefined' && currentTab !== 'builder') {
         switchTab('builder');
-        return;
+        return 'HANDLED';
       }
       const now = Date.now();
-      if (now - lastBackPress < 2200) {
+      if (now - lastBackPress < 2800) {
         try {
           if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
             window.Capacitor.Plugins.App.exitApp();
           }
         } catch (e) {}
+        return 'EXIT';
       } else {
         lastBackPress = now;
         showToast('Press Back again to exit QuoteFlow Pro');
+        return 'TOAST';
       }
     }
 
