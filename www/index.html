@@ -3716,7 +3716,17 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
         state.isPro = true;
         applyPcBusinessLock(biz);
         saveStorage();
+        updatePreview();
         updatePcAccessCard();
+        document.getElementById('plan-badge').textContent = 'Pro Max';
+        document.getElementById('pc-lock-screen').classList.add('hidden');
+        document.getElementById('pc-lock-screen').classList.remove('flex');
+        err.classList.add('hidden');
+        showToast('Unlocked & Locked to ' + biz);
+      } else {
+        err.classList.remove('hidden');
+      }
+    });
 
     function applyBusinessLogo() {
       const src = state.profile.logo || document.getElementById('app-logo').src;
@@ -3742,9 +3752,67 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
           state.profile.logo = c.toDataURL('image/png');
           if (state.businesses && state.businesses[state.activeBizIdx]) state.businesses[state.activeBizIdx].logo = state.profile.logo;
           saveStorage();
-      
-    
-    
+          applyBusinessLogo();
+          showToast('Company Logo updated!');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+
+    document.getElementById('btn-reset-logo').addEventListener('click', () => {
+      delete state.profile.logo;
+      if (state.businesses && state.businesses[state.activeBizIdx]) delete state.businesses[state.activeBizIdx].logo;
+      saveStorage();
+      applyBusinessLogo();
+      showToast('Logo reset to default');
+    });
+
+    function applyBusinessSign() {
+      const src = state.profile.signImg || '';
+      const p1 = document.getElementById('set-sign-preview');
+      const ph = document.getElementById('set-sign-placeholder');
+      const p2 = document.getElementById('prev-sign-img');
+      if (p1 && ph) {
+        if (src) { p1.src = src; p1.classList.remove('hidden'); ph.classList.add('hidden'); }
+        else { p1.src = ''; p1.classList.add('hidden'); ph.classList.remove('hidden'); }
+      }
+      if (p2) {
+        if (src) { p2.src = src; p2.classList.remove('hidden'); }
+        else { p2.src = ''; p2.classList.add('hidden'); }
+      }
+    }
+
+    document.getElementById('input-biz-sign').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const max = 260;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          state.profile.signImg = c.toDataURL('image/png');
+          saveStorage();
+          applyBusinessSign();
+          showToast('Signature / Stamp uploaded!');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+
+    document.getElementById('btn-reset-sign').addEventListener('click', () => {
+      delete state.profile.signImg;
+      saveStorage();
+      applyBusinessSign();
+      showToast('Signature removed.');
+    });
+
     // Secure App Reset Logic
     window.openResetModal = function() {
       const m = document.getElementById('reset-modal');
@@ -3851,7 +3919,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       } catch (e) {
         if (st) st.textContent = 'Allow Camera permission or type/scan via USB Gun below';
       }
-    }
+    };
     document.getElementById('btn-scan-bill')?.addEventListener('click', () => openBarcodeScanner('bill'));
     document.getElementById('btn-scan-stock')?.addEventListener('click', () => openBarcodeScanner('stock'));
     document.getElementById('btn-close-barcode')?.addEventListener('click', () => {
@@ -3875,7 +3943,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       showToast('Opened WhatsApp Purchase Order for ' + p.name);
     });
 
-    // 80mm Thermal POS Print Mode (Foolproof on BOTH Android APK & Browser)
+    // 80mm Thermal POS Print Mode
     function renderThermalCanvas() {
       const totals = calculateTotals();
       const code = getDocCode(state.docType);
@@ -3993,88 +4061,6 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       await shareOrDownloadFile(new Blob([csv], { type: 'text/csv' }), 'QuoteFlow_GSTR1_HSN_Summary.csv', 'GSTR-1 HSN Summary', 'CA GSTR-1 Export');
     });
 
-    applyBusinessLogo();
-    renderGstrSummary();
-    applyBusinessSign();
-    syncDocSettingsInputs();
-    ['doc-transporter', 'doc-vehicle', 'doc-eway'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('input', updatePreview);
-    });
-          showToast('Company Logo updated!');
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById('btn-reset-logo').addEventListener('click', () => {
-      delete state.profile.logo;
-      if (state.businesses && state.businesses[state.activeBizIdx]) delete state.businesses[state.activeBizIdx].logo;
-      saveStorage();
-      const def = document.getElementById('app-logo').src;
-      document.getElementById('set-logo-preview').src = def;
-      document.getElementById('prev-biz-logo').src = def;
-      showToast('Logo reset to default');
-    });
-
-    function applyBusinessSign() {
-      const src = state.profile.signImg || '';
-      const p1 = document.getElementById('set-sign-preview');
-      const ph = document.getElementById('set-sign-placeholder');
-      const p2 = document.getElementById('prev-sign-img');
-      if (p1 && ph) {
-        if (src) { p1.src = src; p1.classList.remove('hidden'); ph.classList.add('hidden'); }
-        else { p1.src = ''; p1.classList.add('hidden'); ph.classList.remove('hidden'); }
-      }
-      if (p2) {
-        if (src) { p2.src = src; p2.classList.remove('hidden'); }
-        else { p2.src = ''; p2.classList.add('hidden'); }
-      }
-    }
-    document.getElementById('input-biz-sign').addEventListener('change', (e) => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          const max = 260;
-          const scale = Math.min(1, max / Math.max(img.width, img.height));
-          c.width = Math.round(img.width * scale);
-          c.height = Math.round(img.height * scale);
-          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-          state.profile.signImg = c.toDataURL('image/png');
-          saveStorage();
-          applyBusinessSign();
-          showToast('Signature / Stamp uploaded!');
-        };
-        img.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
-    });
-    document.getElementById('btn-reset-sign').addEventListener('click', () => {
-      delete state.profile.signImg;
-      saveStorage();
-      applyBusinessSign();
-      showToast('Signature removed.');
-    });
-
-    applyBusinessLogo();
-    renderBizSwitcher();
-        updatePreview();
-        updatePcAccessCard();
-        document.getElementById('plan-badge').textContent = 'Pro Max';
-        document.getElementById('pc-lock-screen').classList.add('hidden');
-        document.getElementById('pc-lock-screen').classList.remove('flex');
-        err.classList.add('hidden');
-        showToast('Unlocked & Locked to ' + biz);
-      } else {
-        err.classList.remove('hidden');
-      }
-    });
-
     document.getElementById('btn-copy-pc-url').addEventListener('click', () => {
       const u = document.getElementById('pc-portal-url').textContent;
       const ta = document.createElement('textarea'); ta.value = u; document.body.appendChild(ta); ta.select();
@@ -4108,10 +4094,19 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     if (state.lastSync) document.getElementById('last-sync-badge').textContent = 'Synced: ' + state.lastSync;
     document.getElementById('plan-badge').textContent = state.isPro ? 'Pro' : 'Free';
     applyTheme();
+    applyBusinessLogo();
+    applyBusinessSign();
+    syncDocSettingsInputs();
     renderQuickDropdowns();
     renderItemsEditor();
     updatePreview();
     renderLedger();
+    renderStockPage();
+    renderGstrSummary();
+    ['doc-transporter', 'doc-vehicle', 'doc-eway'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updatePreview);
+    });
 
     // Business Switcher & Add 2nd Business
     function renderBizSwitcher() {
