@@ -133,7 +133,8 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="btn-dark-mode" title="Toggle Dark/Light Mode" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1.5 sm:p-2 rounded-lg border border-slate-700 transition">
+        <button id="btn-open-help" title="Quick Help Guide" class="bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs px-2 py-1.5 sm:py-2 rounded-lg border border-white/15 transition">?</button>
+        <button id="btn-dark-mode"  title="Toggle Dark/Light Mode" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1.5 sm:p-2 rounded-lg border border-slate-700 transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <select id="global-currency" class="bg-slate-800 text-slate-100 text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-lg border border-slate-700 focus:outline-none">
@@ -654,31 +655,54 @@
       </div>
     </section>
 
-    <!-- TAB 4: PROFIT & CASHFLOW ANALYTICS -->
+    <!-- TAB 4: PROFIT, EXPENSES & CASHFLOW ANALYTICS -->
     <section id="tab-analytics" class="tab-panel hidden space-y-4">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500">Total Billed</p>
-          <p id="kpi-billed" class="text-lg sm:text-xl font-extrabold mt-1 break-words">₹0</p>
+          <p id="kpi-billed" class="text-lg font-extrabold mt-1 break-words">₹0</p>
         </div>
-        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
           <p class="text-[11px] font-semibold text-slate-500">Collected (Paid)</p>
-          <p id="kpi-paid" class="text-lg sm:text-xl font-extrabold text-emerald-600 mt-1 break-words">₹0</p>
+          <p id="kpi-paid" class="text-lg font-extrabold text-emerald-600 mt-1 break-words">₹0</p>
         </div>
-        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500">Pending Receivables</p>
-          <p id="kpi-pending" class="text-lg sm:text-xl font-extrabold text-rose-600 mt-1 break-words">₹0</p>
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500">Pending Balance</p>
+          <p id="kpi-pending" class="text-lg font-extrabold text-rose-600 mt-1 break-words">₹0</p>
         </div>
-        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-sm">
-          <p class="text-[11px] font-semibold text-slate-500">Est. Net Profit</p>
-          <p id="kpi-profit" class="text-lg sm:text-xl font-extrabold text-indigo-600 mt-1 break-words">₹0</p>
+        <div class="surface-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <p class="text-[11px] font-semibold text-slate-500">Shop Expenses</p>
+          <p id="kpi-expenses" class="text-lg font-extrabold text-amber-600 mt-1 break-words">₹0</p>
+        </div>
+        <div class="col-span-2 lg:col-span-1 surface-card bg-emerald-50 rounded-2xl border border-emerald-200 p-3.5 shadow-sm">
+          <p class="text-[11px] font-bold text-emerald-800">True Net Profit</p>
+          <p id="kpi-profit" class="text-lg font-extrabold text-emerald-700 mt-1 break-words">₹0</p>
         </div>
       </div>
 
-      <div class="surface-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <h3 class="text-sm font-bold mb-3">Revenue Breakdown (Paid vs Pending vs Quotes)</h3>
-        <div class="relative h-72">
-          <canvas id="cashflow-chart"></canvas>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 surface-card bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold">Shop Expense Tracker</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="exp-cat" class="field-input px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
+              <option value="Rent">Shop Rent</option>
+              <option value="Electricity">Electricity Bill</option>
+              <option value="Transport">Transport / Freight</option>
+              <option value="Staff / Tea">Staff / Tea / Misc</option>
+              <option value="Marketing">Marketing / Ads</option>
+            </select>
+            <input id="exp-amt" type="number" min="1" placeholder="Amount" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <input id="exp-note" type="text" placeholder="Note (optional)" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          <button id="btn-add-exp" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold py-2 rounded-xl">+ Add Shop Expense</button>
+          <div id="exp-list" class="space-y-1.5 max-h-48 overflow-y-auto pt-1"></div>
+        </div>
+
+        <div class="lg:col-span-7 surface-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <h3 class="text-sm font-bold mb-3">Revenue vs Expenses &amp; Net Profit</h3>
+          <div class="relative h-72">
+            <canvas id="cashflow-chart"></canvas>
+          </div>
         </div>
       </div>
     </section>
@@ -919,19 +943,50 @@
     </div>
   </div>
 
+  <!-- In-App Quick Help Modal (Gujarati & English) -->
+  <div id="help-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[85] hidden items-center justify-center p-3 sm:p-4">
+    <div class="surface-card bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div>
+          <h3 class="text-base font-extrabold">QuoteFlow Pro — Quick Guide</h3>
+          <p class="text-[11px] text-slate-500">Tap language below</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="help-lang-gu" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white">ગુજરાતી</button>
+          <button id="help-lang-en" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">English</button>
+          <button id="btn-close-help" class="text-slate-400 hover:text-slate-700 p-1 ml-1">×</button>
+        </div>
+      </div>
+      <div id="help-body-gu" class="text-xs text-slate-700 space-y-2 leading-relaxed">
+        <p><strong>1. Quote &amp; Invoice:</strong> <strong>Voice</strong> થી બોલીને અથવા <strong>Auto-Fill</strong> થી બિલ બનાવો. <strong>WhatsApp</strong> દબાવતા જ બિલ સેવ થશે, સ્ટોક ઘટશે અને કલર PDF શેર થશે.</p>
+        <p><strong>2. Stock (માલનો સ્ટોક):</strong> <strong>Stock</strong> ટેબમાં મેન્યુઅલ એન્ટ્રી કરો અથવા સપ્લાયરનું <strong>.pdf</strong> બિલ અપલોડ કરીને 1 ક્લિકમાં સ્ટોક ઉમેરો.</p>
+        <p><strong>3. Ledger &amp; Khata:</strong> જૂનું બિલ ફરી મોકલવા <strong>PDF</strong>, સુધારવા <strong>Edit</strong>, ઉઘરાણી માટે <strong>Chase</strong>, અને CA માટે <strong>Tally CSV</strong> વાપરો.</p>
+        <p><strong>4. Profit &amp; Expenses:</strong> દુકાનના ખર્ચા ઉમેરો અને સાચો ચોખ્ખો નફો જુઓ.</p>
+        <p><strong>5. Cloud Sync &amp; PC:</strong> <strong>Copy Apps Script Code</strong> Google Sheet ના <code>Extensions → Apps Script</code> માં પેસ્ટ કરી Web App URL બનાવો અને Sync કરો.</p>
+      </div>
+      <div id="help-body-en" class="text-xs text-slate-700 space-y-2 leading-relaxed hidden">
+        <p><strong>1. Quote &amp; Invoice:</strong> Speak via <strong>Voice</strong> or type to <strong>Auto-Fill</strong>. Tapping <strong>WhatsApp</strong> auto-saves, deducts stock, and shares your Colored PDF.</p>
+        <p><strong>2. Dedicated Stock Page:</strong> Add stock manually or upload a supplier <strong>.pdf</strong> bill in the <strong>Stock</strong> tab to auto-import items.</p>
+        <p><strong>3. Ledger &amp; Khata:</strong> Tap <strong>PDF</strong> to re-send old bills, <strong>Chase</strong> for reminders, or <strong>CA / Tally CSV</strong> for accounting export.</p>
+        <p><strong>4. Profit &amp; Expenses:</strong> Log shop rent, electricity, or transport in <strong>Profit</strong> to see True Net Profit.</p>
+        <p><strong>5. Cloud Sync &amp; Shop PC:</strong> Paste <strong>Apps Script Code</strong> in Google Sheets (<code>Extensions → Apps Script</code>), deploy as Web App, and paste the URL in <strong>Sync</strong>.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity z-50 max-w-[90vw] text-center"></div>
 
   <script>
     const CURRENCIES = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
     const THEMES = {
-      emerald: { primary: '#0f172a', accent: '#10b981', gradEnd: '#065f46', softBg: '#ecfdf5', softText: '#065f46' },
-      indigo:  { primary: '#1e1b4b', accent: '#6366f1', gradEnd: '#4338ca', softBg: '#eef2ff', softText: '#3730a3' },
-      violet:  { primary: '#2e1065', accent: '#8b5cf6', gradEnd: '#6d28d9', softBg: '#f5f3ff', softText: '#5b21b6' },
-      cobalt:  { primary: '#0c1e3e', accent: '#3b82f6', gradEnd: '#1d4ed8', softBg: '#eff6ff', softText: '#1e40af' },
-      crimson: { primary: '#450a0a', accent: '#e11d48', gradEnd: '#9f1239', softBg: '#fff1f2', softText: '#9f1239' },
-      amber:   { primary: '#27272a', accent: '#f59e0b', gradEnd: '#b45309', softBg: '#fffbeb', softText: '#92400e' },
-      teal:    { primary: '#134e4a', accent: '#14b8a6', gradEnd: '#0f766e', softBg: '#f0fdfa', softText: '#115e59' }
+      emerald: { primary: '#0f172a', accent: '#10b981', gradEnd: '#065f46', softBg: '#ecfdf5', softText: '#065f46', pageBg: 'linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%)' },
+      indigo:  { primary: '#1e1b4b', accent: '#6366f1', gradEnd: '#4338ca', softBg: '#eef2ff', softText: '#3730a3', pageBg: 'linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%)' },
+      violet:  { primary: '#2e1065', accent: '#8b5cf6', gradEnd: '#6d28d9', softBg: '#f5f3ff', softText: '#5b21b6', pageBg: 'linear-gradient(180deg, #f5f3ff 0%, #f8fafc 45%)' },
+      cobalt:  { primary: '#0c1e3e', accent: '#3b82f6', gradEnd: '#1d4ed8', softBg: '#eff6ff', softText: '#1e40af', pageBg: 'linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%)' },
+      crimson: { primary: '#450a0a', accent: '#e11d48', gradEnd: '#9f1239', softBg: '#fff1f2', softText: '#9f1239', pageBg: 'linear-gradient(180deg, #fff1f2 0%, #f8fafc 45%)' },
+      amber:   { primary: '#27272a', accent: '#f59e0b', gradEnd: '#b45309', softBg: '#fffbeb', softText: '#92400e', pageBg: 'linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%)' },
+      teal:    { primary: '#134e4a', accent: '#14b8a6', gradEnd: '#0f766e', softBg: '#f0fdfa', softText: '#115e59', pageBg: 'linear-gradient(180deg, #f0fdfa 0%, #f8fafc 45%)' }
     };
 
     function safeIcons() { try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {} }
@@ -966,6 +1021,9 @@
         upi: 'plastipack@okicici',
         contact: '+91 98765 43210'
       },
+      expenses: [
+        { id: 1, cat: 'Electricity', amt: 1850, note: 'Shop meter', date: '2026-11-25' }
+      ],
       staff: [
         { id: 1, name: 'Ramesh Patel', wage: 600, days: 22 },
         { id: 2, name: 'Suresh Parmar', wage: 550, days: 24 }
@@ -997,6 +1055,7 @@
           if (Array.isArray(p.businesses) && p.businesses.length) state.businesses = p.businesses;
           if (typeof p.activeBizIdx === 'number') state.activeBizIdx = p.activeBizIdx;
           if (Array.isArray(p.staff)) state.staff = p.staff;
+          if (Array.isArray(p.expenses)) state.expenses = p.expenses;
           if (p.profile) state.profile = { ...state.profile, ...p.profile };
           if (Array.isArray(p.ledger)) state.ledger = p.ledger;
           if (Array.isArray(p.clients)) state.clients = p.clients;
@@ -1015,7 +1074,7 @@
     function saveStorage() {
       try {
         localStorage.setItem('quoteflow_pro_v2', JSON.stringify({
-          businesses: state.businesses, activeBizIdx: state.activeBizIdx, staff: state.staff, profile: state.profile,
+          businesses: state.businesses, activeBizIdx: state.activeBizIdx, staff: state.staff, expenses: state.expenses, profile: state.profile,
           ledger: state.ledger,
           clients: state.clients,
           catalog: state.catalog,
@@ -1076,6 +1135,7 @@
       });
 
       document.body.classList.toggle('dark-ui', state.darkMode);
+      document.body.style.background = state.darkMode ? '#070b14' : (th.pageBg || '#f8fafc');
       document.querySelectorAll('.mob-tab').forEach(btn => {
         const active = btn.dataset.tab === (typeof currentTab !== 'undefined' ? currentTab : 'builder');
         btn.style.backgroundColor = active ? th.softBg : '';
@@ -1132,7 +1192,12 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
             </button>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-4 gap-1.5">
+            <div>
+              <label class="block text-[10px] text-slate-500 font-semibold">HSN</label>
+              <input type="text" data-id="${item.id}" data-field="hsn" value="${item.hsn || ''}" placeholder="3923"
+                class="item-input field-input w-full bg-white px-2 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            </div>
             <div>
               <label class="block text-[10px] text-slate-500 font-semibold">Qty</label>
               <input type="number" min="0" step="any" data-id="${item.id}" data-field="qty" value="${item.qty}"
@@ -1397,13 +1462,15 @@
       state.clients.forEach(c => {
         const el = document.createElement('div');
         el.className = 'surface-sub p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
+        const udhar = state.ledger.filter(r => r.status === 'pending' && r.client.toLowerCase() === c.name.toLowerCase()).reduce((acc, r) => acc + Math.max(0, r.total - (r.paidAmt || 0)), 0);
         el.innerHTML = `
           <div class="min-w-0">
             <p class="text-xs font-bold break-words">${c.name}</p>
-            <p class="text-[11px] text-slate-500">${c.phone || 'No phone'}</p>
+            <p class="text-[11px] text-slate-500">${c.phone || 'No phone'} ${udhar > 0 ? '• <strong class="text-rose-600">Due: ' + fmt(udhar) + '</strong>' : '• <span class="text-emerald-600">Clear</span>'}</p>
           </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button data-use-client="${c.id}" class="text-[11px] font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-lg">Use</button>
+          <div class="flex gap-1 shrink-0">
+            ${udhar > 0 ? `<button data-settle-client="${c.id}" class="text-[11px] font-bold bg-emerald-600 text-white px-2 py-1 rounded-lg">Settle</button>` : ''}
+            <button data-use-client="${c.id}" class="text-[11px] font-bold bg-indigo-600 text-white px-2 py-1 rounded-lg">Bill</button>
             <button data-del-client="${c.id}" class="text-[11px] text-rose-500 px-1.5 py-1"><svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
           </div>
         `;
@@ -1431,23 +1498,45 @@
       safeIcons();
     }
 
+    function renderExpenses() {
+      const box = document.getElementById('exp-list');
+      if (!box) return;
+      box.innerHTML = '';
+      state.expenses.forEach(ex => {
+        const row = document.createElement('div');
+        row.className = 'p-2 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-between text-xs';
+        row.innerHTML = `
+          <div class="min-w-0"><span class="font-bold">${ex.cat}</span> <span class="text-slate-500">${ex.note ? '• ' + ex.note : ''}</span></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-bold text-amber-700">${fmt(ex.amt)}</span>
+            <button data-del-exp="${ex.id}" class="text-rose-500 font-bold">×</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
     function renderAnalytics() {
-      let billed = 0, paid = 0, pending = 0, profit = 0, quoteTotal = 0;
+      let billed = 0, paid = 0, pending = 0, grossProfit = 0, quoteTotal = 0;
       state.ledger.forEach(r => {
         if (r.status === 'paid') {
-          billed += r.total; paid += r.total; profit += r.profit;
+          billed += r.total; paid += r.total; grossProfit += r.profit;
         } else if (r.status === 'pending') {
           const p = r.paidAmt || 0;
-          billed += r.total; paid += p; pending += Math.max(0, r.total - p); profit += r.profit;
+          billed += r.total; paid += p; pending += Math.max(0, r.total - p); grossProfit += r.profit;
         } else {
           quoteTotal += r.total;
         }
       });
+      const totalExp = state.expenses.reduce((a, e) => a + (Number(e.amt) || 0), 0);
+      const trueNetProfit = round2(grossProfit - totalExp);
 
       document.getElementById('kpi-billed').textContent = fmt(billed);
       document.getElementById('kpi-paid').textContent = fmt(paid);
       document.getElementById('kpi-pending').textContent = fmt(pending);
-      document.getElementById('kpi-profit').textContent = fmt(profit);
+      document.getElementById('kpi-expenses').textContent = fmt(totalExp);
+      document.getElementById('kpi-profit').textContent = fmt(trueNetProfit);
+      renderExpenses();
 
       const ctx = document.getElementById('cashflow-chart').getContext('2d');
       if (chartInstance) chartInstance.destroy();
@@ -1455,11 +1544,11 @@
       try { if (typeof Chart !== 'undefined') { chartInstance = new Chart(ctx, {
         type: 'bar',
         data: {
-          labels: ['Collected (Paid)', 'Pending Balance', 'Open Quotes', 'Est. Net Profit'],
+          labels: ['Collected', 'Pending', 'Expenses', 'True Net Profit'],
           datasets: [{
             label: `Amount (${state.currency})`,
-            data: [round2(paid), round2(pending), round2(quoteTotal), round2(profit)],
-            backgroundColor: [th.accent, '#f43f5e', '#6366f1', th.primary],
+            data: [round2(paid), round2(pending), round2(totalExp), round2(trueNetProfit)],
+            backgroundColor: [th.accent, '#f43f5e', '#f59e0b', th.primary],
             borderRadius: 8
           }]
         },
@@ -1785,7 +1874,74 @@
       document.getElementById('stk-qty').value = '';
       saveStorage();
       renderStockPage();
-      renderCRMAndCatalog();
+  
+    // Expense Tracker Listeners
+    document.getElementById('btn-add-exp').addEventListener('click', () => {
+      const cat = document.getElementById('exp-cat').value;
+      const amt = Number(document.getElementById('exp-amt').value) || 0;
+      const note = document.getElementById('exp-note').value.trim();
+      if (amt <= 0) { showToast('Enter valid expense amount!'); return; }
+      state.expenses.unshift({ id: Date.now(), cat, amt, note, date: new Date().toISOString().slice(0, 10) });
+      document.getElementById('exp-amt').value = '';
+      document.getElementById('exp-note').value = '';
+      saveStorage();
+      renderAnalytics();
+      showToast(`Added ${cat} expense: ${fmt(amt)}`);
+    });
+
+    document.getElementById('exp-list').addEventListener('click', (e) => {
+      const d = e.target.closest('[data-del-exp]');
+      if (d) {
+        state.expenses = state.expenses.filter(x => String(x.id) !== d.dataset.delExp);
+        saveStorage();
+        renderAnalytics();
+      }
+    });
+
+    // Customer Khata Settle in CRM
+    document.getElementById('crm-list').addEventListener('click', (e) => {
+      const sb = e.target.closest('[data-settle-client]');
+      if (sb) {
+        const c = state.clients.find(x => String(x.id) === sb.dataset.settleClient);
+        if (c) {
+          state.ledger.forEach(r => {
+            if (r.status === 'pending' && r.client.toLowerCase() === c.name.toLowerCase()) {
+              r.status = 'paid';
+              r.paidAmt = r.total;
+            }
+          });
+          saveStorage();
+          renderCRMAndCatalog();
+          renderLedger();
+          showToast(`All pending dues settled for ${c.name}!`);
+        }
+      }
+    });
+
+    // In-App Help Modal Listeners
+    document.getElementById('btn-open-help').addEventListener('click', () => {
+      document.getElementById('help-modal').classList.remove('hidden');
+      document.getElementById('help-modal').classList.add('flex');
+    });
+    document.getElementById('btn-close-help').addEventListener('click', () => {
+      document.getElementById('help-modal').classList.add('hidden');
+      document.getElementById('help-modal').classList.remove('flex');
+    });
+    document.getElementById('help-lang-gu').addEventListener('click', () => {
+      document.getElementById('help-body-gu').classList.remove('hidden');
+      document.getElementById('help-body-en').classList.add('hidden');
+      document.getElementById('help-lang-gu').className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white';
+      document.getElementById('help-lang-en').className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
+    });
+    document.getElementById('help-lang-en').addEventListener('click', () => {
+      document.getElementById('help-body-en').classList.remove('hidden');
+      document.getElementById('help-body-gu').classList.add('hidden');
+      document.getElementById('help-lang-en').className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white';
+      document.getElementById('help-lang-gu').className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700';
+    });
+
+    renderAnalytics();
+    renderCRMAndCatalog();
       renderQuickDropdowns();
       showToast(`Added +${qty} stock for ${name}!`);
     });
