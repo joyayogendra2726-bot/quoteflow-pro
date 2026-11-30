@@ -704,7 +704,10 @@ button{background:transparent;cursor:pointer;}
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Line Items & Margin</label>
               <div class="flex items-center gap-2 flex-wrap">
-                <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[160px]">
+                <button id="btn-scan-bill" type="button" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M12 8v8"/><path d="M17 8v8"/></svg> Scan
+                </button>
+                <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[150px]">
                   <option value="">+ Catalog Item</option>
                 </select>
                 <button id="btn-add-item" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
@@ -992,6 +995,10 @@ button{background:transparent;cursor:pointer;}
             </div>
             <div class="grid grid-cols-2 gap-2">
               <input id="stk-name" type="text" placeholder="Product Name" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              <div class="col-span-2 flex gap-1.5">
+                <input id="stk-barcode" type="text" placeholder="Barcode / SKU (e.g. 890101)" class="field-input flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+                <button id="btn-scan-stock" type="button" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-2 rounded-xl shrink-0">Scan</button>
+              </div>
               <div>
                 <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Add Qty</label>
                 <input id="stk-qty" type="number" min="1" placeholder="e.g. 100" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
@@ -1065,7 +1072,8 @@ button{background:transparent;cursor:pointer;}
             <input id="cat-name" type="text" placeholder="Product Name" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="cat-rate" type="number" placeholder="Sell Rate" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="cat-cost" type="number" placeholder="Your Cost" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-            <input id="cat-stock" type="number" placeholder="Stock Qty" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="cat-stock" type="number" placeholder="Stock Qty" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="cat-barcode" type="text" placeholder="Barcode / SKU" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
           </div>
           <button id="btn-add-cat" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">+ Add Product</button>
           <div class="surface-sub p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2">
@@ -1496,7 +1504,7 @@ button{background:transparent;cursor:pointer;}
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10 સેકન્ડમાં બિલ, Voice &amp; HSN (Quote ટેબ)</span>
           <p class="text-slate-700">• <strong>4 બિલ મોડ:</strong> <strong>Quote</strong>, <strong>Proforma</strong>, <strong>Invoice</strong>, <strong>POS</strong>, <strong>Delivery Challan (DC)</strong> અને <strong>Credit Note (CN)</strong>.</p>
-          <p class="text-slate-700">• <strong>Voice &amp; Auto-Fill:</strong> <strong>Voice</strong> થી બોલો અથવા સેમ્પલ ચિપ્સ વાપરો. CRM માંથી ગ્રાહક, Catalog માંથી આઇટમ, <strong>HSN</strong>, UOM અને <strong>Your Cost</strong> નાખી લાઇવ Net Profit &amp; Margin % જુઓ.</p>
+          <p class="text-slate-700">• <strong>Voice &amp; Auto-Fill:</strong> <strong>Voice</strong> થી બોલો અથવા <strong>Scan</strong> બટનથી Camera / USB Barcode સ્કેન કરો. CRM માંથી ગ્રાહક, Catalog માંથી આઇટમ, <strong>HSN</strong>, UOM અને <strong>Your Cost</strong> નાખી લાઇવ Net Profit &amp; Margin % જુઓ.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
@@ -1551,7 +1559,7 @@ button{background:transparent;cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10-Sec Billing, Voice &amp; HSN (Quote Tab)</span>
-          <p class="text-slate-700">• Switch <strong>Quote / Proforma / Invoice / POS / Challan / Credit Note</strong>. Speak via <strong>Voice</strong> or <strong>Auto-Fill</strong>, pick CRM clients &amp; Catalog items, enter <strong>HSN</strong>, UOM &amp; <strong>Your Cost</strong> for live Net Profit &amp; Margin %.</p>
+          <p class="text-slate-700">• Switch <strong>Quote / Proforma / Invoice / POS / Challan / Credit Note</strong>. Speak via <strong>Voice</strong>, scan via <strong>Camera / USB Barcode</strong>, or <strong>Auto-Fill</strong>, pick CRM clients &amp; Catalog items, enter <strong>HSN</strong>, UOM &amp; <strong>Your Cost</strong> for live Net Profit &amp; Margin %.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
@@ -1585,6 +1593,31 @@ button{background:transparent;cursor:pointer;}
           <p class="text-slate-700">• <strong>PRO PLAN — ₹699/yr (Launch Offer, MRP ₹999) ($9.99/mo):</strong> Unlimited Bills, Logo &amp; Sign, UPI QR, 7 Themes, Stock PDF Reader, CA CSV &amp; Cloud Sync.</p>
           <p class="text-slate-700">• <strong>PRO MAX — ₹1,999/yr ($19.99/mo):</strong> Everything in Pro + Multi-Business (2+), Staff Attendance, WhatsApp Store &amp; <strong>Shop PC Unlock</strong> (<code>QFMAX-...</code> Key).</p>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cross-Platform Barcode Scanner Modal (Mobile Camera + PC Webcam + USB Gun) -->
+  <div id="barcode-modal" style="z-index:999;position:fixed;inset:0;background:rgba(2,6,23,0.84);align-items:center;justify-content:center;padding:12px;" class="fixed inset-0 bg-slate-950/80 hidden items-center justify-center p-3">
+    <div class="surface-card bg-white text-slate-900 rounded-2xl max-w-md w-full p-4 space-y-3 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold">Scan Barcode / QR (Mobile &amp; PC)</h3>
+          <p class="text-[10px] text-slate-500">Camera auto-scan or USB/Bluetooth Barcode Gun</p>
+        </div>
+        <button id="btn-close-barcode" type="button" class="bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold px-2.5 py-1 rounded-lg">Close</button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden bg-slate-900 border border-slate-700">
+        <video id="barcode-video" autoplay playsinline muted style="width:100%;max-height:220px;object-fit:cover;display:block;"></video>
+        <div id="barcode-cam-status" class="text-[11px] font-semibold text-amber-300 bg-slate-950/80 px-3 py-1.5 text-center">Starting camera...</div>
+      </div>
+      <div class="flex gap-2">
+        <input id="barcode-manual-input" type="text" placeholder="Scan USB gun or type Barcode (e.g. 890101)..." class="field-input flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
+        <button id="btn-barcode-apply" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">Apply</button>
+      </div>
+      <div class="flex items-center justify-between text-[10px] text-slate-500">
+        <span>Supports EAN-13, UPC, Code128, QR</span>
+        <button id="btn-barcode-test" type="button" class="text-indigo-700 font-bold underline">Test: 890101</button>
       </div>
     </div>
   </div>
@@ -1783,9 +1816,9 @@ button{background:transparent;cursor:pointer;}
         { id: 3, name: 'FitZone Nutrition', phone: '+919825011223' }
       ],
       catalog: [
-        { id: 1, name: '500ml HDPE Plastic Container', rate: 45, cost: 31, stock: 1200 },
-        { id: 2, name: 'Whey Protein Isolate 2kg', rate: 3200, cost: 2450, stock: 18 },
-        { id: 3, name: 'Custom Mold Job Work', rate: 1500, cost: 900, stock: 8 }
+        { id: 1, name: '500ml HDPE Plastic Container', rate: 45, cost: 31, stock: 1200, barcode: '890101' },
+        { id: 2, name: 'Whey Protein Isolate 2kg', rate: 3200, cost: 2450, stock: 18, barcode: '890102' },
+        { id: 3, name: 'Custom Mold Job Work', rate: 1500, cost: 900, stock: 8, barcode: '890103' }
       ],
       ledger: [
         { id: 'INV-1039', type: 'invoice', client: 'Apex Pharma Ltd', phone: '+919876500112', date: '2026-11-18', due: '2026-11-25', total: 42480, paidAmt: 10000, profit: 11200, currency: 'INR', status: 'pending' },
@@ -2273,7 +2306,7 @@ button{background:transparent;cursor:pointer;}
         el.className = 'surface-sub p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
         el.innerHTML = `
           <div class="min-w-0">
-            <p class="text-xs font-bold break-words">${p.name}</p>
+            <p class="text-xs font-bold break-words">${p.name}${p.barcode ? ` <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${p.barcode}</span>` : ''}</p>
             <p class="text-[11px] text-slate-500">Sell: ${fmt(p.rate)} • Stock: <span class="${(p.stock||0) <= 10 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'}">${p.stock ?? 0}</span>${(p.stock||0) <= 10 ? ' (Low)' : ''}</p>
           </div>
           <div class="flex gap-1 shrink-0">
@@ -2729,7 +2762,7 @@ button{background:transparent;cursor:pointer;}
         row.className = 'surface-sub p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2';
         row.innerHTML = `
           <div class="min-w-0">
-            <p class="text-xs font-bold break-words">${p.name}</p>
+            <p class="text-xs font-bold break-words">${p.name}${p.barcode ? ` <span class="text-[10px] font-mono text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${p.barcode}</span>` : ''}</p>
             <p class="text-[11px] text-slate-500">Cost: ${fmt(p.cost)} • Sell: ${fmt(p.rate)} • Stock: <strong class="${st <= 10 ? 'text-rose-600' : 'text-emerald-700'}">${st}</strong>${st <= 10 ? ' (Low)' : ''}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -3228,7 +3261,7 @@ button{background:transparent;cursor:pointer;}
       const cost = Number(document.getElementById('cat-cost').value) || 0;
       const stock = Number(document.getElementById('cat-stock').value) || 0;
       if (!name) return;
-      state.catalog.unshift({ id: Date.now(), name, rate, cost, stock });
+      const bc = (document.getElementById('cat-barcode')?.value || '').trim(); state.catalog.unshift({ id: Date.now(), name, rate, cost, stock, barcode: bc }); if(document.getElementById('cat-barcode')) document.getElementById('cat-barcode').value='';
       document.getElementById('cat-stock').value = '';
       document.getElementById('cat-name').value = '';
       document.getElementById('cat-rate').value = '';
@@ -3643,6 +3676,93 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
           if (state.businesses && state.businesses[state.activeBizIdx]) state.businesses[state.activeBizIdx].logo = state.profile.logo;
           saveStorage();
       
+    
+    // Cross-Platform Camera + USB/Manual Barcode Scanner
+    let barcodeStream = null, barcodeTimer = null, barcodeTargetMode = 'bill';
+    function stopBarcodeCam() {
+      if (barcodeTimer) { clearInterval(barcodeTimer); barcodeTimer = null; }
+      if (barcodeStream) { barcodeStream.getTracks().forEach(t => t.stop()); barcodeStream = null; }
+      const v = document.getElementById('barcode-video');
+      if (v) v.srcObject = null;
+    }
+    function handleScannedBarcode(code) {
+      const clean = String(code || '').trim();
+      if (!clean) return;
+      stopBarcodeCam();
+      document.getElementById('barcode-modal').classList.add('hidden');
+      document.getElementById('barcode-modal').classList.remove('flex');
+      const prod = state.catalog.find(p => (p.barcode && String(p.barcode).trim().toLowerCase() === clean.toLowerCase()) || String(p.id) === clean);
+      if (barcodeTargetMode === 'stock') {
+        const bcEl = document.getElementById('stk-barcode');
+        if (bcEl) bcEl.value = clean;
+        if (prod) {
+          const sel = document.getElementById('stk-existing-sel');
+          if (sel) { sel.value = String(prod.id); sel.dispatchEvent(new Event('change')); }
+          showToast('Matched Stock: ' + prod.name);
+        } else {
+          showToast('Scanned new barcode ' + clean + ' — enter name & qty!');
+        }
+        return;
+      }
+      if (prod) {
+        const existing = state.items.find(it => it.name.trim().toLowerCase() === prod.name.trim().toLowerCase());
+        if (existing) { existing.qty = (Number(existing.qty) || 0) + 1; }
+        else { state.items.push({ id: Date.now(), name: prod.name, qty: 1, rate: prod.rate, cost: prod.cost, hsn: prod.hsn || '', uom: prod.uom || 'Nos.' }); }
+        renderItemsEditor();
+        updatePreview();
+        showToast('Scanned & Added: ' + prod.name);
+      } else {
+        showToast('Barcode ' + clean + ' not in Stock — save it in Stock tab first!');
+      }
+    }
+    async function openBarcodeScanner(mode) {
+      barcodeTargetMode = mode;
+      const modal = document.getElementById('barcode-modal');
+      const st = document.getElementById('barcode-cam-status');
+      const inp = document.getElementById('barcode-manual-input');
+      if (inp) inp.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => inp && inp.focus(), 120);
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (st) st.textContent = 'Camera unavailable — use USB Gun or type code below';
+        return;
+      }
+      try {
+        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+        const vid = document.getElementById('barcode-video');
+        vid.srcObject = barcodeStream;
+        if ('BarcodeDetector' in window) {
+          if (st) st.textContent = 'Point camera at Barcode / QR (or use USB Gun below)';
+          const det = new window.BarcodeDetector({ formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code'] });
+          barcodeTimer = setInterval(async () => {
+            try {
+              if (vid.readyState >= 2) {
+                const res = await det.detect(vid);
+                if (res && res.length && res[0].rawValue) handleScannedBarcode(res[0].rawValue);
+              }
+            } catch (e) {}
+          }, 250);
+        } else {
+          if (st) st.textContent = 'Live camera on — use USB Gun or type barcode below';
+        }
+      } catch (e) {
+        if (st) st.textContent = 'Allow Camera permission or type/scan via USB Gun below';
+      }
+    }
+    document.getElementById('btn-scan-bill')?.addEventListener('click', () => openBarcodeScanner('bill'));
+    document.getElementById('btn-scan-stock')?.addEventListener('click', () => openBarcodeScanner('stock'));
+    document.getElementById('btn-close-barcode')?.addEventListener('click', () => {
+      stopBarcodeCam();
+      document.getElementById('barcode-modal').classList.add('hidden');
+      document.getElementById('barcode-modal').classList.remove('flex');
+    });
+    document.getElementById('btn-barcode-apply')?.addEventListener('click', () => handleScannedBarcode(document.getElementById('barcode-manual-input').value));
+    document.getElementById('barcode-manual-input')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); handleScannedBarcode(e.target.value); }
+    });
+    document.getElementById('btn-barcode-test')?.addEventListener('click', () => handleScannedBarcode('890101'));
+
     // Low-Stock 1-Tap WhatsApp Purchase Order
     document.getElementById('stk-full-list').addEventListener('click', (e) => {
       const poBtn = e.target.closest('[data-stk-po]');
