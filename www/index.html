@@ -89,7 +89,7 @@
       <div>
         <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">Pro Max — Shop PC &amp; Laptop</span>
         <h2 class="text-xl font-extrabold mt-2">PC / Laptop Access Locked</h2>
-        <p class="text-xs text-slate-500 mt-1">Desktop &amp; Shop PC access is exclusively for <strong>QuoteFlow Pro Max</strong> paid subscribers (₹999/yr or $19.99/mo).</p>
+        <p class="text-xs text-slate-500 mt-1">Desktop &amp; Shop PC access is exclusively for <strong>QuoteFlow Pro Max</strong> paid subscribers (₹1,999/yr or $19.99/mo).</p>
       </div>
       <div class="bg-slate-50 rounded-xl p-3 text-left text-xs text-slate-600 space-y-1 border border-slate-200">
         <p class="font-bold text-slate-800">Included with Pro Max PC License:</p>
@@ -133,7 +133,7 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="btn-open-help" title="Quick Help Guide" class="bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs px-2 py-1.5 sm:py-2 rounded-lg border border-white/15 transition">?</button>
+        <button id="btn-open-help" type="button" onclick="window.openHelpModal && window.openHelpModal()" title="Quick Help Guide" class="bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs px-2.5 py-2 min-w-[36px] min-h-[36px] rounded-lg border border-white/25 transition flex items-center justify-center">?</button>
         <button id="btn-dark-mode"  title="Toggle Dark/Light Mode" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1.5 sm:p-2 rounded-lg border border-slate-700 transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -909,7 +909,7 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 space-y-1.5">
           <span class="text-[10px] font-bold uppercase text-emerald-700">Pro Plan</span>
-          <p class="text-base font-extrabold text-slate-900">₹499<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
+          <p class="text-base font-extrabold text-slate-900">₹1,999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
           <p class="text-[10px] text-slate-500">Global: $9.99/mo</p>
           <ul class="text-[10px] text-slate-700 space-y-1 pt-1">
             <li>• Unlimited Bills &amp; PDFs</li>
@@ -944,7 +944,7 @@
   </div>
 
   <!-- In-App Quick Help Modal (Gujarati & English) -->
-  <div id="help-modal" style="z-index:999;" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
+  <div id="help-modal" style="z-index:999;position:fixed;inset:0;background:rgba(2,6,23,0.78);align-items:center;justify-content:center;padding:16px;" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
     <div class="surface-card bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div>
@@ -1921,12 +1921,14 @@
     });
 
     // In-App Help Modal Listeners
-    document.getElementById('btn-open-help').addEventListener('click', () => {
+    window.openHelpModal = function openHelpModal() {
       const hm = document.getElementById('help-modal');
+      if (!hm) return;
       hm.classList.remove('hidden');
       hm.classList.add('flex');
       hm.style.display = 'flex';
-    });
+    };
+    document.getElementById('btn-open-help').addEventListener('click', window.openHelpModal);
     document.getElementById('btn-close-help').addEventListener('click', () => {
       const hm = document.getElementById('help-modal');
       hm.classList.add('hidden');
