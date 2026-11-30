@@ -133,8 +133,8 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="btn-open-help" type="button" onclick="window.openHelpModal && window.openHelpModal()" title="Quick Help Guide" class="bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs px-2.5 py-2 min-w-[36px] min-h-[36px] rounded-lg border border-white/25 transition flex items-center justify-center">?</button>
-        <button id="btn-dark-mode"  title="Toggle Dark/Light Mode" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1.5 sm:p-2 rounded-lg border border-slate-700 transition">
+        <button id="btn-open-help" type="button" onclick="window.openHelpModal && window.openHelpModal()" title="Quick Help Guide" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-2.5 py-2 min-w-[36px] min-h-[36px] rounded-lg shadow-sm transition flex items-center justify-center">?</button>
+        <button id="btn-dark-mode"  title="Toggle Dark/Light Mode" class="bg-indigo-600/80 hover:bg-indigo-500 text-white p-1.5 sm:p-2 rounded-lg border border-indigo-400/40 transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <select id="global-currency" class="bg-slate-800 text-slate-100 text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-lg border border-slate-700 focus:outline-none">
@@ -214,15 +214,15 @@
         </div>
 
         <div class="flex flex-wrap gap-1.5 mt-2.5">
-          <button class="sample-chip text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700 transition"
+          <button class="sample-chip text-[11px] bg-emerald-600/25 hover:bg-emerald-500/40 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/40 font-semibold transition"
             data-sample="500 Plastic Containers @ 45 + 18% GST for Patel Traders">
             + 500 Containers @ 45
           </button>
-          <button class="sample-chip text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700 transition"
+          <button class="sample-chip text-[11px] bg-emerald-600/25 hover:bg-emerald-500/40 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/40 font-semibold transition"
             data-sample="10 Whey Protein 2kg @ 3200 + 18% GST for FitZone Gym">
             + 10 Whey Protein @ 3200
           </button>
-          <button class="sample-chip text-[11px] bg-slate-800/90 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700 transition"
+          <button class="sample-chip text-[11px] bg-emerald-600/25 hover:bg-emerald-500/40 text-emerald-200 px-2.5 py-1 rounded-lg border border-emerald-400/40 font-semibold transition"
             data-sample="1 Mobile App UI Design @ 850 + 0% GST for NovaTech LLC">
             + Freelance $850
           </button>
@@ -266,7 +266,7 @@
             <select id="quick-client-select" class="field-input flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50">
               <option value="">-- Pick Saved Client (CRM) --</option>
             </select>
-            <button id="btn-save-client-quick" class="text-xs font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 px-3 py-2 rounded-xl shrink-0">
+            <button id="btn-save-client-quick" class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-3 py-2 rounded-xl shadow-sm shrink-0">
               + Save Client
             </button>
           </div>
@@ -310,7 +310,7 @@
                 <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[160px]">
                   <option value="">+ Catalog Item</option>
                 </select>
-                <button id="btn-add-item" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1">
+                <button id="btn-add-item" class="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg> Add Row
                 </button>
               </div>
@@ -351,6 +351,19 @@
             </div>
           </div>
 
+          <!-- Transport & E-Way Bill (Optional B2B) -->
+          <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-amber-900 uppercase">Transport &amp; E-Way Bill (Optional)</span>
+              <span class="text-[10px] font-semibold text-amber-700">For GST Dispatch / B2B</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="doc-transporter" type="text" placeholder="Transporter Name" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none" />
+              <input id="doc-vehicle" type="text" placeholder="Vehicle No. (GJ-01-...)" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none" />
+              <input id="doc-eway" type="text" placeholder="E-Way Bill No." class="field-input w-full px-2.5 py-1.5 rounded-lg border border-amber-200 bg-white text-xs focus:outline-none" />
+            </div>
+          </div>
+
           <!-- Notes -->
           <div>
             <label class="block text-xs font-semibold text-slate-500 mb-1">Terms &amp; Conditions (Price, Packing, Validity, Jurisdiction)</label>
@@ -374,7 +387,7 @@
 
           <!-- Action Buttons -->
           <div class="grid grid-cols-3 gap-2 pt-1">
-            <button id="btn-save-doc" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3 px-2 rounded-xl transition flex items-center justify-center gap-1">
+            <button id="btn-save-doc" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-3 px-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> <span>Save</span>
             </button>
             <button id="btn-download-png" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-3 px-2 rounded-xl transition flex items-center justify-center gap-1">
@@ -391,8 +404,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Branded Preview</span>
             <div class="flex items-center gap-1.5">
-              <button id="btn-native-print" class="text-xs font-semibold text-slate-700 hover:text-slate-950 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">Print</button>
-              <button id="btn-print-pdf" class="text-xs font-semibold text-slate-700 hover:text-slate-950 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">
+              <button id="btn-native-print" class="text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">Print</button>
+              <button id="btn-print-pdf" class="text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> Save Color PDF
               </button>
             </div>
@@ -434,6 +447,7 @@
               <div id="prev-meta-strip" class="sm:col-span-5 p-3 bg-slate-50/70 space-y-1 border-t sm:border-t-0 border-slate-300">
                 <p id="prev-client-attn" class="text-slate-700 break-words"></p>
                 <p id="prev-doc-subject" class="font-semibold text-slate-900 break-words"></p>
+                <p id="prev-doc-transport" class="text-[10px] text-slate-600 break-words"></p>
               </div>
             </div>
 
@@ -460,7 +474,16 @@
               <div id="prev-bank-box" class="sm:col-span-6 p-3 sm:border-r border-slate-800 space-y-1 bg-slate-50/50">
                 <p class="font-extrabold text-slate-900 uppercase text-[10px]">Bank &amp; Payment Details</p>
                 <p id="prev-bank-details" class="text-slate-700 break-words"></p>
-                <a id="btn-upi-pay" href="#" class="inline-block mt-1 text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-emerald-600 text-white hidden">Pay via UPI</a>
+                <div class="flex items-center gap-2.5 pt-1 flex-wrap">
+                  <div id="prev-qr-wrap" class="hidden flex items-center gap-2 bg-white p-1.5 rounded-lg border border-slate-300">
+                    <canvas id="prev-upi-qr" width="68" height="68" class="shrink-0"></canvas>
+                    <div class="text-[9px] leading-tight">
+                      <p class="font-extrabold text-slate-900 uppercase">Scan UPI QR</p>
+                      <p id="prev-qr-amt" class="font-bold text-emerald-700 mt-0.5"></p>
+                    </div>
+                  </div>
+                  <a id="btn-upi-pay" href="#" class="inline-block text-[10px] font-bold uppercase px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white hidden">Pay via UPI</a>
+                </div>
               </div>
               <div class="sm:col-span-6 divide-y divide-slate-300">
                 <div class="flex justify-between px-3 py-1.5"><span>Total / Subtotal</span><span id="prev-subtotal" class="font-semibold">₹0</span></div>
@@ -495,7 +518,8 @@
               </div>
               <div class="sm:col-span-5 p-3 flex flex-col justify-between text-right border-t sm:border-t-0 border-slate-300">
                 <p class="font-bold text-slate-900">For, <span id="prev-sign-biz">PlastiPack &amp; Co.</span></p>
-                <p id="prev-sign-owner" class="text-slate-500 mt-6 font-semibold">Authorized Signatory</p>
+                <img id="prev-sign-img" src="" alt="Signature" class="h-10 max-w-[140px] object-contain ml-auto my-1 hidden" />
+                <p id="prev-sign-owner" class="text-slate-500 mt-3 font-semibold">Authorized Signatory</p>
               </div>
             </div>
           </div>
@@ -629,7 +653,7 @@
             <input id="crm-name" type="text" placeholder="Client / Shop Name" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="crm-phone" type="tel" placeholder="WhatsApp (+91...)" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
           </div>
-          <button id="btn-add-crm" class="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">+ Add Client</button>
+          <button id="btn-add-crm" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm">+ Add Client</button>
           <div id="crm-list" class="space-y-2 pt-2"></div>
         </div>
 
@@ -753,10 +777,10 @@
             <button id="btn-cloud-upload" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg> Backup Now
             </button>
-            <button id="btn-cloud-restore" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
+            <button id="btn-cloud-restore" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="m8 17 4 4 4-4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg> Restore Phone
             </button>
-            <button id="btn-copy-gas" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-2.5 rounded-xl">
+            <button id="btn-copy-gas" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-3 py-2.5 rounded-xl shadow-sm">
               Copy Apps Script Code
             </button>
           </div>
@@ -783,7 +807,7 @@
             <textarea id="recovery-key-box" rows="3" placeholder="Click Generate Key or paste your saved key here..."
               class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-[11px] font-mono"></textarea>
             <div class="flex flex-wrap gap-2">
-              <button id="btn-gen-key" class="bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg">Generate & Copy Key</button>
+              <button id="btn-gen-key" class="bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm">Generate & Copy Key</button>
               <button id="btn-restore-key" class="bg-emerald-600 text-white text-xs font-bold px-3 py-2 rounded-lg">Restore from Key</button>
             </div>
           </div>
@@ -864,7 +888,46 @@
                   Upload Logo
                   <input id="input-biz-logo" type="file" accept="image/*" class="hidden" />
                 </label>
-                <button id="btn-reset-logo" type="button" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Reset</button>
+                <button id="btn-reset-logo" type="button" class="bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Reset</button>
+              </div>
+            </div>
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-3 p-3 rounded-xl bg-violet-50/70 border border-violet-200">
+            <img id="set-sign-preview" src="" alt="Signature" class="w-20 h-12 rounded-lg object-contain border border-violet-300 bg-white shrink-0 hidden" />
+            <div id="set-sign-placeholder" class="w-20 h-12 rounded-lg border border-dashed border-violet-300 bg-white flex items-center justify-center text-[10px] font-bold text-violet-400 shrink-0">Sign/Stamp</div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <p class="text-xs font-bold text-slate-800">Authorized Signature / Rubber Stamp (For Print &amp; PDF)</p>
+              <div class="flex flex-wrap gap-2">
+                <label class="bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                  Upload Sign / Stamp
+                  <input id="input-biz-sign" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="btn-reset-sign" type="button" class="bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Reset</button>
+              </div>
+            </div>
+          </div>
+          <div class="sm:col-span-2 p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+            <p class="text-xs font-bold text-sky-900">Document Numbering &amp; Financial Year (Separate Per Type)</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">FY Suffix</label>
+                <input id="set-doc-fy" type="text" placeholder="26-27" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Quote Next #</label>
+                <input id="set-num-quote" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Proforma Next #</label>
+                <input id="set-num-proforma" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Invoice Next #</label>
+                <input id="set-num-invoice" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">POS Next #</label>
+                <input id="set-num-pos" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
               </div>
             </div>
           </div>
@@ -894,7 +957,7 @@
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button id="btn-save-settings"  class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition">
+          <button id="btn-save-settings"  class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
           Save Business Profile
           </button>
           <button id="btn-add-business" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">+ Add 2nd Business</button>
@@ -956,7 +1019,7 @@
         </div>
         <div class="p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50/70 space-y-1.5">
           <span class="text-[10px] font-bold uppercase text-indigo-700">Pro Max</span>
-          <p class="text-base font-extrabold text-slate-900">₹999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
+          <p class="text-base font-extrabold text-slate-900">₹1,999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
           <p class="text-[10px] text-slate-500">Global: $19.99/mo</p>
           <ul class="text-[10px] text-slate-700 space-y-1 pt-1">
             <li>• Everything in Pro</li>
@@ -994,83 +1057,115 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button id="help-lang-gu" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-400 text-slate-950">ગુજરાતી</button>
           <button id="help-lang-en" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 text-white">English</button>
-          <button id="btn-close-help" class="text-white/80 hover:text-white text-lg font-bold px-2 py-0.5 ml-1">×</button>
+          <button id="btn-close-help" class="bg-rose-500/90 hover:bg-rose-500 text-white text-sm font-bold px-2.5 py-1 rounded-lg ml-1">×</button>
         </div>
       </div>
 
       <div id="help-body-gu" class="p-4 space-y-2.5 overflow-y-auto text-xs leading-relaxed">
         <div class="p-3 rounded-2xl bg-emerald-50 border-l-4 border-emerald-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">1. શરૂઆત &amp; દુકાન સેટઅપ (Theme ટેબ)</span>
-          <p class="text-slate-700">• <strong>Welcome &amp; Profile:</strong> દુકાનનું નામ, શહેર, <code>GSTIN</code>, ફોન અને <strong>UPI ID</strong> (1-ટેપ Pay લિંક માટે) સેવ કરો.</p>
-          <p class="text-slate-700">• <strong>Multi-Business &amp; Themes:</strong> <strong>+ Add 2nd Business</strong> થી 2+ કંપની ઉમેરો. 7 કલર થીમ્સ, <strong>Dark Mode</strong> અને કરન્સી (<code>₹ / $ / € / £</code>) બદલો.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">1. દુકાન સેટઅપ, લોગો &amp; સહી (Theme ટેબ)</span>
+          <p class="text-slate-700">• <strong>પ્રોફાઇલ:</b> દુકાનનું નામ, શહેર, <code>GSTIN</code>, ફોન, Email, Bank IFSC/A/C અને <strong>UPI ID</strong> સેવ કરો.</p>
+          <p class="text-slate-700">• <strong>લોગો &amp; સહી/સ્ટમ્પ:</strong> <strong>Upload Logo</strong> થી પોતાનો લોગો અને <strong>Upload Sign / Stamp</strong> થી સહી/સિક્કો અપલોડ કરો — બંને Print અને PDF માં છપાશે.</p>
+          <p class="text-slate-700">• <strong>Multi-Business &amp; Themes:</strong> <strong>+ Add 2nd Business</strong> થી 2+ કંપની, 7 કલર થીમ્સ, <strong>Dark Mode</strong> અને કરન્સી (<code>₹ / $ / € / £</code>) બદલો.</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-sky-50 border-l-4 border-sky-600 space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-600 text-white">2. અલગ બિલ નંબર &amp; Financial Year</span>
+          <p class="text-slate-700">• <strong>GST મુજબ સિરિયલ:</strong> Quote (<code>001-Q-26-27</code>), Proforma (<code>001-PI-26-27</code>), Invoice (<code>001-I-26-27</code>) અને POS (<code>001-POS-26-27</code>) માટે અલગ ઓટો-નંબર ચાલે છે.</p>
+          <p class="text-slate-700">• <strong>કસ્ટમ સ્ટાર્ટ નંબર:</strong> Theme ટેબમાં <strong>FY Suffix</strong> (<code>26-27</code>) અને દરેક બિલનો શરૂઆતનો નંબર ગમે ત્યારે બદલો — Quotation બનાવવાથી Invoice સિરિયલ તૂટતી નથી.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">2. 10 સેકન્ડમાં બિલ &amp; Voice (Quote ટેબ)</span>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10 સેકન્ડમાં બિલ, Voice &amp; HSN (Quote ટેબ)</span>
           <p class="text-slate-700">• <strong>4 બિલ મોડ:</strong> <strong>Quote</strong>, <strong>Proforma</strong>, <strong>Invoice</strong> (GST) અને <strong>POS</strong> (ત્વરિત રોકડ બિલ).</p>
-          <p class="text-slate-700">• <strong>Voice &amp; Auto-Fill:</strong> પીળા <strong>Voice</strong> બટનથી બોલો અથવા સેમ્પલ ચિપ્સ વાપરો. <strong>Pick Saved Client</strong> અને <strong>+ Catalog Item</strong> થી ગ્રાહક/માલ ઉમેરો.</p>
-          <p class="text-slate-700">• <strong>HSN &amp; ચોખ્ખો નફો:</strong> <strong>HSN</strong> કોડ અને <strong>Your Cost</strong> નાખતા જ લાઇવ Net Profit અને Margin % દેખાશે.</p>
+          <p class="text-slate-700">• <strong>Voice &amp; Auto-Fill:</strong> <strong>Voice</strong> થી બોલો અથવા સેમ્પલ ચિપ્સ વાપરો. CRM માંથી ગ્રાહક, Catalog માંથી આઇટમ, <strong>HSN</strong>, UOM અને <strong>Your Cost</strong> નાખી લાઇવ Net Profit &amp; Margin % જુઓ.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">3. GST, Round-Off &amp; WhatsApp PDF</span>
-          <p class="text-slate-700">• <strong>Tax &amp; Balance:</strong> <code>Single GST</code> કે <code>CGST + SGST (50/50)</code>, Discount %, Shipping, <strong>Auto Round-Off</strong> અને <strong>Advance Paid</strong> થી Balance Due ગણાય છે.</p>
-          <p class="text-slate-700">• <strong>1-ક્લિક WhatsApp PDF:</strong> લીલું <strong>WhatsApp</strong> દબાવતા જ બિલ સેવ થશે, સ્ટોક ઘટશે અને 3D લોગોવાળી કલર PDF શેર થશે (<strong>Save Color PDF</strong> / <strong>PNG</strong> પણ ઉપલબ્ધ).</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">4. GST, Transport/E-Way, UPI QR &amp; PDF</span>
+          <p class="text-slate-700">• <strong>Transport &amp; E-Way Bill:</strong> B2B/ટ્રાન્સપોર્ટ બિલ માટે <strong>Transporter</strong>, <b>Vehicle No.</b> અને <strong>E-Way Bill No.</strong> ઉમેરો.</p>
+          <p class="text-slate-700">• <strong>ઓટો Scannable UPI QR:</strong> બિલ પર Balance Due રકમ સાથેનો UPI QR Code ઓટો પ્રિન્ટ થાય છે. <strong>Print</strong>, <strong>Save Color PDF</strong> કે લીલા <strong>WhatsApp</strong> થી બોક્સ્ડ ટેબલવાળી કલર PDF મોકલો.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-violet-50 border-l-4 border-violet-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">4. અલગ Stock પેજ (Manual + PDF Reader)</span>
-          <p class="text-slate-700">• <strong>Manual &amp; Auto PDF:</strong> ખરીદેલો માલ મેન્યુઅલી ઉમેરો અથવા સપ્લાયરનું <strong>.pdf / .csv / .txt</strong> બિલ અપલોડ કરીને 1 ક્લિકમાં સ્ટોકમાં જમા કરો.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">5. અલગ Stock પેજ (Manual + Purchase PDF Reader)</span>
+          <p class="text-slate-700">• <strong>Manual &amp; Auto PDF:</strong> ખરીદેલો માલ મેન્યુઅલી ઉમેરો અથવા સપ્લાયરનું <strong>.pdf / .csv / .txt</strong> બિલ અપલોડ કરીને 1 ક્લિકમાં સ્ટોકમાં જમા કરો. Invoice/POS સેવ થતા સ્ટોક ઓટો ઘટશે.</p>
           <p class="text-slate-700">• <strong>Live Stock Alert:</strong> કુલ સ્ટોક વેલ્યુ, Low Stock (≤10) એલર્ટ અને <strong>+10 / -1</strong> કંટ્રોલ.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-rose-50 border-l-4 border-rose-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">5. Ledger, WhatsApp Chaser &amp; CA CSV</span>
-          <p class="text-slate-700">• <strong>જૂના બિલ &amp; ઉઘરાણી:</strong> સર્ચ/ફિલ્ટર કરો, ભૂલેલું બિલ ફરી મોકલવા <strong>PDF</strong>, સુધારવા <strong>Edit</strong>, મહિને રિપીટ માટે <strong>Repeat</strong>, <strong>To Invoice</strong> અને <strong>Mark Paid</strong> દબાવો.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">6. Ledger, WhatsApp Chaser &amp; CA / Tally CSV</span>
+          <p class="text-slate-700">• <strong>જૂના બિલ ફરી મોકલો:</strong> સર્ચ/ફિલ્ટર કરો, <strong>PDF</strong> દબાવી જૂનું બિલ ફરી મોકલો, અથવા <strong>Edit</strong>, <strong>Repeat</strong>, <strong>To Invoice</strong> અને <strong>Mark Paid</strong> વાપરો.</p>
           <p class="text-slate-700">• <strong>Chaser &amp; CA:</strong> <strong>EN/GU/HI</strong> અને 3 ટૉનમાં <strong>Chase</strong> કરો; <strong>CA / Tally CSV</strong> થી હિસાબ Export કરો.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-teal-50 border-l-4 border-teal-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-teal-600 text-white">6. CRM ખાતાવહી, Staff &amp; Profit ખર્ચા</span>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-teal-600 text-white">7. CRM ખાતાવહી, Staff &amp; Profit ખર્ચા</span>
           <p class="text-slate-700">• <strong>CRM &amp; WhatsApp Store:</strong> દરેક ગ્રાહકનું કુલ બાકી (<strong>Due</strong>) અને <strong>Settle</strong> બટન; <strong>WhatsApp Store</strong> થી આખું પ્રાઇસ-લિસ્ટ મોકલો.</p>
           <p class="text-slate-700">• <strong>Staff &amp; Expenses:</strong> સ્ટાફની <strong>+P / +H</strong> હાજરીથી ઓટો પગાર ગણો, અને <strong>Profit</strong> ટેબમાં દુકાન ખર્ચા ઉમેરી <strong>True Net Profit</strong> ચાર્ટ જુઓ.</p>
         </div>
 
-        <div class="p-3 rounded-2xl bg-sky-50 border-l-4 border-sky-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-600 text-white">7. Cloud Sync, Shop PC &amp; સ્માર્ટ Back</span>
-          <p class="text-slate-700">• <strong>Google Sheet Sync:</strong> <strong>Copy Apps Script Code</strong> Google Sheet ના <code>Extensions → Apps Script</code> માં પેસ્ટ કરી Web App (<code>Anyone</code>) Deploy કરો અને URL + Sync ID + PIN થી <strong>Backup / Restore</strong> કરો (ઓફલાઇન <strong>.json</strong> / <strong>Recovery Key</strong> પણ છે).</p>
-          <p class="text-slate-700">• <strong>Shop PC &amp; Back:</strong> Pro Max માં <strong>PC Link</strong> + <code>QFMAX-...</code> Key થી દુકાનના PC માં અનલોક કરો. એપમાંથી Back દબાવતા Quote ટેબ પર આવશો અને 2 વાર Back થી જ એપ બંધ થશે.</p>
+        <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Google Sheet Cloud Sync &amp; સ્માર્ટ Back</span>
+          <p class="text-slate-700">• <strong>Google Sheet Sync:</strong> <strong>Copy Apps Script Code</strong> Google Sheet ના <code>Extensions → Apps Script</code> માં પેસ્ટ કરી Web App (<code>Anyone</code>) Deploy કરો અને URL + Sync ID + PIN થી <strong>Backup / Restore</strong> કરો (<strong>.json</strong> અને <strong>Recovery Key</strong> પણ છે).</p>
+          <p class="text-slate-700">• <strong>સ્માર્ટ Back:</strong> એપમાં Back દબાવતા Quote ટેબ પર આવશો અને 2 વાર Back થી જ એપ બંધ થશે.</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-900 text-white">9. સબ્સ્ક્રિપ્શન પ્લાન &amp; Shop PC Unlock</span>
+          <p class="text-slate-700">• <strong>PRO PLAN — ₹999/વર્ષ ($9.99/mo):</strong> અનલિમિટેડ બિલ, Logo &amp; Sign, UPI QR, 7 થીમ, Stock PDF Reader, CA CSV અને Cloud Sync.</p>
+          <p class="text-slate-700">• <strong>PRO MAX — ₹1,999/વર્ષ ($19.99/mo):</strong> Pro ના બધા ફીચર્સ + Multi-Business (2+), Staff Attendance, WhatsApp Store અને <strong>Shop PC Unlock</strong> (<code>QFMAX-...</code> Key).</p>
         </div>
       </div>
 
       <div id="help-body-en" class="p-4 space-y-2.5 overflow-y-auto text-xs leading-relaxed hidden">
         <div class="p-3 rounded-2xl bg-emerald-50 border-l-4 border-emerald-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">1. Setup, Multi-Business &amp; Themes</span>
-          <p class="text-slate-700">• Save Shop Name, City, <code>GSTIN</code>, Phone &amp; <strong>UPI ID</strong> in <strong>Theme</strong>. Add 2+ companies via <strong>+ Add 2nd Business</strong>, pick 7 jewel-tone themes, Dark Mode &amp; Currency.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-600 text-white">1. Business Setup, Logo &amp; Sign (Theme Tab)</span>
+          <p class="text-slate-700">• Save Business Name, City, <code>GSTIN</code>, Phone, Email, Bank IFSC/A/C &amp; <strong>UPI ID</strong>. Upload your <strong>Company Logo</strong> and <strong>Signature / Rubber Stamp</strong> for Print &amp; Colored PDF.</p>
+          <p class="text-slate-700">• Add 2+ companies via <strong>+ Add 2nd Business</strong>, switch 7 jewel-tone themes, Dark Mode &amp; Currency (₹/$/€/£).</p>
         </div>
+
+        <div class="p-3 rounded-2xl bg-sky-50 border-l-4 border-sky-600 space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-600 text-white">2. Separate Doc Numbering &amp; Financial Year</span>
+          <p class="text-slate-700">• Independent auto-incrementing serial numbers for Quote (<code>001-Q-26-27</code>), Proforma (<code>001-PI-26-27</code>), Invoice (<code>001-I-26-27</code>), and POS (<code>001-POS-26-27</code>).</p>
+          <p class="text-slate-700">• Customize <strong>FY Suffix</strong> (<code>26-27</code>) and each type's starting number anytime in <strong>Theme</strong> — Quotes never break your GST Invoice sequence.</p>
+        </div>
+
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">2. 10-Sec Billing, Voice &amp; HSN</span>
-          <p class="text-slate-700">• Switch <strong>Quote / Proforma / Invoice / POS</strong>. Speak via <strong>Voice</strong> or <strong>Auto-Fill</strong>, pick CRM clients &amp; Catalog items, enter <strong>HSN</strong> &amp; <strong>Your Cost</strong> for live Net Profit &amp; Margin %.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10-Sec Billing, Voice &amp; HSN (Quote Tab)</span>
+          <p class="text-slate-700">• Switch <strong>Quote / Proforma / Invoice / POS</strong>. Speak via <strong>Voice</strong> or <strong>Auto-Fill</strong>, pick CRM clients &amp; Catalog items, enter <strong>HSN</strong>, UOM &amp; <strong>Your Cost</strong> for live Net Profit &amp; Margin %.</p>
         </div>
+
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">3. GST Split, Balance &amp; WhatsApp PDF</span>
-          <p class="text-slate-700">• Toggle <code>Single GST/VAT</code> or <code>CGST+SGST</code>, Discount, Shipping, <strong>Auto Round-Off</strong> &amp; Advance Paid. Tapping <strong>WhatsApp</strong> auto-saves, deducts stock, and shares your Colored PDF.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">4. GST, Transport/E-Way, UPI QR &amp; PDF</span>
+          <p class="text-slate-700">• Add optional <strong>Transporter</strong>, <strong>Vehicle No.</strong> &amp; <strong>E-Way Bill No.</strong> for B2B dispatch.</p>
+          <p class="text-slate-700">• Auto-generated <strong>Scannable UPI QR Code</strong> prints on INR bills for the exact Balance Due. Tap <strong>Print</strong>, <strong>Save Color PDF</strong>, or <strong>WhatsApp</strong>.</p>
         </div>
+
         <div class="p-3 rounded-2xl bg-violet-50 border-l-4 border-violet-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">4. Dedicated Stock &amp; Auto PDF Reader</span>
-          <p class="text-slate-700">• Add stock manually or upload supplier <strong>.pdf / .csv / .txt</strong> bills to auto-import items. Monitor Stock Value, Low Stock (≤10) &amp; <strong>+10 / -1</strong> controls.</p>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">5. Dedicated Stock &amp; Auto Purchase PDF Reader</span>
+          <p class="text-slate-700">• Add stock manually or upload supplier <strong>.pdf / .csv / .txt</strong> bills to auto-import items. Invoices &amp; POS receipts auto-deduct sold stock; track Stock Value &amp; Low Stock (≤10).</p>
         </div>
+
         <div class="p-3 rounded-2xl bg-rose-50 border-l-4 border-rose-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">5. Ledger, Chaser &amp; CA / Tally CSV</span>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">6. Ledger, Chaser &amp; CA / Tally CSV</span>
           <p class="text-slate-700">• Search/filter bills, tap <strong>PDF</strong> to re-send old bills, <strong>Edit</strong>, <strong>Repeat</strong>, <strong>To Invoice</strong>, <strong>Mark Paid</strong>, <strong>EN/GU/HI Chase</strong>, and export <strong>CA / Tally CSV</strong>.</p>
         </div>
+
         <div class="p-3 rounded-2xl bg-teal-50 border-l-4 border-teal-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-teal-600 text-white">6. CRM Khata, Staff &amp; Expenses</span>
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-teal-600 text-white">7. CRM Khata, Staff &amp; True Net Profit</span>
           <p class="text-slate-700">• Track client Udhar dues with <strong>Settle</strong>, share <strong>WhatsApp Store</strong> catalog, mark staff <strong>+P / +H</strong> wages, and log shop expenses in <strong>Profit</strong> for True Net Profit.</p>
         </div>
-        <div class="p-3 rounded-2xl bg-sky-50 border-l-4 border-sky-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sky-600 text-white">7. Cloud Sync, Shop PC &amp; Smart Back</span>
-          <p class="text-slate-700">• Paste <strong>Apps Script Code</strong> in Google Sheets (<code>Extensions → Apps Script</code>), deploy Web App (<code>Anyone</code>), and sync across phones/PC. Unlock Shop PC with your <code>QFMAX-...</code> Key.</p>
+
+        <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Google Sheet Cloud Sync &amp; Smart Back</span>
+          <p class="text-slate-700">• Paste <strong>Apps Script Code</strong> in Google Sheets (<code>Extensions → Apps Script</code>), deploy Web App (<code>Anyone</code>), and sync across phone &amp; PC. Also includes <strong>.json</strong> &amp; <strong>Recovery Key</strong> + double-tap Back protection.</p>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-900 text-white">9. Subscription Plans &amp; Shop PC Unlock</span>
+          <p class="text-slate-700">• <strong>PRO PLAN — ₹999/yr ($9.99/mo):</strong> Unlimited Bills, Logo &amp; Sign, UPI QR, 7 Themes, Stock PDF Reader, CA CSV &amp; Cloud Sync.</p>
+          <p class="text-slate-700">• <strong>PRO MAX — ₹1,999/yr ($19.99/mo):</strong> Everything in Pro + Multi-Business (2+), Staff Attendance, WhatsApp Store &amp; <strong>Shop PC Unlock</strong> (<code>QFMAX-...</code> Key).</p>
         </div>
       </div>
     </div>
@@ -1093,11 +1188,124 @@
 
     function safeIcons() { try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {} }
     const DOC_META = {
-      quote:    { prefix: 'QT',  label: 'QUOTATION' },
+      quote:    { prefix: 'Q',   label: 'QUOTATION' },
       proforma: { prefix: 'PI',  label: 'PROFORMA INVOICE' },
-      invoice:  { prefix: 'INV', label: 'TAX INVOICE' },
+      invoice:  { prefix: 'I',   label: 'GST TAX INVOICE' },
       pos:      { prefix: 'POS', label: 'POS RECEIPT' }
     };
+    function getDocCode(type = state.docType) {
+      const meta = DOC_META[type] || DOC_META.quote;
+      const num = (state.docCounters && state.docCounters[type]) ? state.docCounters[type] : (state.docNum || 1);
+      const padded = String(num).padStart(3, '0');
+      const fy = (state.docYearSuffix || '').trim();
+      return fy ? `${padded}-${meta.prefix}-${fy}` : `${meta.prefix}-${padded}`;
+    }
+    function makeQrMatrix(text) {
+      const data = Array.from(new TextEncoder().encode(text));
+      const VERS = [null,[1,19,7,1],[2,34,10,1],[3,55,15,1],[4,80,20,1],[5,108,26,1],[6,136,18,2],[7,156,20,2],[8,194,24,2],[9,232,30,2],[10,274,18,4]];
+      let ver = 1;
+      for (; ver <= 10; ver++) { const cap = VERS[ver][1] - 2 - (ver >= 10 ? 1 : 0); if (data.length <= cap) break; }
+      if (ver > 10) ver = 10;
+      const [, totalDataCw, ecPerBlock, numBlocks] = VERS[ver];
+      const size = ver * 4 + 17;
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]];
+      function rsGenPoly(deg) {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const np = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) { np[j] ^= p[j]; np[j + 1] ^= gfMul(p[j], EXP[i]); }
+          p = np;
+        }
+        return p;
+      }
+      function rsEncode(msg, ecLen) {
+        const gen = rsGenPoly(ecLen), res = new Uint8Array(msg.length + ecLen);
+        res.set(msg);
+        for (let i = 0; i < msg.length; i++) {
+          const coef = res[i];
+          if (coef !== 0) for (let j = 1; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+        }
+        return res.slice(msg.length);
+      }
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(4, 4); pushBits(data.length, ver >= 10 ? 16 : 8);
+      for (const b of data) pushBits(b, 8);
+      const maxBits = totalDataCw * 8;
+      for (let i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const padBytes = [0xec, 0x11]; let pi = 0;
+      while (bits.length < maxBits) { pushBits(padBytes[pi % 2], 8); pi++; }
+      const dataCw = new Uint8Array(totalDataCw);
+      for (let i = 0; i < totalDataCw; i++) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j]; dataCw[i] = b; }
+      const shortLen = Math.floor(totalDataCw / numBlocks), longBlocks = totalDataCw % numBlocks, shortBlocks = numBlocks - longBlocks;
+      const dBlocks = [], eBlocks = []; let off = 0;
+      for (let b = 0; b < numBlocks; b++) {
+        const len = shortLen + (b >= shortBlocks ? 1 : 0), blk = dataCw.slice(off, off + len);
+        off += len; dBlocks.push(blk); eBlocks.push(rsEncode(blk, ecPerBlock));
+      }
+      const finalCw = [], maxD = shortLen + (longBlocks > 0 ? 1 : 0);
+      for (let i = 0; i < maxD; i++) for (let b = 0; b < numBlocks; b++) if (i < dBlocks[b].length) finalCw.push(dBlocks[b][i]);
+      for (let i = 0; i < ecPerBlock; i++) for (let b = 0; b < numBlocks; b++) finalCw.push(eBlocks[b][i]);
+      const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+      const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+      const setFunc = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; isFunc[r][c] = 1; } };
+      const drawFinder = (r0, c0) => {
+        for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+          const inB = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          setFunc(r0 + r, c0 + c, (inB && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))) ? 1 : 0);
+        }
+      };
+      drawFinder(0, 0); drawFinder(0, size - 7); drawFinder(size - 7, 0);
+      const ALIGN = [[],[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+      for (const ar of ALIGN[ver]) for (const ac of ALIGN[ver]) {
+        if ((ar < 9 && ac < 9) || (ar < 9 && ac > size - 9) || (ar > size - 9 && ac < 9)) continue;
+        for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) setFunc(ar + r, ac + c, (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) ? 1 : 0);
+      }
+      for (let i = 8; i < size - 8; i++) { setFunc(6, i, i % 2 === 0 ? 1 : 0); setFunc(i, 6, i % 2 === 0 ? 1 : 0); }
+      setFunc(size - 8, 8, 1);
+      for (let i = 0; i < 9; i++) { if (!isFunc[8][i]) setFunc(8, i, 0); if (!isFunc[i][8]) setFunc(i, 8, 0); }
+      for (let i = 0; i < 8; i++) { setFunc(8, size - 1 - i, 0); setFunc(size - 1 - i, 8, 0); }
+      const allBits = [];
+      for (const cw of finalCw) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+      let bi = 0, up = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let i = 0; i < size; i++) {
+          const r = up ? size - 1 - i : i;
+          for (let dc = 0; dc < 2; dc++) {
+            const c = col - dc;
+            if (!isFunc[r][c]) mat[r][c] = (bi < allBits.length ? allBits[bi++] : 0) ^ (((r + c) % 2 === 0) ? 1 : 0);
+          }
+        }
+        up = !up;
+      }
+      const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+      for (let i = 0; i < 6; i++) mat[8][i] = fmtBits[i];
+      mat[8][7] = fmtBits[6]; mat[8][8] = fmtBits[7]; mat[7][8] = fmtBits[8];
+      for (let i = 0; i < 6; i++) mat[5 - i][8] = fmtBits[9 + i];
+      for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = fmtBits[14 - i];
+      for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = fmtBits[i];
+      return mat;
+    }
+    function drawQrOnCtx(ctx, text, x0, y0, boxSize) {
+      const mat = makeQrMatrix(text);
+      const n = mat.length;
+      const qz = 2;
+      const cell = boxSize / (n + qz * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x0, y0, boxSize, boxSize);
+      ctx.fillStyle = '#0f172a';
+      for (let r = 0; r < n; r++) {
+        for (let c = 0; c < n; c++) {
+          if (mat[r][c] === 1) ctx.fillRect(x0 + (c + qz) * cell, y0 + (r + qz) * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+      }
+    }
     function amountInWords(num, cur = state.currency) {
       const n = Math.floor(Math.abs(Number(num) || 0));
       if (n === 0) return 'Zero Only';
@@ -1123,6 +1331,8 @@
       darkMode: false,
       docType: 'quote',
       docNum: 1042,
+      docCounters: { quote: 1, proforma: 1, invoice: 1, pos: 1 },
+      docYearSuffix: '26-27',
       isPro: false,
       lastSync: '',
       syncConfig: { id: '', pin: '', url: '' },
@@ -1184,6 +1394,8 @@
           if (typeof p.darkMode === 'boolean') state.darkMode = p.darkMode;
           if (typeof p.isPro === 'boolean') state.isPro = p.isPro;
           if (p.docNum) state.docNum = p.docNum;
+          if (p.docCounters) state.docCounters = { ...state.docCounters, ...p.docCounters };
+          if (typeof p.docYearSuffix === 'string') state.docYearSuffix = p.docYearSuffix;
           if (p.lastSync) state.lastSync = p.lastSync;
           if (p.syncConfig) state.syncConfig = p.syncConfig;
         }
@@ -1202,6 +1414,8 @@
           darkMode: state.darkMode,
           isPro: state.isPro,
           docNum: state.docNum,
+          docCounters: state.docCounters,
+          docYearSuffix: state.docYearSuffix,
           lastSync: state.lastSync,
           syncConfig: state.syncConfig
         }));
@@ -1390,8 +1604,7 @@
     function updatePreview() {
       const totals = calculateTotals();
       const meta = DOC_META[state.docType] || DOC_META.quote;
-      const prefix = meta.prefix;
-      const code = `${prefix}-${state.docNum}`;
+      const code = getDocCode(state.docType);
 
       document.getElementById('doc-number-display').textContent = code;
       document.getElementById('prev-doc-type').textContent = meta.label;
@@ -1466,11 +1679,17 @@
       const cAddr = document.getElementById('client-address').value.trim();
       const cAttn = document.getElementById('client-attn').value.trim();
       const cSubj = document.getElementById('doc-subject').value.trim();
+      const tName = document.getElementById('doc-transporter') ? document.getElementById('doc-transporter').value.trim() : '';
+      const tVeh  = document.getElementById('doc-vehicle') ? document.getElementById('doc-vehicle').value.trim() : '';
+      const tEway = document.getElementById('doc-eway') ? document.getElementById('doc-eway').value.trim() : '';
+      const tLine = [tName ? 'Transport: ' + tName : '', tVeh ? 'Veh: ' + tVeh : '', tEway ? 'E-Way: ' + tEway : ''].filter(Boolean).join(' • ');
       const metaStrip = document.getElementById('prev-meta-strip');
-      metaStrip.classList.toggle('hidden', !cAddr && !cAttn && !cSubj);
+      metaStrip.classList.toggle('hidden', !cAddr && !cAttn && !cSubj && !tLine);
       document.getElementById('prev-client-addr').textContent = cAddr ? 'Address: ' + cAddr : '';
       document.getElementById('prev-client-attn').textContent = cAttn ? 'Attn / GSTIN: ' + cAttn : '';
       document.getElementById('prev-doc-subject').textContent = cSubj ? 'Ref / Subject: ' + cSubj : '';
+      const pTrans = document.getElementById('prev-doc-transport');
+      if (pTrans) pTrans.textContent = tLine;
 
       const balWrap = document.getElementById('prev-balance-wrap');
       balWrap.classList.toggle('hidden', totals.advance <= 0);
@@ -1480,12 +1699,22 @@
       }
 
       const upiBtn = document.getElementById('btn-upi-pay');
+      const qrWrap = document.getElementById('prev-qr-wrap');
+      const qrCanvas = document.getElementById('prev-upi-qr');
+      const qrAmtEl = document.getElementById('prev-qr-amt');
       const payAmt = totals.advance > 0 ? totals.balanceDue : totals.grandTotal;
       if (state.profile.upi && state.currency === 'INR' && payAmt > 0) {
+        const upiUri = `upi://pay?pa=${encodeURIComponent(state.profile.upi)}&pn=${encodeURIComponent(state.profile.name)}&am=${payAmt}&cu=INR&tn=${encodeURIComponent(code)}`;
         upiBtn.classList.remove('hidden');
-        upiBtn.href = `upi://pay?pa=${encodeURIComponent(state.profile.upi)}&pn=${encodeURIComponent(state.profile.name)}&am=${payAmt}&cu=INR&tn=${encodeURIComponent(code)}`;
+        upiBtn.href = upiUri;
+        if (qrWrap && qrCanvas) {
+          qrWrap.classList.remove('hidden');
+          if (qrAmtEl) qrAmtEl.textContent = fmt(payAmt);
+          drawQrOnCtx(qrCanvas.getContext('2d'), upiUri, 0, 0, qrCanvas.width);
+        }
       } else {
         upiBtn.classList.add('hidden');
+        if (qrWrap) qrWrap.classList.add('hidden');
       }
 
       document.getElementById('profit-amount').textContent = fmt(totals.netProfit);
@@ -1581,12 +1810,12 @@
               <p class="text-sm font-extrabold">${fmt(rec.total, rec.currency)}</p>
               <p class="text-[10px] text-emerald-600 font-semibold">Profit: ${fmt(rec.profit, rec.currency)}</p>
             </div>
-            <button data-edit="${rec.id}" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Edit</button>
-            <button data-repeat="${rec.id}" class="bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Repeat</button>
+            <button data-edit="${rec.id}" class="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Edit</button>
+            <button data-repeat="${rec.id}" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Repeat</button>
             ${rec.status === 'quote' ? `<button data-convert="${rec.id}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">To Invoice</button>` : ''}
             ${rec.status !== 'paid' ? `<button data-mark-paid="${rec.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Mark Paid</button>` : ''}
-            <button data-send-pdf="${rec.id}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">PDF</button>
-            <button data-chase="${rec.id}" class="bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+            <button data-send-pdf="${rec.id}" class="bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">PDF</button>
+            <button data-chase="${rec.id}" class="bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Chase
             </button>
           </div>
@@ -1628,7 +1857,7 @@
             <p class="text-[11px] text-slate-500">Sell: ${fmt(p.rate)} • Stock: <span class="${(p.stock||0) <= 10 ? 'text-rose-600 font-bold' : 'text-emerald-700 font-semibold'}">${p.stock ?? 0}</span>${(p.stock||0) <= 10 ? ' (Low)' : ''}</p>
           </div>
           <div class="flex gap-1 shrink-0">
-            <button data-restock="${p.id}" class="text-[11px] font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-lg">+10</button>
+            <button data-restock="${p.id}" class="text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white px-2 py-1 rounded-lg">+10</button>
             <button data-use-cat="${p.id}" class="text-[11px] font-bold bg-emerald-600 text-white px-2 py-1 rounded-lg">+ Bill</button>
             <button data-del-cat="${p.id}" class="text-[11px] text-rose-500 px-1.5 py-1"><svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg></button>
           </div>
@@ -1716,7 +1945,7 @@
       }
       const cur = (recOverride && recOverride.currency) ? recOverride.currency : state.currency;
       const docLabel = recOverride ? (recOverride.type === 'invoice' ? 'GST TAX INVOICE' : recOverride.type === 'pos' ? 'POS RECEIPT' : recOverride.type === 'proforma' ? 'PROFORMA INVOICE' : 'QUOTATION') : (state.docType === 'invoice' ? 'GST TAX INVOICE' : (DOC_META[state.docType] || DOC_META.quote).label);
-      const docCode = recOverride ? recOverride.id : `${(DOC_META[state.docType] || DOC_META.quote).prefix}-${state.docNum}`;
+      const docCode = recOverride ? recOverride.id : getDocCode(state.docType);
       const clientNameVal = recOverride ? recOverride.client : document.getElementById('client-name').value;
       const dateVal = recOverride ? recOverride.date : document.getElementById('doc-date').value;
       const dueVal = recOverride ? recOverride.due : document.getElementById('doc-due').value;
@@ -1787,8 +2016,12 @@
       ctx.font = '13px sans-serif';
       ctx.fillText(cAddr.slice(0, 58), pad + 16, pad + 218);
       ctx.fillText(cAttn ? `Attn/GSTIN: ${cAttn}` : '', pad + 16, pad + 238);
-      ctx.fillText(cSubj ? `Ref/PO: ${cSubj}` : '', pad + 516, pad + 185);
-      ctx.fillText(`Ph: ${document.getElementById('client-phone').value || '-'}`, pad + 516, pad + 210);
+      ctx.fillText(cSubj ? `Ref/PO: ${cSubj}` : '', pad + 516, pad + 180);
+      ctx.fillText(`Ph: ${(recOverride ? recOverride.phone : document.getElementById('client-phone').value) || '-'}`, pad + 516, pad + 202);
+      const tStr = recOverride
+        ? [recOverride.transporter ? 'Tr: ' + recOverride.transporter : '', recOverride.vehicle ? 'Veh: ' + recOverride.vehicle : '', recOverride.eway ? 'E-Way: ' + recOverride.eway : ''].filter(Boolean).join(' | ')
+        : [document.getElementById('doc-transporter')?.value.trim() ? 'Tr: ' + document.getElementById('doc-transporter').value.trim() : '', document.getElementById('doc-vehicle')?.value.trim() ? 'Veh: ' + document.getElementById('doc-vehicle').value.trim() : '', document.getElementById('doc-eway')?.value.trim() ? 'E-Way: ' + document.getElementById('doc-eway').value.trim() : ''].filter(Boolean).join(' | ');
+      if (tStr) ctx.fillText(tStr.slice(0, 48), pad + 516, pad + 225);
 
       ctx.beginPath(); ctx.moveTo(pad, pad + 250); ctx.lineTo(pad + cw, pad + 250); ctx.stroke();
 
@@ -1837,8 +2070,19 @@
       ctx.fillText('BANK & PAYMENT DETAILS:', pad + 16, splitY + 26);
       ctx.fillStyle = '#334155';
       ctx.font = '13px sans-serif';
-      ctx.fillText(state.profile.bank || 'Bank details not set', pad + 16, splitY + 52);
+      ctx.fillText((state.profile.bank || 'Bank details not set').slice(0, 48), pad + 16, splitY + 52);
       ctx.fillText(`UPI ID: ${state.profile.upi || '-'}`, pad + 16, splitY + 76);
+      const qrPayAmt = totals.advance > 0 ? totals.balanceDue : totals.grandTotal;
+      if (state.profile.upi && cur === 'INR' && qrPayAmt > 0) {
+        const upiUri = `upi://pay?pa=${encodeURIComponent(state.profile.upi)}&pn=${encodeURIComponent(state.profile.name)}&am=${qrPayAmt}&cu=INR&tn=${encodeURIComponent(docCode)}`;
+        drawQrOnCtx(ctx, upiUri, pad + 16, splitY + 92, 92);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.fillText('Scan & Pay UPI', pad + 118, splitY + 132);
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(fmt(qrPayAmt, cur), pad + 118, splitY + 152);
+      }
 
       let ty = splitY + 26;
       ctx.fillStyle = '#334155';
@@ -1881,6 +2125,10 @@
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 14px sans-serif';
       ctx.fillText(`For, ${state.profile.name}`, pad + 560, tcY + 28);
+      const signImgEl = document.getElementById('prev-sign-img');
+      if (state.profile.signImg && signImgEl && signImgEl.complete && signImgEl.naturalWidth > 0) {
+        try { ctx.drawImage(signImgEl, pad + 560, tcY + 38, 130, 54); } catch (e) {}
+      }
       ctx.fillStyle = '#64748b';
       ctx.font = '13px sans-serif';
       ctx.fillText('Authorized Signatory', pad + 560, pad + ch - 20);
@@ -1973,17 +2221,17 @@
     async function downloadPngReceipt() {
       const canvas = renderInvoiceCanvas();
       canvas.toBlob(async (blob) => {
-        if (blob) await shareOrDownloadFile(blob, `${state.docType}-${state.docNum}.png`, 'QuoteFlow Pro Invoice', 'Colored Invoice Image');
+        if (blob) await shareOrDownloadFile(blob, `${getDocCode(state.docType)}.png`, 'QuoteFlow Pro Invoice', 'Colored Invoice Image');
       }, 'image/png');
     }
 
-    let lastSavedDocNum = null;
+    let lastSavedDocCode = null;
 
     function saveCurrentDocAndDeductStock(silent = false) {
-      if (lastSavedDocNum === state.docNum) return state.ledger[0];
+      const codeNow = getDocCode(state.docType);
+      if (lastSavedDocCode === codeNow) return state.ledger[0];
       const totals = calculateTotals();
-      const meta = DOC_META[state.docType] || DOC_META.quote;
-      const id = `${meta.prefix}-${state.docNum}`;
+      const id = codeNow;
       const status = (state.docType === 'quote' || state.docType === 'proforma') ? 'quote' : (totals.balanceDue <= 0 ? 'paid' : 'pending');
       if (state.docType === 'invoice' || state.docType === 'pos') {
         state.items.forEach(it => {
@@ -2000,6 +2248,9 @@
         phone: document.getElementById('client-phone').value,
         date: document.getElementById('doc-date').value,
         due: document.getElementById('doc-due').value,
+        transporter: document.getElementById('doc-transporter') ? document.getElementById('doc-transporter').value.trim() : '',
+        vehicle: document.getElementById('doc-vehicle') ? document.getElementById('doc-vehicle').value.trim() : '',
+        eway: document.getElementById('doc-eway') ? document.getElementById('doc-eway').value.trim() : '',
         items: JSON.parse(JSON.stringify(state.items)),
         totals: JSON.parse(JSON.stringify(totals)),
         total: totals.grandTotal,
@@ -2009,8 +2260,10 @@
         status
       };
       state.ledger.unshift(rec);
-      lastSavedDocNum = state.docNum;
-      state.docNum += 1;
+      lastSavedDocCode = id;
+      if (!state.docCounters) state.docCounters = { quote: 1, proforma: 1, invoice: 1, pos: 1 };
+      state.docCounters[state.docType] = (Number(state.docCounters[state.docType]) || 1) + 1;
+      syncDocSettingsInputs();
       saveStorage();
       updatePreview();
       renderLedger();
@@ -2053,7 +2306,7 @@
             <p class="text-[11px] text-slate-500">Cost: ${fmt(p.cost)} • Sell: ${fmt(p.rate)} • Stock: <strong class="${st <= 10 ? 'text-rose-600' : 'text-emerald-700'}">${st}</strong>${st <= 10 ? ' (Low)' : ''}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button data-stk-dec="${p.id}" class="text-xs font-bold bg-slate-200 text-slate-800 px-2.5 py-1 rounded-lg">-1</button>
+            <button data-stk-dec="${p.id}" class="text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-lg">-1</button>
             <button data-stk-inc="${p.id}" class="text-xs font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-lg">+10</button>
           </div>
         `;
@@ -2234,7 +2487,7 @@
       }
       const canvas = renderInvoiceCanvas(targetRec);
       const pdfBlob = buildColoredPdfBlob(canvas);
-      const code = targetRec ? targetRec.id : `${(DOC_META[state.docType] || DOC_META.quote).prefix}-${state.docNum}`;
+      const code = targetRec ? targetRec.id : getDocCode(state.docType);
       const client = targetRec ? targetRec.client : (document.getElementById('client-name').value || 'Customer');
       const phone = ((targetRec ? targetRec.phone : document.getElementById('client-phone').value) || '').replace(/[^0-9]/g, '');
       const grand = targetRec ? targetRec.total : calculateTotals().grandTotal;
@@ -2711,6 +2964,14 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     });
 
     // Settings & Pro Modal
+    function syncDocSettingsInputs() {
+      const fyEl = document.getElementById('set-doc-fy');
+      if (fyEl) fyEl.value = state.docYearSuffix || '';
+      ['quote','proforma','invoice','pos'].forEach(k => {
+        const el = document.getElementById('set-num-' + k);
+        if (el) el.value = (state.docCounters && state.docCounters[k]) ? state.docCounters[k] : 1;
+      });
+    }
     document.getElementById('btn-save-settings').addEventListener('click', () => {
       state.profile.name = document.getElementById('set-biz-name').value || 'My Business';
       state.profile.sub = document.getElementById('set-biz-sub').value || '';
@@ -2718,9 +2979,16 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       state.profile.contact = document.getElementById('set-biz-contact').value || '';
       state.profile.email = document.getElementById('set-biz-email').value || '';
       state.profile.bank = document.getElementById('set-biz-bank').value || '';
+      const fyEl = document.getElementById('set-doc-fy');
+      if (fyEl) state.docYearSuffix = fyEl.value.trim();
+      if (!state.docCounters) state.docCounters = { quote: 1, proforma: 1, invoice: 1, pos: 1 };
+      ['quote','proforma','invoice','pos'].forEach(k => {
+        const el = document.getElementById('set-num-' + k);
+        if (el) state.docCounters[k] = Math.max(1, parseInt(el.value, 10) || 1);
+      });
       saveStorage();
       updatePreview();
-      showToast('Business profile saved!');
+      showToast('Business profile & numbering saved!');
     });
 
     document.getElementById('btn-open-pro').addEventListener('click', () => {
@@ -2947,6 +3215,12 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
           if (state.businesses && state.businesses[state.activeBizIdx]) state.businesses[state.activeBizIdx].logo = state.profile.logo;
           saveStorage();
           applyBusinessLogo();
+    applyBusinessSign();
+    syncDocSettingsInputs();
+    ['doc-transporter', 'doc-vehicle', 'doc-eway'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', updatePreview);
+    });
           showToast('Company Logo updated!');
         };
         img.src = ev.target.result;
@@ -2962,6 +3236,49 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       document.getElementById('set-logo-preview').src = def;
       document.getElementById('prev-biz-logo').src = def;
       showToast('Logo reset to default');
+    });
+
+    function applyBusinessSign() {
+      const src = state.profile.signImg || '';
+      const p1 = document.getElementById('set-sign-preview');
+      const ph = document.getElementById('set-sign-placeholder');
+      const p2 = document.getElementById('prev-sign-img');
+      if (p1 && ph) {
+        if (src) { p1.src = src; p1.classList.remove('hidden'); ph.classList.add('hidden'); }
+        else { p1.src = ''; p1.classList.add('hidden'); ph.classList.remove('hidden'); }
+      }
+      if (p2) {
+        if (src) { p2.src = src; p2.classList.remove('hidden'); }
+        else { p2.src = ''; p2.classList.add('hidden'); }
+      }
+    }
+    document.getElementById('input-biz-sign').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const max = 260;
+          const scale = Math.min(1, max / Math.max(img.width, img.height));
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          state.profile.signImg = c.toDataURL('image/png');
+          saveStorage();
+          applyBusinessSign();
+          showToast('Signature / Stamp uploaded!');
+        };
+        img.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('btn-reset-sign').addEventListener('click', () => {
+      delete state.profile.signImg;
+      saveStorage();
+      applyBusinessSign();
+      showToast('Signature removed.');
     });
 
     applyBusinessLogo();
