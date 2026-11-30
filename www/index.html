@@ -288,6 +288,18 @@
               <label class="block text-xs font-semibold text-slate-500 mb-1">Due / Valid Until</label>
               <input id="doc-due" type="date" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-slate-900" />
             </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Client Address</label>
+              <input id="client-address" type="text" placeholder="e.g. Akola, Maharashtra" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Kind Attn. / Client GSTIN</label>
+              <input id="client-attn" type="text" placeholder="e.g. Mr. Akshay / 24AAACH..." class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Subject / P.O. &amp; D.Ch. No.</label>
+              <input id="doc-subject" type="text" placeholder="e.g. PO: Verbal | D.Ch: 08" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none" />
+            </div>
           </div>
 
           <!-- Line Items + Quick Catalog Picker -->
@@ -374,11 +386,14 @@
 
         <!-- Right: Live Color-Coded Branded Preview -->
         <div class="lg:col-span-6 space-y-3 min-w-0">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Color-Coded PDF Preview</span>
-            <button id="btn-print-pdf" class="text-xs font-semibold text-slate-700 hover:text-slate-950 bg-white border border-slate-200 px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm shrink-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Branded Preview</span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-native-print" class="text-xs font-semibold text-slate-700 hover:text-slate-950 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">Print</button>
+              <button id="btn-print-pdf" class="text-xs font-semibold text-slate-700 hover:text-slate-950 bg-white border border-slate-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> Save Color PDF
-            </button>
+              </button>
+            </div>
           </div>
 
           <div id="printable-doc" class="bg-white text-slate-900 rounded-2xl border border-slate-200 shadow-md overflow-hidden">
@@ -414,11 +429,17 @@
                 </div>
               </div>
 
+              <div id="prev-meta-strip" class="text-[11px] text-slate-600 space-y-0.5 hidden">
+                <p id="prev-client-addr"></p>
+                <p id="prev-client-attn"></p>
+                <p id="prev-doc-subject" class="font-semibold text-slate-800"></p>
+              </div>
+
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                   <thead>
                     <tr id="pdf-table-head" class="text-[10px] sm:text-[11px] uppercase text-white" style="background-color: #0f172a;">
-                      <th class="py-2 px-2 rounded-l-lg font-semibold">Item</th>
+                      <th class="py-2 px-2 rounded-l-lg font-semibold">Item / HSN</th>
                       <th class="py-2 px-1.5 font-semibold text-right">Qty</th>
                       <th class="py-2 px-1.5 font-semibold text-right">Rate</th>
                       <th class="py-2 px-2 rounded-r-lg font-semibold text-right">Amount</th>
@@ -438,11 +459,11 @@
                   <span id="prev-discount-amt">-₹0</span>
                 </div>
                 <div id="prev-shipping-row" class="flex justify-between text-slate-500 hidden">
-                  <span>Shipping / Packing</span>
+                  <span>P &amp; F / Shipping</span>
                   <span id="prev-shipping-amt">₹0</span>
                 </div>
                 <div id="prev-tax-single-row" class="flex justify-between text-slate-500">
-                  <span>Tax (<span id="prev-tax-pct">18</span>%)</span>
+                  <span>IGST / Tax (<span id="prev-tax-pct">18</span>%)</span>
                   <span id="prev-tax-amt">₹0</span>
                 </div>
                 <div id="prev-tax-split-rows" class="space-y-1 hidden">
@@ -473,11 +494,23 @@
                     <span id="prev-balance-amt">₹0</span>
                   </div>
                 </div>
+                <p id="prev-words" class="text-[11px] font-semibold text-slate-700 bg-slate-50 px-3 py-1.5 rounded-lg"></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] text-slate-600 border-t border-slate-100 pt-3">
+                <div id="prev-bank-box" class="bg-slate-50 rounded-xl p-2.5 space-y-0.5">
+                  <p class="font-bold text-slate-800">Bank &amp; Payment Info</p>
+                  <p id="prev-bank-details"></p>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-2.5 flex flex-col justify-between text-right">
+                  <p class="font-bold text-slate-800">For, <span id="prev-sign-biz">PlastiPack &amp; Co.</span></p>
+                  <p id="prev-sign-owner" class="text-[10px] text-slate-500 mt-3">Authorized Signatory</p>
+                </div>
               </div>
 
               <div class="bg-slate-50 rounded-xl p-3 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <span class="font-bold text-slate-800">Terms: </span>
+                  <span class="font-bold text-slate-800">T&amp;C: </span>
                   <span id="prev-notes" class="break-words"></span>
                 </div>
                 <a id="btn-upi-pay" href="#" class="text-[10px] font-bold uppercase px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white shrink-0 hidden">Pay via UPI</a>
@@ -853,8 +886,16 @@
             <input id="set-biz-upi" type="text" placeholder="plastipack@okicici" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-500 mb-1">Contact Phone / Bank Info</label>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Owner / Signatory Name &amp; Phone</label>
             <input id="set-biz-contact" type="text" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Business Email</label>
+            <input id="set-biz-email" type="email" placeholder="billing@yourcompany.com" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Bank Name, IFSC &amp; A/C No.</label>
+            <input id="set-biz-bank" type="text" placeholder="e.g. IndusInd Bank • IFSC: INDB0000666 • A/C: 2010..." class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
           </div>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -1062,6 +1103,23 @@
       invoice:  { prefix: 'INV', label: 'TAX INVOICE' },
       pos:      { prefix: 'POS', label: 'POS RECEIPT' }
     };
+    function amountInWords(num, cur = state.currency) {
+      const n = Math.floor(Math.abs(Number(num) || 0));
+      if (n === 0) return 'Zero Only';
+      const a = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+      const b = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eightighty','Ninety'];
+      const bFixed = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+      const two = (v) => v < 20 ? a[v] : bFixed[Math.floor(v/10)] + (v%10 ? ' ' + a[v%10] : '');
+      const three = (v) => v >= 100 ? a[Math.floor(v/100)] + ' Hundred' + (v%100 ? ' ' + two(v%100) : '') : two(v);
+      let out = '';
+      if (n >= 10000000) out += three(Math.floor(n / 10000000)) + ' Crore ';
+      if ((n % 10000000) >= 100000) out += two(Math.floor((n % 10000000) / 100000)) + ' Lakh ';
+      if ((n % 100000) >= 1000) out += two(Math.floor((n % 100000) / 1000)) + ' Thousand ';
+      if (n % 1000) out += three(n % 1000);
+      const unit = cur === 'INR' ? 'Rupees ' : (cur + ' ');
+      return unit + out.trim() + ' Only';
+    }
+
     const round2 = (n) => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
     const state = {
@@ -1260,10 +1318,15 @@
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
             </button>
           </div>
-          <div class="grid grid-cols-4 gap-1.5">
+          <div class="grid grid-cols-5 gap-1">
             <div>
               <label class="block text-[10px] text-slate-500 font-semibold">HSN</label>
               <input type="text" data-id="${item.id}" data-field="hsn" value="${item.hsn || ''}" placeholder="3923"
+                class="item-input field-input w-full bg-white px-2 py-1.5 rounded-lg border border-slate-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-500 font-semibold">UOM</label>
+              <input type="text" data-id="${item.id}" data-field="uom" value="${item.uom || 'Nos.'}" placeholder="Nos."
                 class="item-input field-input w-full bg-white px-2 py-1.5 rounded-lg border border-slate-200 text-xs" />
             </div>
             <div>
@@ -1353,8 +1416,8 @@
         const amt = round2((Math.max(0, Number(it.qty) || 0)) * (Math.max(0, Number(it.rate) || 0)));
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td class="py-2 px-2 font-medium text-slate-800 break-words max-w-[140px] sm:max-w-none">${it.name || 'Item'}</td>
-          <td class="py-2 px-1.5 text-right text-slate-600 whitespace-nowrap">${it.qty}</td>
+          <td class="py-2 px-2 font-medium text-slate-800 break-words max-w-[140px] sm:max-w-none">${it.name || 'Item'}${it.hsn ? ' <span class="text-[10px] text-slate-400">(HSN: ' + it.hsn + ')</span>' : ''}</td>
+          <td class="py-2 px-1.5 text-right text-slate-600 whitespace-nowrap">${it.qty} ${it.uom || ''}</td>
           <td class="py-2 px-1.5 text-right text-slate-600 whitespace-nowrap">${fmt(it.rate)}</td>
           <td class="py-2 px-2 text-right font-semibold text-slate-900 whitespace-nowrap">${fmt(amt)}</td>
         `;
@@ -1399,6 +1462,17 @@
       }
 
       document.getElementById('prev-grand-total').textContent = fmt(totals.grandTotal);
+      document.getElementById('prev-words').textContent = 'Amount in Words: ' + amountInWords(totals.grandTotal, state.currency);
+      document.getElementById('prev-sign-biz').textContent = state.profile.name;
+      document.getElementById('prev-bank-details').textContent = state.profile.bank || (state.profile.upi ? 'UPI: ' + state.profile.upi : state.profile.contact);
+      const cAddr = document.getElementById('client-address').value.trim();
+      const cAttn = document.getElementById('client-attn').value.trim();
+      const cSubj = document.getElementById('doc-subject').value.trim();
+      const metaStrip = document.getElementById('prev-meta-strip');
+      metaStrip.classList.toggle('hidden', !cAddr && !cAttn && !cSubj);
+      document.getElementById('prev-client-addr').textContent = cAddr ? 'Address: ' + cAddr : '';
+      document.getElementById('prev-client-attn').textContent = cAttn ? 'Attn / GSTIN: ' + cAttn : '';
+      document.getElementById('prev-doc-subject').textContent = cSubj ? 'Ref / Subject: ' + cSubj : '';
 
       const balWrap = document.getElementById('prev-balance-wrap');
       balWrap.classList.toggle('hidden', totals.advance <= 0);
@@ -1713,8 +1787,9 @@
         const q = Number(it.qty) || 0;
         const r = Number(it.rate) || 0;
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(String(it.name).slice(0, 34), pad + 16, y);
-        ctx.fillText(String(q), pad + 470, y);
+        const label = it.hsn ? `${String(it.name).slice(0, 26)} (HSN:${it.hsn})` : String(it.name).slice(0, 34);
+        ctx.fillText(label, pad + 16, y);
+        ctx.fillText(`${q} ${it.uom || ''}`.trim(), pad + 460, y);
         ctx.fillText(fmt(r, cur), pad + 580, y);
         ctx.fillText(fmt(q * r, cur), pad + 720, y);
         y += 42;
@@ -1755,9 +1830,16 @@
         ctx.fillText(`Balance Due: ${fmt(totals.balanceDue, cur)}`, pad + 515, y);
       }
 
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(`In Words: ${amountInWords(totals.grandTotal, cur)}`, pad, canvas.height - 108);
+      ctx.fillStyle = '#475569';
       ctx.font = '13px sans-serif';
-      ctx.fillText(`Payment: UPI ${state.profile.upi || '-'} | ${document.getElementById('doc-notes').value.slice(0, 68)}`, pad, canvas.height - 40);
+      ctx.fillText(`Bank/UPI: ${state.profile.bank || ('UPI ' + (state.profile.upi || '-'))}`, pad, canvas.height - 82);
+      ctx.fillText(`T&C: ${document.getElementById('doc-notes').value.slice(0, 65)}`, pad, canvas.height - 58);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(`For, ${state.profile.name} (Authorized Signatory)`, pad + 480, canvas.height - 32);
       return canvas;
     }
 
@@ -2255,7 +2337,7 @@
       updatePreview();
     });
 
-    ['client-name', 'client-phone', 'doc-date', 'doc-due', 'doc-tax', 'doc-discount', 'doc-shipping', 'doc-advance', 'doc-notes', 'tax-mode', 'doc-roundoff'].forEach(id => {
+    ['client-name', 'client-phone', 'client-address', 'client-attn', 'doc-subject', 'doc-date', 'doc-due', 'doc-tax', 'doc-discount', 'doc-shipping', 'doc-advance', 'doc-notes', 'tax-mode', 'doc-roundoff'].forEach(id => {
       const el = document.getElementById(id);
       el.addEventListener('input', updatePreview);
       el.addEventListener('change', updatePreview);
@@ -2294,6 +2376,7 @@
 
     document.getElementById('btn-download-png').addEventListener('click', downloadPngReceipt);
     document.getElementById('btn-print-pdf').addEventListener('click', () => shareColoredPdf(false));
+    document.getElementById('btn-native-print').addEventListener('click', () => window.print());
 
     document.getElementById('btn-whatsapp').addEventListener('click', () => shareColoredPdf(true));
 
@@ -2588,6 +2671,8 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       state.profile.sub = document.getElementById('set-biz-sub').value || '';
       state.profile.upi = document.getElementById('set-biz-upi').value || '';
       state.profile.contact = document.getElementById('set-biz-contact').value || '';
+      state.profile.email = document.getElementById('set-biz-email').value || '';
+      state.profile.bank = document.getElementById('set-biz-bank').value || '';
       saveStorage();
       updatePreview();
       showToast('Business profile saved!');
@@ -2829,6 +2914,8 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     document.getElementById('set-biz-sub').value = state.profile.sub;
     document.getElementById('set-biz-upi').value = state.profile.upi || '';
     document.getElementById('set-biz-contact').value = state.profile.contact;
+    document.getElementById('set-biz-email').value = state.profile.email || '';
+    document.getElementById('set-biz-bank').value = state.profile.bank || '';
     document.getElementById('sync-id').value = state.syncConfig.id || '';
     document.getElementById('sync-pin').value = state.syncConfig.pin || '';
     document.getElementById('sync-url').value = state.syncConfig.url || '';
