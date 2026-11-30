@@ -45,7 +45,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen pb-24 md:pb-8 transition-colors">
+<body class="text-slate-900 min-h-screen pb-24 md:pb-8 transition-colors">
 
   <!-- Native App Splash Screen -->
   <div id="splash-screen" class="fixed inset-0 z-[100] bg-slate-950 text-white flex flex-col items-center justify-center p-6 transition-opacity duration-500">
@@ -944,7 +944,7 @@
   </div>
 
   <!-- In-App Quick Help Modal (Gujarati & English) -->
-  <div id="help-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-[85] hidden items-center justify-center p-3 sm:p-4">
+  <div id="help-modal" style="z-index:999;" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-4">
     <div class="surface-card bg-white rounded-2xl max-w-md w-full p-5 space-y-3 shadow-2xl max-h-[88vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div>
@@ -980,13 +980,13 @@
   <script>
     const CURRENCIES = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
     const THEMES = {
-      emerald: { primary: '#0f172a', accent: '#10b981', gradEnd: '#065f46', softBg: '#ecfdf5', softText: '#065f46', pageBg: 'linear-gradient(180deg, #ecfdf5 0%, #f8fafc 45%)' },
-      indigo:  { primary: '#1e1b4b', accent: '#6366f1', gradEnd: '#4338ca', softBg: '#eef2ff', softText: '#3730a3', pageBg: 'linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%)' },
-      violet:  { primary: '#2e1065', accent: '#8b5cf6', gradEnd: '#6d28d9', softBg: '#f5f3ff', softText: '#5b21b6', pageBg: 'linear-gradient(180deg, #f5f3ff 0%, #f8fafc 45%)' },
-      cobalt:  { primary: '#0c1e3e', accent: '#3b82f6', gradEnd: '#1d4ed8', softBg: '#eff6ff', softText: '#1e40af', pageBg: 'linear-gradient(180deg, #eff6ff 0%, #f8fafc 45%)' },
-      crimson: { primary: '#450a0a', accent: '#e11d48', gradEnd: '#9f1239', softBg: '#fff1f2', softText: '#9f1239', pageBg: 'linear-gradient(180deg, #fff1f2 0%, #f8fafc 45%)' },
-      amber:   { primary: '#27272a', accent: '#f59e0b', gradEnd: '#b45309', softBg: '#fffbeb', softText: '#92400e', pageBg: 'linear-gradient(180deg, #fffbeb 0%, #f8fafc 45%)' },
-      teal:    { primary: '#134e4a', accent: '#14b8a6', gradEnd: '#0f766e', softBg: '#f0fdfa', softText: '#115e59', pageBg: 'linear-gradient(180deg, #f0fdfa 0%, #f8fafc 45%)' }
+      emerald: { primary: '#0f172a', accent: '#10b981', gradEnd: '#065f46', softBg: '#ecfdf5', softText: '#065f46', pageBg: 'linear-gradient(160deg, #d1fae5 0%, #ecfdf5 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #022c22 0%, #090d16 55%, #0f172a 100%)' },
+      indigo:  { primary: '#1e1b4b', accent: '#6366f1', gradEnd: '#4338ca', softBg: '#eef2ff', softText: '#3730a3', pageBg: 'linear-gradient(160deg, #c7d2fe 0%, #eef2ff 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #1e1b4b 0%, #090d16 55%, #0f172a 100%)' },
+      violet:  { primary: '#2e1065', accent: '#8b5cf6', gradEnd: '#6d28d9', softBg: '#f5f3ff', softText: '#5b21b6', pageBg: 'linear-gradient(160deg, #ddd6fe 0%, #f5f3ff 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #2e1065 0%, #090d16 55%, #0f172a 100%)' },
+      cobalt:  { primary: '#0c1e3e', accent: '#3b82f6', gradEnd: '#1d4ed8', softBg: '#eff6ff', softText: '#1e40af', pageBg: 'linear-gradient(160deg, #bfdbfe 0%, #eff6ff 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #0c1e3e 0%, #090d16 55%, #0f172a 100%)' },
+      crimson: { primary: '#450a0a', accent: '#e11d48', gradEnd: '#9f1239', softBg: '#fff1f2', softText: '#9f1239', pageBg: 'linear-gradient(160deg, #fecdd3 0%, #fff1f2 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #450a0a 0%, #090d16 55%, #0f172a 100%)' },
+      amber:   { primary: '#27272a', accent: '#f59e0b', gradEnd: '#b45309', softBg: '#fffbeb', softText: '#92400e', pageBg: 'linear-gradient(160deg, #fde68a 0%, #fffbeb 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #451a03 0%, #090d16 55%, #0f172a 100%)' },
+      teal:    { primary: '#134e4a', accent: '#14b8a6', gradEnd: '#0f766e', softBg: '#f0fdfa', softText: '#115e59', pageBg: 'linear-gradient(160deg, #99f6e4 0%, #f0fdfa 48%, #e2e8f0 100%)', darkBg: 'linear-gradient(160deg, #134e4a 0%, #090d16 55%, #0f172a 100%)' }
     };
 
     function safeIcons() { try { if (window.lucide && typeof window.lucide.createIcons === 'function') window.safeIcons(); } catch (e) {} }
@@ -1135,7 +1135,9 @@
       });
 
       document.body.classList.toggle('dark-ui', state.darkMode);
-      document.body.style.background = state.darkMode ? '#070b14' : (th.pageBg || '#f8fafc');
+      const bgVal = state.darkMode ? (th.darkBg || '#070b14') : (th.pageBg || '#f8fafc');
+      document.documentElement.style.background = bgVal;
+      document.body.style.background = bgVal;
       document.querySelectorAll('.mob-tab').forEach(btn => {
         const active = btn.dataset.tab === (typeof currentTab !== 'undefined' ? currentTab : 'builder');
         btn.style.backgroundColor = active ? th.softBg : '';
@@ -1920,12 +1922,16 @@
 
     // In-App Help Modal Listeners
     document.getElementById('btn-open-help').addEventListener('click', () => {
-      document.getElementById('help-modal').classList.remove('hidden');
-      document.getElementById('help-modal').classList.add('flex');
+      const hm = document.getElementById('help-modal');
+      hm.classList.remove('hidden');
+      hm.classList.add('flex');
+      hm.style.display = 'flex';
     });
     document.getElementById('btn-close-help').addEventListener('click', () => {
-      document.getElementById('help-modal').classList.add('hidden');
-      document.getElementById('help-modal').classList.remove('flex');
+      const hm = document.getElementById('help-modal');
+      hm.classList.add('hidden');
+      hm.classList.remove('flex');
+      hm.style.display = 'none';
     });
     document.getElementById('help-lang-gu').addEventListener('click', () => {
       document.getElementById('help-body-gu').classList.remove('hidden');
