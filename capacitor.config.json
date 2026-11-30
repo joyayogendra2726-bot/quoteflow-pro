@@ -1,6 +1,6 @@
 {
   "appId": "com.quoteflow.pro",
-  "appName": "QuoteFlow Pro",
+  "appName": "QuoteFlow Pro: Bill, GST & Stock",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
