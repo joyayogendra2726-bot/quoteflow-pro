@@ -11,6 +11,401 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style id="offline-tailwind-fallback">
+*,::before,::after{box-sizing:border-box;border:0 solid #e2e8f0;}
+button,input,select,textarea{font:inherit;color:inherit;margin:0;}
+button{background:transparent;cursor:pointer;}
+.bg-amber-400{background-color:#fbbf24}
+.bg-amber-400\/20{background-color:rgba(251,191,36,0.2)}
+.bg-amber-50{background-color:#fffbeb}
+.bg-amber-50\/70{background-color:rgba(255,251,235,0.7)}
+.bg-amber-500{background-color:#f59e0b}
+.bg-blue-600{background-color:#2563eb}
+.bg-cyan-50{background-color:#ecfeff}
+.bg-cyan-700{background-color:#0e7490}
+.bg-emerald-100{background-color:#d1fae5}
+.bg-emerald-400{background-color:#34d399}
+.bg-emerald-50{background-color:#ecfdf5}
+.bg-emerald-50\/70{background-color:rgba(236,253,245,0.7)}
+.bg-emerald-500{background-color:#10b981}
+.bg-emerald-500\/20{background-color:rgba(16,185,129,0.2)}
+.bg-emerald-500\/25{background-color:rgba(16,185,129,0.25)}
+.bg-emerald-600{background-color:#059669}
+.bg-emerald-600\/25{background-color:rgba(5,150,105,0.25)}
+.bg-indigo-100{background-color:#e0e7ff}
+.bg-indigo-50{background-color:#eef2ff}
+.bg-indigo-50\/50{background-color:rgba(238,242,255,0.5)}
+.bg-indigo-50\/70{background-color:rgba(238,242,255,0.7)}
+.bg-indigo-500\/30{background-color:rgba(99,102,241,0.3)}
+.bg-indigo-600{background-color:#4f46e5}
+.bg-rose-100{background-color:#ffe4e6}
+.bg-rose-50{background-color:#fff1f2}
+.bg-rose-500\/90{background-color:rgba(244,63,94,0.9)}
+.bg-rose-600{background-color:#e11d48}
+.bg-sky-50{background-color:#f0f9ff}
+.bg-sky-50\/70{background-color:rgba(240,249,255,0.7)}
+.bg-sky-600{background-color:#0284c7}
+.bg-slate-100{background-color:#f1f5f9}
+.bg-slate-50{background-color:#f8fafc}
+.bg-slate-50\/50{background-color:rgba(248,250,252,0.5)}
+.bg-slate-50\/70{background-color:rgba(248,250,252,0.7)}
+.bg-slate-800{background-color:#1e293b}
+.bg-slate-900{background-color:#0f172a}
+.bg-slate-950{background-color:#020617}
+.bg-slate-950\/60{background-color:rgba(2,6,23,0.6)}
+.bg-slate-950\/70{background-color:rgba(2,6,23,0.7)}
+.bg-slate-950\/75{background-color:rgba(2,6,23,0.75)}
+.bg-slate-950\/80{background-color:rgba(2,6,23,0.8)}
+.bg-slate-950\/95{background-color:rgba(2,6,23,0.95)}
+.bg-teal-50{background-color:#f0fdfa}
+.bg-teal-600{background-color:#0d9488}
+.bg-violet-50{background-color:#f5f3ff}
+.bg-violet-50\/70{background-color:rgba(245,243,255,0.7)}
+.bg-violet-600{background-color:#7c3aed}
+.bg-white{background-color:#ffffff}
+.bg-white\/10{background-color:rgba(255,255,255,0.1)}
+.bg-white\/15{background-color:rgba(255,255,255,0.15)}
+.block{display:block}
+.border{border-width:1px;border-style:solid}
+.border-2{border-width:2px;border-style:solid}
+.border-amber-200{border-color:#fde68a}
+.border-amber-200\/80{border-color:rgba(253,230,138,0.8)}
+.border-amber-400\/30{border-color:rgba(251,191,36,0.3)}
+.border-amber-500{border-color:#f59e0b}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-b-2{border-bottom-width:2px;border-bottom-style:solid}
+.border-collapse{border-collapse:collapse}
+.border-cyan-600{border-color:#0891b2}
+.border-dashed{border-style:dashed}
+.border-emerald-200{border-color:#a7f3d0}
+.border-emerald-400\/40{border-color:rgba(52,211,153,0.4)}
+.border-emerald-500{border-color:#10b981}
+.border-emerald-600{border-color:#059669}
+.border-indigo-200{border-color:#c7d2fe}
+.border-indigo-300{border-color:#a5b4fc}
+.border-indigo-500{border-color:#6366f1}
+.border-indigo-500\/30{border-color:rgba(99,102,241,0.3)}
+.border-indigo-600{border-color:#4f46e5}
+.border-l-4{border-left-width:4px;border-left-style:solid}
+.border-r{border-right-width:1px;border-right-style:solid}
+.border-rose-200{border-color:#fecdd3}
+.border-rose-600{border-color:#e11d48}
+.border-sky-200{border-color:#bae6fd}
+.border-sky-600{border-color:#0284c7}
+.border-slate-100{border-color:#f1f5f9}
+.border-slate-200{border-color:#e2e8f0}
+.border-slate-300{border-color:#cbd5e1}
+.border-slate-700{border-color:#334155}
+.border-slate-800{border-color:#1e293b}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-teal-600{border-color:#0d9488}
+.border-violet-200{border-color:#ddd6fe}
+.border-violet-300{border-color:#c4b5fd}
+.border-violet-600{border-color:#7c3aed}
+.border-white\/10{border-color:rgba(255,255,255,0.1)}
+.border-white\/15{border-color:rgba(255,255,255,0.15)}
+.border-white\/20{border-color:rgba(255,255,255,0.2)}
+.bottom-0{bottom:0}
+.break-words{overflow-wrap:break-word}
+.col-span-2{grid-column:span 2 / span 2}
+.cursor-pointer{cursor:pointer}
+.divide-y>*+*{border-top-width:1px;border-top-style:solid}
+.fixed{position:fixed}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.font-normal{font-weight:400}
+.font-semibold{font-weight:600}
+.gap-0\.5{gap:0.125rem}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.h-1{height:0.25rem}
+.h-10{height:2.5rem}
+.h-12{height:3rem}
+.h-14{height:3.5rem}
+.h-16{height:4rem}
+.h-24{height:6rem}
+.h-3{height:0.75rem}
+.h-3\.5{height:0.875rem}
+.h-4{height:1rem}
+.h-5{height:1.25rem}
+.h-6{height:1.5rem}
+.h-72{height:18rem}
+.h-8{height:2rem}
+.h-9{height:2.25rem}
+.h-full{height:100%}
+.hidden{display:none}
+.hover\:bg-amber-100:hover{background-color:#fef3c7}
+.hover\:bg-amber-300:hover{background-color:#fcd34d}
+.hover\:bg-amber-400:hover{background-color:#fbbf24}
+.hover\:bg-blue-500:hover{background-color:#3b82f6}
+.hover\:bg-emerald-100:hover{background-color:#d1fae5}
+.hover\:bg-emerald-400:hover{background-color:#34d399}
+.hover\:bg-emerald-500:hover{background-color:#10b981}
+.hover\:bg-emerald-500\/40:hover{background-color:rgba(16,185,129,0.4)}
+.hover\:bg-indigo-50:hover{background-color:#eef2ff}
+.hover\:bg-indigo-500:hover{background-color:#6366f1}
+.hover\:bg-rose-100:hover{background-color:#ffe4e6}
+.hover\:bg-rose-200:hover{background-color:#fecdd3}
+.hover\:bg-rose-500:hover{background-color:#f43f5e}
+.hover\:bg-slate-100:hover{background-color:#f1f5f9}
+.hover\:bg-slate-200:hover{background-color:#e2e8f0}
+.hover\:bg-slate-800:hover{background-color:#1e293b}
+.hover\:bg-violet-500:hover{background-color:#8b5cf6}
+.hover\:bg-white\/20:hover{background-color:rgba(255,255,255,0.2)}
+.hover\:bg-white\/25:hover{background-color:rgba(255,255,255,0.25)}
+.hover\:text-rose-600:hover{color:#e11d48}
+.hover\:text-slate-700:hover{color:#334155}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.inset-0{inset:0}
+.items-center{align-items:center}
+.items-end{align-items:flex-end}
+.items-start{align-items:flex-start}
+.items-stretch{align-items:stretch}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-relaxed{line-height:1.625}
+.leading-tight{line-height:1.25}
+.left-0{left:0}
+.line-through{text-decoration:line-through}
+.max-h-48{max-height:12rem}
+.max-h-\[90vh\]{max-height:90vh}
+.max-w-2xl{max-width:42rem}
+.max-w-\[140px\]{max-width:140px}
+.max-w-\[160px\]{max-width:160px}
+.max-w-\[90vw\]{max-width:90vw}
+.max-w-lg{max-width:32rem}
+.mb-0\.5{margin-bottom:0.125rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.min-h-\[36px\]{min-height:36px}
+.min-w-0{min-width:0}
+.min-w-\[36px\]{min-width:36px}
+.ml-1{margin-left:0.25rem}
+.ml-auto{margin-left:auto}
+.mr-auto{margin-right:auto}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-2{margin-top:0.5rem}
+.mt-2\.5{margin-top:0.625rem}
+.mt-3{margin-top:0.75rem}
+.mt-8{margin-top:2rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.my-1{margin-block:0.25rem}
+.object-contain{object-fit:contain}
+.object-cover{object-fit:cover}
+.opacity-0{opacity:0}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.overflow-y-auto{overflow-y:auto}
+.p-0\.5{padding:0.125rem}
+.p-1{padding:0.25rem}
+.p-1\.5{padding:0.375rem}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-3\.5{padding:0.875rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-1\.5{padding-bottom:0.375rem}
+.pb-24{padding-bottom:6rem}
+.pb-3{padding-bottom:0.75rem}
+.pointer-events-none{pointer-events:none}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.pt-3{padding-top:0.75rem}
+.pt-4{padding-top:1rem}
+.px-0\.5{padding-inline:0.125rem}
+.px-1{padding-inline:0.25rem}
+.px-1\.5{padding-inline:0.375rem}
+.px-2{padding-inline:0.5rem}
+.px-2\.5{padding-inline:0.625rem}
+.px-3{padding-inline:0.75rem}
+.px-3\.5{padding-inline:0.875rem}
+.px-4{padding-inline:1rem}
+.px-5{padding-inline:1.25rem}
+.py-0\.5{padding-block:0.125rem}
+.py-1{padding-block:0.25rem}
+.py-1\.5{padding-block:0.375rem}
+.py-2{padding-block:0.5rem}
+.py-2\.5{padding-block:0.625rem}
+.py-3{padding-block:0.75rem}
+.py-8{padding-block:2rem}
+.relative{position:relative}
+.right-0{right:0}
+.rounded{border-radius:0.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-3xl{border-radius:1.5rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:0.5rem}
+.rounded-md{border-radius:0.375rem}
+.rounded-xl{border-radius:0.75rem}
+.shadow-2xl{box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.shadow-lg{box-shadow:0 10px 15px -3px rgba(0,0,0,.1)}
+.shadow-md{box-shadow:0 4px 6px -1px rgba(0,0,0,.1)}
+.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.shrink-0{flex-shrink:0}
+.space-y-0\.5>*+*{margin-top:0.125rem}
+.space-y-1>*+*{margin-top:0.25rem}
+.space-y-1\.5>*+*{margin-top:0.375rem}
+.space-y-2>*+*{margin-top:0.5rem}
+.space-y-2\.5>*+*{margin-top:0.625rem}
+.space-y-3>*+*{margin-top:0.75rem}
+.space-y-3\.5>*+*{margin-top:0.875rem}
+.space-y-4>*+*{margin-top:1rem}
+.space-y-5>*+*{margin-top:1.25rem}
+.sticky{position:sticky}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-\[12\.5px\]{font-size:12.5px}
+.text-\[8\.5px\]{font-size:8.5px}
+.text-\[9px\]{font-size:9px}
+.text-amber-300{color:#fcd34d}
+.text-amber-600{color:#d97706}
+.text-amber-700{color:#b45309}
+.text-amber-800{color:#92400e}
+.text-amber-900{color:#78350f}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-emerald-200{color:#a7f3d0}
+.text-emerald-300{color:#6ee7b7}
+.text-emerald-400{color:#34d399}
+.text-emerald-500{color:#10b981}
+.text-emerald-600{color:#059669}
+.text-emerald-700{color:#047857}
+.text-emerald-800{color:#065f46}
+.text-indigo-200{color:#c7d2fe}
+.text-indigo-500{color:#6366f1}
+.text-indigo-700{color:#4338ca}
+.text-indigo-800{color:#3730a3}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-right{text-align:right}
+.text-rose-500{color:#f43f5e}
+.text-rose-600{color:#e11d48}
+.text-rose-700{color:#be123c}
+.text-sky-900{color:#0c4a6e}
+.text-slate-100{color:#f1f5f9}
+.text-slate-300{color:#cbd5e1}
+.text-slate-400{color:#94a3b8}
+.text-slate-500{color:#64748b}
+.text-slate-600{color:#475569}
+.text-slate-700{color:#334155}
+.text-slate-800{color:#1e293b}
+.text-slate-900{color:#0f172a}
+.text-slate-950{color:#020617}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-violet-400{color:#a78bfa}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.top-0{top:0}
+.tracking-wider{letter-spacing:0.05em}
+.transition{transition:all .15s ease}
+.transition-opacity{transition:opacity .15s ease}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uppercase{text-transform:uppercase}
+.w-12{width:3rem}
+.w-14{width:3.5rem}
+.w-16{width:4rem}
+.w-2\/3{width:0.5rem}
+.w-20{width:5rem}
+.w-24{width:6rem}
+.w-3{width:0.75rem}
+.w-3\.5{width:0.875rem}
+.w-36{width:9rem}
+.w-4{width:1rem}
+.w-5{width:1.25rem}
+.w-6{width:1.5rem}
+.w-8{width:2rem}
+.w-9{width:2.25rem}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+.whitespace-pre-line{white-space:pre-line}
+.z-30{z-index:30}
+.z-50{z-index:50}
+@media(min-width:640px){
+.sm\:block{display:block}
+.sm\:border-r{border-right-width:1px;border-right-style:solid}
+.sm\:col-span-2{grid-column:span 2 / span 2}
+.sm\:col-span-5{grid-column:span 5 / span 5}
+.sm\:col-span-6{grid-column:span 6 / span 6}
+.sm\:col-span-7{grid-column:span 7 / span 7}
+.sm\:flex{display:flex}
+.sm\:gap-1\.5{gap:0.375rem}
+.sm\:gap-3{gap:0.75rem}
+.sm\:gap-5{gap:1.25rem}
+.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sm\:h-10{height:2.5rem}
+.sm\:h-14{height:3.5rem}
+.sm\:inline-block{display:inline-block}
+.sm\:items-center{align-items:center}
+.sm\:mr-2{margin-right:0.5rem}
+.sm\:p-2{padding:0.5rem}
+.sm\:p-4{padding:1rem}
+.sm\:p-5{padding:1.25rem}
+.sm\:p-7{padding:1.75rem}
+.sm\:pt-4{padding-top:1rem}
+.sm\:px-2{padding-inline:0.5rem}
+.sm\:px-3{padding-inline:0.75rem}
+.sm\:px-4{padding-inline:1rem}
+.sm\:py-2{padding-block:0.5rem}
+.sm\:py-3{padding-block:0.75rem}
+.sm\:text-\[10px\]{font-size:10px}
+.sm\:text-\[11px\]{font-size:11px}
+.sm\:text-base{font-size:1rem;line-height:1.5rem}
+.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}
+.sm\:text-right{text-align:right}
+.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}
+.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}
+.sm\:text-xs{font-size:0.75rem;line-height:1rem}
+.sm\:w-10{width:2.5rem}
+.sm\:w-14{width:3.5rem}
+.sm\:w-40{width:10rem}
+.sm\:w-48{width:12rem}
+}
+@media(min-width:768px){
+.md\:flex{display:flex}
+.md\:hidden{display:none}
+.md\:pb-8{padding-bottom:2rem}
+}
+@media(min-width:1024px){
+.lg\:col-span-1{grid-column:span 1 / span 1}
+.lg\:col-span-5{grid-column:span 5 / span 5}
+.lg\:col-span-6{grid-column:span 6 / span 6}
+.lg\:col-span-7{grid-column:span 7 / span 7}
+.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+</style>
   <style>
     #app-header { padding-top: env(safe-area-inset-top, 0px); }
     .mob-nav { padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px); }
@@ -133,8 +528,8 @@
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button id="btn-open-help" type="button" onclick="window.openHelpModal && window.openHelpModal()" title="Quick Help Guide" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-2.5 py-2 min-w-[36px] min-h-[36px] rounded-lg shadow-sm transition flex items-center justify-center">?</button>
-        <button id="btn-dark-mode"  title="Toggle Dark/Light Mode" class="bg-indigo-600/80 hover:bg-indigo-500 text-white p-1.5 sm:p-2 rounded-lg border border-indigo-400/40 transition">
+        <button id="btn-open-help" type="button" onclick="window.openHelpModal && window.openHelpModal()" title="Quick Help Guide" class="bg-white/15 hover:bg-white/25 text-amber-300 font-extrabold text-xs px-2.5 py-2 min-w-[36px] min-h-[36px] rounded-lg border border-white/20 transition flex items-center justify-center">?</button>
+        <button id="btn-dark-mode"  title="Toggle Dark/Light Mode" class="bg-white/10 hover:bg-white/20 text-slate-100 p-1.5 sm:p-2 rounded-lg border border-white/15 transition">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <select id="global-currency" class="bg-slate-800 text-slate-100 text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-1.5 sm:py-2 rounded-lg border border-slate-700 focus:outline-none">
@@ -240,6 +635,8 @@
               <button id="type-proforma" data-dtype="proforma" class="doc-type-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Proforma</button>
               <button id="type-invoice" data-dtype="invoice" class="doc-type-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Invoice</button>
               <button id="type-pos" data-dtype="pos" class="doc-type-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">POS</button>
+              <button id="type-challan" data-dtype="challan" class="doc-type-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Challan</button>
+              <button id="type-credit" data-dtype="credit" class="doc-type-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-slate-500">Credit Note</button>
             </div>
             <div class="flex items-center gap-1.5 flex-wrap">
               <div id="quick-theme-dots" class="flex items-center gap-1.5">
@@ -266,7 +663,7 @@
             <select id="quick-client-select" class="field-input flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-slate-50">
               <option value="">-- Pick Saved Client (CRM) --</option>
             </select>
-            <button id="btn-save-client-quick" class="text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 px-3 py-2 rounded-xl shadow-sm shrink-0">
+            <button id="btn-save-client-quick" class="text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-2 rounded-xl shrink-0">
               + Save Client
             </button>
           </div>
@@ -310,7 +707,7 @@
                 <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[160px]">
                   <option value="">+ Catalog Item</option>
                 </select>
-                <button id="btn-add-item" class="text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1.5 rounded-lg shadow-sm flex items-center gap-1">
+                <button id="btn-add-item" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg> Add Row
                 </button>
               </div>
@@ -387,10 +784,10 @@
 
           <!-- Action Buttons -->
           <div class="grid grid-cols-3 gap-2 pt-1">
-            <button id="btn-save-doc" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-3 px-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1">
+            <button id="btn-save-doc" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-3 px-2 rounded-xl shadow-sm transition flex items-center justify-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> <span>Save</span>
             </button>
-            <button id="btn-download-png" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold py-3 px-2 rounded-xl transition flex items-center justify-center gap-1">
+            <button id="btn-download-png" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold py-3 px-2 rounded-xl transition flex items-center justify-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> <span>PNG</span>
             </button>
             <button id="btn-whatsapp" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-3 px-2 rounded-xl transition flex items-center justify-center gap-1">
@@ -404,8 +801,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Branded Preview</span>
             <div class="flex items-center gap-1.5">
-              <button id="btn-native-print" class="text-xs font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">Print</button>
-              <button id="btn-print-pdf" class="text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 px-3 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">
+              <button id="btn-native-print" class="text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">A4 Print</button>
+              <button id="btn-thermal-print" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">80mm POS</button>
+              <button id="btn-print-pdf" class="text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> Save Color PDF
               </button>
             </div>
@@ -744,6 +1142,18 @@
           </div>
         </div>
       </div>
+
+      <!-- GSTR-1 & HSN-Wise Monthly Summary -->
+      <div class="surface-card bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">GSTR-1 &amp; HSN-Wise Tax Summary (For CA Filing)</h3>
+            <p class="text-[11px] text-slate-500">Auto-computed from your saved Invoices &amp; Credit Notes.</p>
+          </div>
+          <button id="btn-export-gstr" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm">Export GSTR-1 / HSN CSV</button>
+        </div>
+        <div id="gstr-summary-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+      </div>
     </section>
 
     <!-- TAB 5: CLOUD SYNC & NEW-PHONE RESTORE VAULT -->
@@ -929,6 +1339,14 @@
                 <label class="block text-[10px] font-bold text-slate-500 mb-0.5">POS Next #</label>
                 <input id="set-num-pos" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
               </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Challan Next #</label>
+                <input id="set-num-challan" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Credit Note #</label>
+                <input id="set-num-credit" type="number" min="1" class="field-input w-full px-2.5 py-1.5 rounded-lg border border-sky-200 bg-white text-xs font-bold" />
+              </div>
             </div>
           </div>
           <div>
@@ -1007,8 +1425,8 @@
 
       <div class="grid grid-cols-2 gap-2.5">
         <div class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 space-y-1.5">
-          <span class="text-[10px] font-bold uppercase text-emerald-700">Pro Plan</span>
-          <p class="text-base font-extrabold text-slate-900">₹999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
+          <span class="text-[10px] font-bold uppercase text-emerald-700">Pro Plan • Launch Offer</span>
+          <p class="text-base font-extrabold text-slate-900">₹699<span class="text-[11px] font-normal text-slate-500">/yr</span> <span class="text-[10px] line-through text-slate-400 font-normal">₹999</span></p>
           <p class="text-[10px] text-slate-500">Global: $9.99/mo</p>
           <ul class="text-[10px] text-slate-700 space-y-1 pt-1">
             <li>• Unlimited Bills &amp; PDFs</li>
@@ -1077,26 +1495,26 @@
 
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10 સેકન્ડમાં બિલ, Voice &amp; HSN (Quote ટેબ)</span>
-          <p class="text-slate-700">• <strong>4 બિલ મોડ:</strong> <strong>Quote</strong>, <strong>Proforma</strong>, <strong>Invoice</strong> (GST) અને <strong>POS</strong> (ત્વરિત રોકડ બિલ).</p>
+          <p class="text-slate-700">• <strong>4 બિલ મોડ:</strong> <strong>Quote</strong>, <strong>Proforma</strong>, <strong>Invoice</strong>, <strong>POS</strong>, <strong>Delivery Challan (DC)</strong> અને <strong>Credit Note (CN)</strong>.</p>
           <p class="text-slate-700">• <strong>Voice &amp; Auto-Fill:</strong> <strong>Voice</strong> થી બોલો અથવા સેમ્પલ ચિપ્સ વાપરો. CRM માંથી ગ્રાહક, Catalog માંથી આઇટમ, <strong>HSN</strong>, UOM અને <strong>Your Cost</strong> નાખી લાઇવ Net Profit &amp; Margin % જુઓ.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">4. GST, Transport/E-Way, UPI QR &amp; PDF</span>
           <p class="text-slate-700">• <strong>Transport &amp; E-Way Bill:</strong> B2B/ટ્રાન્સપોર્ટ બિલ માટે <strong>Transporter</strong>, <b>Vehicle No.</b> અને <strong>E-Way Bill No.</strong> ઉમેરો.</p>
-          <p class="text-slate-700">• <strong>ઓટો Scannable UPI QR:</strong> બિલ પર Balance Due રકમ સાથેનો UPI QR Code ઓટો પ્રિન્ટ થાય છે. <strong>Print</strong>, <strong>Save Color PDF</strong> કે લીલા <strong>WhatsApp</strong> થી બોક્સ્ડ ટેબલવાળી કલર PDF મોકલો.</p>
+          <p class="text-slate-700">• <strong>ઓટો Scannable UPI QR:</strong> બિલ પર Balance Due રકમ સાથેનો UPI QR Code ઓટો પ્રિન્ટ થાય છે. <strong>A4 Print</strong>, <strong>80mm POS</strong>, <strong>Save Color PDF</strong> કે <strong>WhatsApp</strong> થી બોક્સ્ડ ટેબલવાળી કલર PDF મોકલો.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-violet-50 border-l-4 border-violet-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">5. અલગ Stock પેજ (Manual + Purchase PDF Reader)</span>
           <p class="text-slate-700">• <strong>Manual &amp; Auto PDF:</strong> ખરીદેલો માલ મેન્યુઅલી ઉમેરો અથવા સપ્લાયરનું <strong>.pdf / .csv / .txt</strong> બિલ અપલોડ કરીને 1 ક્લિકમાં સ્ટોકમાં જમા કરો. Invoice/POS સેવ થતા સ્ટોક ઓટો ઘટશે.</p>
-          <p class="text-slate-700">• <strong>Live Stock Alert:</strong> કુલ સ્ટોક વેલ્યુ, Low Stock (≤10) એલર્ટ અને <strong>+10 / -1</strong> કંટ્રોલ.</p>
+          <p class="text-slate-700">• <strong>Live Stock Alert:</strong> કુલ સ્ટોક વેલ્યુ, Low Stock (≤10) એલર્ટ, <strong>Re-Order</strong> (WhatsApp PO) અને <strong>+10 / -1</strong> કંટ્રોલ.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-rose-50 border-l-4 border-rose-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">6. Ledger, WhatsApp Chaser &amp; CA / Tally CSV</span>
           <p class="text-slate-700">• <strong>જૂના બિલ ફરી મોકલો:</strong> સર્ચ/ફિલ્ટર કરો, <strong>PDF</strong> દબાવી જૂનું બિલ ફરી મોકલો, અથવા <strong>Edit</strong>, <strong>Repeat</strong>, <strong>To Invoice</strong> અને <strong>Mark Paid</strong> વાપરો.</p>
-          <p class="text-slate-700">• <strong>Chaser &amp; CA:</strong> <strong>EN/GU/HI</strong> અને 3 ટૉનમાં <strong>Chase</strong> કરો; <strong>CA / Tally CSV</strong> થી હિસાબ Export કરો.</p>
+          <p class="text-slate-700">• <strong>Chaser &amp; CA:</strong> <strong>EN/GU/HI</strong> અને 3 ટૉનમાં <strong>Chase</strong> કરો; <strong>CA / Tally CSV</strong> અને <strong>GSTR-1 / HSN Summary CSV</strong> Export કરો.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-teal-50 border-l-4 border-teal-600 space-y-1">
@@ -1113,7 +1531,7 @@
 
         <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-900 text-white">9. સબ્સ્ક્રિપ્શન પ્લાન &amp; Shop PC Unlock</span>
-          <p class="text-slate-700">• <strong>PRO PLAN — ₹999/વર્ષ ($9.99/mo):</strong> અનલિમિટેડ બિલ, Logo &amp; Sign, UPI QR, 7 થીમ, Stock PDF Reader, CA CSV અને Cloud Sync.</p>
+          <p class="text-slate-700">• <strong>PRO PLAN — ₹699/વર્ષ (Launch Offer, MRP ₹999) ($9.99/mo):</strong> અનલિમિટેડ બિલ, Logo &amp; Sign, UPI QR, 7 થીમ, Stock PDF Reader, CA CSV અને Cloud Sync.</p>
           <p class="text-slate-700">• <strong>PRO MAX — ₹1,999/વર્ષ ($19.99/mo):</strong> Pro ના બધા ફીચર્સ + Multi-Business (2+), Staff Attendance, WhatsApp Store અને <strong>Shop PC Unlock</strong> (<code>QFMAX-...</code> Key).</p>
         </div>
       </div>
@@ -1133,23 +1551,23 @@
 
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10-Sec Billing, Voice &amp; HSN (Quote Tab)</span>
-          <p class="text-slate-700">• Switch <strong>Quote / Proforma / Invoice / POS</strong>. Speak via <strong>Voice</strong> or <strong>Auto-Fill</strong>, pick CRM clients &amp; Catalog items, enter <strong>HSN</strong>, UOM &amp; <strong>Your Cost</strong> for live Net Profit &amp; Margin %.</p>
+          <p class="text-slate-700">• Switch <strong>Quote / Proforma / Invoice / POS / Challan / Credit Note</strong>. Speak via <strong>Voice</strong> or <strong>Auto-Fill</strong>, pick CRM clients &amp; Catalog items, enter <strong>HSN</strong>, UOM &amp; <strong>Your Cost</strong> for live Net Profit &amp; Margin %.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">4. GST, Transport/E-Way, UPI QR &amp; PDF</span>
           <p class="text-slate-700">• Add optional <strong>Transporter</strong>, <strong>Vehicle No.</strong> &amp; <strong>E-Way Bill No.</strong> for B2B dispatch.</p>
-          <p class="text-slate-700">• Auto-generated <strong>Scannable UPI QR Code</strong> prints on INR bills for the exact Balance Due. Tap <strong>Print</strong>, <strong>Save Color PDF</strong>, or <strong>WhatsApp</strong>.</p>
+          <p class="text-slate-700">• Auto-generated <strong>Scannable UPI QR Code</strong> prints on INR bills for the exact Balance Due. Tap <strong>A4 Print</strong>, <strong>80mm POS</strong>, <strong>Save Color PDF</strong>, or <strong>WhatsApp</strong>.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-violet-50 border-l-4 border-violet-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-600 text-white">5. Dedicated Stock &amp; Auto Purchase PDF Reader</span>
-          <p class="text-slate-700">• Add stock manually or upload supplier <strong>.pdf / .csv / .txt</strong> bills to auto-import items. Invoices &amp; POS receipts auto-deduct sold stock; track Stock Value &amp; Low Stock (≤10).</p>
+          <p class="text-slate-700">• Add stock manually or upload supplier <strong>.pdf / .csv / .txt</strong> bills to auto-import items. Invoices &amp; POS receipts auto-deduct sold stock; track Stock Value, Low Stock (≤10) &amp; 1-tap <strong>Re-Order</strong> (WhatsApp PO).</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-rose-50 border-l-4 border-rose-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-rose-600 text-white">6. Ledger, Chaser &amp; CA / Tally CSV</span>
-          <p class="text-slate-700">• Search/filter bills, tap <strong>PDF</strong> to re-send old bills, <strong>Edit</strong>, <strong>Repeat</strong>, <strong>To Invoice</strong>, <strong>Mark Paid</strong>, <strong>EN/GU/HI Chase</strong>, and export <strong>CA / Tally CSV</strong>.</p>
+          <p class="text-slate-700">• Search/filter bills, tap <strong>PDF</strong> to re-send old bills, <strong>Edit</strong>, <strong>Repeat</strong>, <strong>To Invoice</strong>, <strong>Mark Paid</strong>, <strong>EN/GU/HI Chase</strong>, and export <strong>CA / Tally CSV</strong> + <strong>GSTR-1 / HSN Summary</strong>.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-teal-50 border-l-4 border-teal-600 space-y-1">
@@ -1164,7 +1582,7 @@
 
         <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-900 text-white">9. Subscription Plans &amp; Shop PC Unlock</span>
-          <p class="text-slate-700">• <strong>PRO PLAN — ₹999/yr ($9.99/mo):</strong> Unlimited Bills, Logo &amp; Sign, UPI QR, 7 Themes, Stock PDF Reader, CA CSV &amp; Cloud Sync.</p>
+          <p class="text-slate-700">• <strong>PRO PLAN — ₹699/yr (Launch Offer, MRP ₹999) ($9.99/mo):</strong> Unlimited Bills, Logo &amp; Sign, UPI QR, 7 Themes, Stock PDF Reader, CA CSV &amp; Cloud Sync.</p>
           <p class="text-slate-700">• <strong>PRO MAX — ₹1,999/yr ($19.99/mo):</strong> Everything in Pro + Multi-Business (2+), Staff Attendance, WhatsApp Store &amp; <strong>Shop PC Unlock</strong> (<code>QFMAX-...</code> Key).</p>
         </div>
       </div>
@@ -1191,7 +1609,9 @@
       quote:    { prefix: 'Q',   label: 'QUOTATION' },
       proforma: { prefix: 'PI',  label: 'PROFORMA INVOICE' },
       invoice:  { prefix: 'I',   label: 'GST TAX INVOICE' },
-      pos:      { prefix: 'POS', label: 'POS RECEIPT' }
+      pos:      { prefix: 'POS', label: 'POS RECEIPT' },
+      challan:  { prefix: 'DC',  label: 'DELIVERY CHALLAN' },
+      credit:   { prefix: 'CN',  label: 'CREDIT NOTE (RETURN)' }
     };
     function getDocCode(type = state.docType) {
       const meta = DOC_META[type] || DOC_META.quote;
@@ -1331,7 +1751,7 @@
       darkMode: false,
       docType: 'quote',
       docNum: 1042,
-      docCounters: { quote: 1, proforma: 1, invoice: 1, pos: 1 },
+      docCounters: { quote: 1, proforma: 1, invoice: 1, pos: 1, challan: 1, credit: 1 },
       docYearSuffix: '26-27',
       isPro: false,
       lastSync: '',
@@ -1810,12 +2230,12 @@
               <p class="text-sm font-extrabold">${fmt(rec.total, rec.currency)}</p>
               <p class="text-[10px] text-emerald-600 font-semibold">Profit: ${fmt(rec.profit, rec.currency)}</p>
             </div>
-            <button data-edit="${rec.id}" class="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Edit</button>
-            <button data-repeat="${rec.id}" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Repeat</button>
+            <button data-edit="${rec.id}" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Edit</button>
+            <button data-repeat="${rec.id}" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Repeat</button>
             ${rec.status === 'quote' ? `<button data-convert="${rec.id}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">To Invoice</button>` : ''}
             ${rec.status !== 'paid' ? `<button data-mark-paid="${rec.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Mark Paid</button>` : ''}
-            <button data-send-pdf="${rec.id}" class="bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">PDF</button>
-            <button data-chase="${rec.id}" class="bg-teal-600 hover:bg-teal-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+            <button data-send-pdf="${rec.id}" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">PDF</button>
+            <button data-chase="${rec.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg> Chase
             </button>
           </div>
@@ -2233,11 +2653,18 @@
       const totals = calculateTotals();
       const id = codeNow;
       const status = (state.docType === 'quote' || state.docType === 'proforma') ? 'quote' : (totals.balanceDue <= 0 ? 'paid' : 'pending');
-      if (state.docType === 'invoice' || state.docType === 'pos') {
+      if (state.docType === 'invoice' || state.docType === 'pos' || state.docType === 'challan') {
         state.items.forEach(it => {
           const cat = state.catalog.find(c => c.name.trim().toLowerCase() === String(it.name).trim().toLowerCase());
           if (cat && typeof cat.stock === 'number') {
             cat.stock = Math.max(0, cat.stock - (Number(it.qty) || 0));
+          }
+        });
+      } else if (state.docType === 'credit') {
+        state.items.forEach(it => {
+          const cat = state.catalog.find(c => c.name.trim().toLowerCase() === String(it.name).trim().toLowerCase());
+          if (cat && typeof cat.stock === 'number') {
+            cat.stock = cat.stock + (Number(it.qty) || 0);
           }
         });
       }
@@ -2306,7 +2733,8 @@
             <p class="text-[11px] text-slate-500">Cost: ${fmt(p.cost)} • Sell: ${fmt(p.rate)} • Stock: <strong class="${st <= 10 ? 'text-rose-600' : 'text-emerald-700'}">${st}</strong>${st <= 10 ? ' (Low)' : ''}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button data-stk-dec="${p.id}" class="text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-lg">-1</button>
+            ${st <= 10 ? `<button data-stk-po="${p.id}" class="text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2 py-1 rounded-lg">Re-Order</button>` : ''}
+            <button data-stk-dec="${p.id}" class="text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-lg">-1</button>
             <button data-stk-inc="${p.id}" class="text-xs font-bold bg-emerald-600 text-white px-2.5 py-1 rounded-lg">+10</button>
           </div>
         `;
@@ -2967,7 +3395,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     function syncDocSettingsInputs() {
       const fyEl = document.getElementById('set-doc-fy');
       if (fyEl) fyEl.value = state.docYearSuffix || '';
-      ['quote','proforma','invoice','pos'].forEach(k => {
+      ['quote','proforma','invoice','pos','challan','credit'].forEach(k => {
         const el = document.getElementById('set-num-' + k);
         if (el) el.value = (state.docCounters && state.docCounters[k]) ? state.docCounters[k] : 1;
       });
@@ -2982,7 +3410,7 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
       const fyEl = document.getElementById('set-doc-fy');
       if (fyEl) state.docYearSuffix = fyEl.value.trim();
       if (!state.docCounters) state.docCounters = { quote: 1, proforma: 1, invoice: 1, pos: 1 };
-      ['quote','proforma','invoice','pos'].forEach(k => {
+      ['quote','proforma','invoice','pos','challan','credit'].forEach(k => {
         const el = document.getElementById('set-num-' + k);
         if (el) state.docCounters[k] = Math.max(1, parseInt(el.value, 10) || 1);
       });
@@ -3214,7 +3642,138 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
           state.profile.logo = c.toDataURL('image/png');
           if (state.businesses && state.businesses[state.activeBizIdx]) state.businesses[state.activeBizIdx].logo = state.profile.logo;
           saveStorage();
-          applyBusinessLogo();
+      
+    // Low-Stock 1-Tap WhatsApp Purchase Order
+    document.getElementById('stk-full-list').addEventListener('click', (e) => {
+      const poBtn = e.target.closest('[data-stk-po]');
+      if (!poBtn) return;
+      const p = state.catalog.find(x => String(x.id) === poBtn.dataset.stkPo);
+      if (!p) return;
+      const msg = `*PURCHASE ORDER - ${state.profile.name}*\nPlease supply:\n• Item: ${p.name}\n• Qty: 50 Nos.\n• Contact: ${state.profile.contact || ''}`;
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      showToast('Opened WhatsApp Purchase Order for ' + p.name);
+    });
+
+    // 80mm Thermal POS Print Mode (Foolproof on BOTH Android APK & Browser)
+    function renderThermalCanvas() {
+      const totals = calculateTotals();
+      const code = getDocCode(state.docType);
+      const client = document.getElementById('client-name').value || 'Walk-in Customer';
+      const payAmt = totals.advance > 0 ? totals.balanceDue : totals.grandTotal;
+      const hasQr = !!(state.profile.upi && state.currency === 'INR' && payAmt > 0);
+      const c = document.createElement('canvas');
+      c.width = 576;
+      c.height = 460 + state.items.length * 52 + (hasQr ? 200 : 0);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#000000';
+      let y = 36;
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 26px monospace'; ctx.fillText(state.profile.name.slice(0, 28), 288, y); y += 26;
+      ctx.font = '15px monospace'; ctx.fillText((state.profile.sub || '').slice(0, 44), 288, y); y += 20;
+      ctx.fillText((state.profile.contact || '').slice(0, 44), 288, y); y += 16;
+      ctx.fillText('------------------------------------------', 288, y); y += 24;
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 17px monospace'; ctx.fillText(`${code}   ${document.getElementById('doc-date').value}`, 24, y); y += 24;
+      ctx.font = '16px monospace'; ctx.fillText(`To: ${client.slice(0, 36)}`, 24, y); y += 18;
+      ctx.textAlign = 'center'; ctx.fillText('------------------------------------------', 288, y); y += 24;
+      state.items.forEach(it => {
+        const q = Number(it.qty) || 0, r = Number(it.rate) || 0;
+        ctx.textAlign = 'left'; ctx.font = 'bold 16px monospace';
+        ctx.fillText(String(it.name).slice(0, 38), 24, y); y += 20;
+        ctx.font = '15px monospace';
+        ctx.fillText(`  ${q} ${it.uom || 'Nos'} x ${fmt(r)}`, 24, y);
+        ctx.textAlign = 'right'; ctx.fillText(fmt(q * r), 552, y); y += 28;
+      });
+      ctx.textAlign = 'center'; ctx.fillText('------------------------------------------', 288, y); y += 24;
+      const drawRow = (lbl, val, bold) => {
+        ctx.font = (bold ? 'bold 21px' : '16px') + ' monospace';
+        ctx.textAlign = 'left'; ctx.fillText(lbl, 24, y);
+        ctx.textAlign = 'right'; ctx.fillText(val, 552, y);
+        y += bold ? 28 : 22;
+      };
+      drawRow('Subtotal', fmt(totals.subtotal), false);
+      if (totals.discAmt > 0) drawRow(`Discount (${totals.discPct}%)`, '-' + fmt(totals.discAmt), false);
+      drawRow(`Tax (${totals.taxPct}%)`, fmt(totals.taxAmt), false);
+      drawRow('GRAND TOTAL', fmt(totals.grandTotal), true);
+      if (totals.advance > 0) drawRow('Balance Due', fmt(totals.balanceDue), true);
+      if (hasQr) {
+        y += 8;
+        const upiUri = `upi://pay?pa=${encodeURIComponent(state.profile.upi)}&pn=${encodeURIComponent(state.profile.name)}&am=${payAmt}&cu=INR&tn=${encodeURIComponent(code)}`;
+        drawQrOnCtx(ctx, upiUri, 213, y, 150);
+        y += 168;
+        ctx.textAlign = 'center'; ctx.font = 'bold 15px monospace';
+        ctx.fillText(`Scan UPI QR: ${fmt(payAmt)}`, 288, y); y += 22;
+      }
+      ctx.textAlign = 'center'; ctx.font = '16px monospace';
+      ctx.fillText('------------------------------------------', 288, y); y += 24;
+      ctx.font = 'bold 16px monospace'; ctx.fillText('Thank You! Visit Again', 288, y);
+      return c;
+    }
+
+    document.getElementById('btn-thermal-print').addEventListener('click', async () => {
+      const isCap = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share);
+      if (isCap) {
+        const pdfBlob = buildColoredPdfBlob(renderThermalCanvas());
+        await shareOrDownloadFile(pdfBlob, `80mm-${getDocCode(state.docType)}.pdf`, '80mm Thermal Receipt', 'Print via RawBT / Thermal Printer');
+        return;
+      }
+      const totals = calculateTotals();
+      const code = getDocCode(state.docType);
+      const client = document.getElementById('client-name').value || 'Walk-in Customer';
+      const rows = state.items.map(it => `<tr><td>${it.name}<br><small>${it.qty} x ${fmt(it.rate)}</small></td><td style="text-align:right;vertical-align:top">${fmt((Number(it.qty)||0)*(Number(it.rate)||0))}</td></tr>`).join('');
+      const w = window.open('', '_blank', 'width=360,height=640');
+      if (!w) {
+        const pdfBlob = buildColoredPdfBlob(renderThermalCanvas());
+        await shareOrDownloadFile(pdfBlob, `80mm-${code}.pdf`, '80mm Thermal Receipt', '80mm Receipt PDF');
+        return;
+      }
+      w.document.write(`<!DOCTYPE html><html><head><style>@page{size:80mm auto;margin:4mm;}body{font-family:monospace;font-size:11px;width:72mm;margin:0 auto;color:#000;}h2,p{margin:2px 0;text-align:center;}hr{border:none;border-top:1px dashed #000;margin:6px 0;}table{width:100%;border-collapse:collapse;}td{padding:2px 0;}</style></head><body><h2>${state.profile.name}</h2><p>${state.profile.sub}</p><p>${state.profile.contact||''}</p><hr><p style="text-align:left"><b>${code}</b> | ${document.getElementById('doc-date').value}<br>To: ${client}</p><hr><table>${rows}</table><hr><table><tr><td>Subtotal</td><td style="text-align:right">${fmt(totals.subtotal)}</td></tr><tr><td>Tax (${totals.taxPct}%)</td><td style="text-align:right">${fmt(totals.taxAmt)}</td></tr><tr><td><b>GRAND TOTAL</b></td><td style="text-align:right"><b>${fmt(totals.grandTotal)}</b></td></tr></table><hr><p>Thank You! Visit Again</p></body></html>`);
+      w.document.close();
+      setTimeout(() => { w.focus(); w.print(); }, 250);
+    });
+
+    // GSTR-1 & HSN-Wise Summary Renderer & CSV Export
+    function renderGstrSummary() {
+      const grid = document.getElementById('gstr-summary-grid');
+      if (!grid) return;
+      const invs = state.ledger.filter(r => r.type === 'invoice' || r.type === 'pos' || r.type === 'credit');
+      let taxable = 0, cgst = 0, sgst = 0, igst = 0, grand = 0;
+      invs.forEach(r => {
+        const sign = r.type === 'credit' ? -1 : 1;
+        const t = r.totals || {};
+        taxable += sign * (t.subtotal || r.total || 0);
+        if (t.taxMode === 'split') { cgst += sign * (t.cgstAmt || 0); sgst += sign * (t.sgstAmt || 0); }
+        else { igst += sign * (t.taxAmt || 0); }
+        grand += sign * (r.total || 0);
+      });
+      grid.innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-[10px] font-bold text-slate-500 uppercase">GST Invoices</p><p class="text-sm font-extrabold text-slate-900 mt-0.5">${invs.length} Bills</p></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><p class="text-[10px] font-bold text-slate-500 uppercase">Taxable Value</p><p class="text-sm font-extrabold text-slate-900 mt-0.5">${fmt(taxable)}</p></div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[10px] font-bold text-emerald-700 uppercase">CGST + SGST</p><p class="text-sm font-extrabold text-emerald-800 mt-0.5">${fmt(cgst + sgst)}</p></div>
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[10px] font-bold text-amber-800 uppercase">IGST / Total</p><p class="text-sm font-extrabold text-amber-900 mt-0.5">${fmt(igst)} • ${fmt(grand)}</p></div>
+      `;
+    }
+    const gstrBtn = document.getElementById('btn-export-gstr');
+    if (gstrBtn) gstrBtn.addEventListener('click', async () => {
+      const rows = [['DocID','Type','Date','Client','HSN','Item','Qty','Rate','Taxable','CGST','SGST','IGST','Total']];
+      state.ledger.filter(r => r.type === 'invoice' || r.type === 'pos' || r.type === 'credit').forEach(r => {
+        const t = r.totals || {};
+        (r.items || [{ name: 'Bill Total', hsn: '-', qty: 1, rate: r.total }]).forEach(it => {
+          const lineAmt = (Number(it.qty)||0) * (Number(it.rate)||0);
+          const pct = Number(t.taxPct)||0;
+          const c = t.taxMode === 'split' ? round2(lineAmt * pct / 200) : 0;
+          const s = t.taxMode === 'split' ? round2(lineAmt * pct / 200) : 0;
+          const ig = t.taxMode !== 'split' ? round2(lineAmt * pct / 100) : 0;
+          rows.push([r.id, r.type, r.date, `"${String(r.client).replace(/"/g,'""')}"`, it.hsn||'-', `"${String(it.name).replace(/"/g,'""')}"`, it.qty, it.rate, lineAmt, c, s, ig, round2(lineAmt+c+s+ig)]);
+        });
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      await shareOrDownloadFile(new Blob([csv], { type: 'text/csv' }), 'QuoteFlow_GSTR1_HSN_Summary.csv', 'GSTR-1 HSN Summary', 'CA GSTR-1 Export');
+    });
+
+    applyBusinessLogo();
+    renderGstrSummary();
     applyBusinessSign();
     syncDocSettingsInputs();
     ['doc-transporter', 'doc-vehicle', 'doc-eway'].forEach(id => {
