@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>QuoteFlow Pro — 3D Branded Quote, Color PDF, WhatsApp & Cloud Sync</title>
+  <title>QuoteFlow Pro: Bill, GST & Stock</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
@@ -909,7 +909,7 @@
       <div class="grid grid-cols-2 gap-2.5">
         <div class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 space-y-1.5">
           <span class="text-[10px] font-bold uppercase text-emerald-700">Pro Plan</span>
-          <p class="text-base font-extrabold text-slate-900">₹1,999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
+          <p class="text-base font-extrabold text-slate-900">₹999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
           <p class="text-[10px] text-slate-500">Global: $9.99/mo</p>
           <ul class="text-[10px] text-slate-700 space-y-1 pt-1">
             <li>• Unlimited Bills &amp; PDFs</li>
@@ -1625,117 +1625,139 @@
     }
 
     function renderInvoiceCanvas(recOverride = null) {
-      const totals = recOverride ? {
-        subtotal: recOverride.total, discAmt: 0, shipping: 0, taxMode: 'single', taxPct: 0, taxAmt: 0,
-        cgstAmt: 0, sgstAmt: 0, grandTotal: recOverride.total, advance: recOverride.paidAmt || 0,
-        balanceDue: Math.max(0, round2(recOverride.total - (recOverride.paidAmt || 0)))
-      } : calculateTotals();
+      const itemsList = (recOverride && Array.isArray(recOverride.items) && recOverride.items.length) ? recOverride.items : state.items;
+      let totals;
+      if (recOverride && recOverride.totals) {
+        totals = recOverride.totals;
+      } else if (recOverride) {
+        const sub = itemsList.reduce((a, it) => a + (Number(it.qty)||0) * (Number(it.rate)||0), 0);
+        const taxGuess = Math.max(0, round2(recOverride.total - sub));
+        totals = {
+          subtotal: round2(sub), discPct: 0, discAmt: 0, shipping: 0, taxMode: 'single',
+          taxPct: sub > 0 ? round2((taxGuess / sub) * 100) : 0, taxAmt: taxGuess,
+          cgstAmt: round2(taxGuess / 2), sgstAmt: round2(taxGuess / 2), roundOffAmt: 0,
+          grandTotal: recOverride.total, advance: recOverride.paidAmt || 0,
+          balanceDue: Math.max(0, round2(recOverride.total - (recOverride.paidAmt || 0)))
+        };
+      } else {
+        totals = calculateTotals();
+      }
+      const cur = (recOverride && recOverride.currency) ? recOverride.currency : state.currency;
       const docLabel = recOverride ? (recOverride.type === 'invoice' ? 'TAX INVOICE' : recOverride.type === 'pos' ? 'POS RECEIPT' : recOverride.type === 'proforma' ? 'PROFORMA INVOICE' : 'QUOTATION') : (DOC_META[state.docType] || DOC_META.quote).label;
       const docCode = recOverride ? recOverride.id : `${(DOC_META[state.docType] || DOC_META.quote).prefix}-${state.docNum}`;
       const clientNameVal = recOverride ? recOverride.client : document.getElementById('client-name').value;
       const dateVal = recOverride ? recOverride.date : document.getElementById('doc-date').value;
       const dueVal = recOverride ? recOverride.due : document.getElementById('doc-due').value;
-      const itemsList = (recOverride && Array.isArray(recOverride.items) && recOverride.items.length) ? recOverride.items : state.items;
+
       const th = THEMES[state.theme] || THEMES.emerald;
       const canvas = document.createElement('canvas');
-      canvas.width = 900;
-      canvas.height = 780 + itemsList.length * 42;
+      canvas.width = 960;
+      canvas.height = Math.max(1180, 900 + itemsList.length * 46);
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const grad = ctx.createLinearGradient(0, 0, 900, 130);
+      // Safe top/side margin (40px) so WPS Office & PDF viewers never clip the header!
+      const pad = 40;
+      const cw = canvas.width - pad * 2;
+      const grad = ctx.createLinearGradient(pad, pad, pad + cw, pad + 135);
       grad.addColorStop(0, th.primary);
       grad.addColorStop(1, th.gradEnd);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, 130);
+      ctx.fillRect(pad, pad, cw, 135);
 
       const logoImg = document.getElementById('app-logo');
       if (logoImg && logoImg.complete) {
-        try { ctx.drawImage(logoImg, 40, 28, 74, 74); } catch (e) {}
+        try { ctx.drawImage(logoImg, pad + 24, pad + 30, 74, 74); } catch (e) {}
       }
 
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 28px sans-serif';
-      ctx.fillText(state.profile.name, 132, 60);
+      ctx.fillText(state.profile.name, pad + 116, pad + 62);
       ctx.fillStyle = '#e2e8f0';
       ctx.font = '15px sans-serif';
-      ctx.fillText(state.profile.sub, 132, 92);
+      ctx.fillText(state.profile.sub, pad + 116, pad + 94);
 
-      const meta = DOC_META[state.docType] || DOC_META.quote;
-      const prefix = meta.label;
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 22px sans-serif';
-      ctx.fillText(prefix, 660, 55);
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(docLabel, pad + cw - 220, pad + 60);
       ctx.font = '16px monospace';
-      ctx.fillText(`#${meta.prefix}-${state.docNum}`, 660, 88);
+      ctx.fillText(`#${docCode}`, pad + cw - 220, pad + 92);
 
       ctx.fillStyle = th.softBg;
-      ctx.fillRect(40, 150, 820, 74);
+      ctx.fillRect(pad, pad + 158, cw, 78);
       ctx.fillStyle = th.accent;
-      ctx.fillRect(40, 150, 8, 74);
+      ctx.fillRect(pad, pad + 158, 8, 78);
 
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 20px sans-serif';
-      ctx.fillText(`To: ${clientNameVal}`, 64, 182);
+      ctx.fillText(`To: ${clientNameVal}`, pad + 24, pad + 190);
       ctx.fillStyle = '#475569';
       ctx.font = '15px sans-serif';
-      ctx.fillText(`Date: ${dateVal}   |   Due: ${dueVal}`, 64, 208);
+      ctx.fillText(`Date: ${dateVal}   |   Due: ${dueVal}`, pad + 24, pad + 218);
 
-      let y = 270;
+      let y = pad + 282;
       ctx.fillStyle = th.primary;
-      ctx.fillRect(40, y - 28, 820, 38);
+      ctx.fillRect(pad, y - 28, cw, 38);
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 15px sans-serif';
-      ctx.fillText('Item', 55, y - 3);
-      ctx.fillText('Qty', 480, y - 3);
-      ctx.fillText('Rate', 590, y - 3);
-      ctx.fillText('Amount', 730, y - 3);
+      ctx.fillText('Item', pad + 16, y - 3);
+      ctx.fillText('Qty', pad + 470, y - 3);
+      ctx.fillText('Rate', pad + 580, y - 3);
+      ctx.fillText('Amount', pad + 720, y - 3);
 
-      y += 32;
+      y += 34;
       ctx.font = '16px sans-serif';
       itemsList.forEach(it => {
+        const q = Number(it.qty) || 0;
+        const r = Number(it.rate) || 0;
         ctx.fillStyle = '#0f172a';
-        ctx.fillText(String(it.name).slice(0, 36), 55, y);
-        ctx.fillText(String(it.qty), 480, y);
-        ctx.fillText(fmt(it.rate), 590, y);
-        ctx.fillText(fmt(it.qty * it.rate), 730, y);
-        y += 40;
+        ctx.fillText(String(it.name).slice(0, 34), pad + 16, y);
+        ctx.fillText(String(q), pad + 470, y);
+        ctx.fillText(fmt(r, cur), pad + 580, y);
+        ctx.fillText(fmt(q * r, cur), pad + 720, y);
+        y += 42;
       });
 
-      y += 20;
+      y += 18;
       ctx.strokeStyle = '#e2e8f0';
-      ctx.beginPath(); ctx.moveTo(40, y); ctx.lineTo(860, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + cw, y); ctx.stroke();
       y += 38;
 
       ctx.fillStyle = '#475569';
       ctx.font = '17px sans-serif';
-      ctx.fillText(`Subtotal: ${fmt(totals.subtotal)}`, 540, y); y += 28;
-      if (totals.discAmt > 0) { ctx.fillText(`Discount: -${fmt(totals.discAmt)}`, 540, y); y += 28; }
-      if (totals.shipping > 0) { ctx.fillText(`Shipping: ${fmt(totals.shipping)}`, 540, y); y += 28; }
+      ctx.fillText(`Subtotal: ${fmt(totals.subtotal, cur)}`, pad + 520, y); y += 28;
+      if (totals.discAmt > 0) { ctx.fillText(`Discount: -${fmt(totals.discAmt, cur)}`, pad + 520, y); y += 28; }
+      if (totals.shipping > 0) { ctx.fillText(`Shipping: ${fmt(totals.shipping, cur)}`, pad + 520, y); y += 28; }
       if (totals.taxMode === 'split') {
-        ctx.fillText(`CGST (${round2(totals.taxPct / 2)}%): ${fmt(totals.cgstAmt)}`, 540, y); y += 26;
-        ctx.fillText(`SGST (${round2(totals.taxPct / 2)}%): ${fmt(totals.sgstAmt)}`, 540, y); y += 28;
+        ctx.fillText(`CGST (${round2(totals.taxPct / 2)}%): ${fmt(totals.cgstAmt, cur)}`, pad + 520, y); y += 26;
+        ctx.fillText(`SGST (${round2(totals.taxPct / 2)}%): ${fmt(totals.sgstAmt, cur)}`, pad + 520, y); y += 28;
       } else {
-        ctx.fillText(`Tax (${totals.taxPct}%): ${fmt(totals.taxAmt)}`, 540, y); y += 28;
+        ctx.fillText(`Tax (${totals.taxPct}%): ${fmt(totals.taxAmt, cur)}`, pad + 520, y); y += 28;
       }
+      if (totals.roundOffAmt) { ctx.fillText(`Round Off: ${totals.roundOffAmt > 0 ? '+' : ''}${fmt(totals.roundOffAmt, cur)}`, pad + 520, y); y += 28; }
+
       y += 14;
       ctx.fillStyle = th.softBg;
-      ctx.fillRect(520, y - 30, 340, 44);
+      ctx.fillRect(pad + 500, y - 30, 380, 44);
       ctx.fillStyle = th.softText;
       ctx.font = 'bold 23px sans-serif';
-      ctx.fillText(`Total: ${fmt(totals.grandTotal)}`, 535, y);
+      ctx.fillText(`Grand Total: ${fmt(totals.grandTotal, cur)}`, pad + 515, y);
       if (totals.advance > 0) {
         y += 42;
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 17px sans-serif';
+        ctx.fillText(`Advance Paid: ${fmt(totals.advance, cur)}`, pad + 515, y);
+        y += 28;
         ctx.fillStyle = '#be123c';
         ctx.font = 'bold 18px sans-serif';
-        ctx.fillText(`Balance Due: ${fmt(totals.balanceDue)}`, 535, y);
+        ctx.fillText(`Balance Due: ${fmt(totals.balanceDue, cur)}`, pad + 515, y);
       }
 
       ctx.fillStyle = '#64748b';
       ctx.font = '13px sans-serif';
-      ctx.fillText(`Payment: UPI ${state.profile.upi || '-'} | ${document.getElementById('doc-notes').value.slice(0, 65)}`, 40, canvas.height - 32);
+      ctx.fillText(`Payment: UPI ${state.profile.upi || '-'} | ${document.getElementById('doc-notes').value.slice(0, 68)}`, pad, canvas.height - 40);
       return canvas;
     }
 
@@ -1852,6 +1874,7 @@
         date: document.getElementById('doc-date').value,
         due: document.getElementById('doc-due').value,
         items: JSON.parse(JSON.stringify(state.items)),
+        totals: JSON.parse(JSON.stringify(totals)),
         total: totals.grandTotal,
         paidAmt: totals.advance,
         profit: totals.netProfit,
