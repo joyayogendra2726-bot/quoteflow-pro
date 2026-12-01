@@ -974,6 +974,10 @@ button{cursor:pointer;}
                 <p id="prev-sign-owner" class="text-slate-500 mt-3 font-semibold">Authorized Signatory</p>
               </div>
             </div>
+            <div class="px-3 py-1 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[9px] text-slate-400 font-semibold">
+              <span>Computer Generated Document</span>
+              <span>Powered by <strong class="text-slate-600">QuoteFlow Pro</strong> • Bill, GST &amp; Stock</span>
+            </div>
           </div>
         </div>
       </div>
@@ -2849,6 +2853,10 @@ button{cursor:pointer;}
       ctx.font = '13px sans-serif';
       ctx.fillText('Authorized Signatory', pad + 560, pad + ch - 20);
 
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('Computer Generated • Powered by QuoteFlow Pro (Bill, GST & Stock)', pad + cw - 415, pad + ch + 22);
+
       return canvas;
     }
 
@@ -4469,7 +4477,8 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
       }
       ctx.textAlign = 'center'; ctx.font = '16px monospace';
       ctx.fillText('------------------------------------------', 288, y); y += 24;
-      ctx.font = 'bold 16px monospace'; ctx.fillText('Thank You! Visit Again', 288, y);
+      ctx.font = 'bold 16px monospace'; ctx.fillText('Thank You! Visit Again', 288, y); y += 20;
+      ctx.font = '12px monospace'; ctx.fillText('Powered by QuoteFlow Pro App', 288, y);
       return c;
     }
 
@@ -4490,7 +4499,7 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
         await shareOrDownloadFile(pdfBlob, `80mm-${code}.pdf`, '80mm Thermal Receipt', '80mm Receipt PDF');
         return;
       }
-      w.document.write(`<!DOCTYPE html><html><head><style>@page{size:80mm auto;margin:4mm;}body{font-family:monospace;font-size:11px;width:72mm;margin:0 auto;color:#000;}h2,p{margin:2px 0;text-align:center;}hr{border:none;border-top:1px dashed #000;margin:6px 0;}table{width:100%;border-collapse:collapse;}td{padding:2px 0;}</style></head><body><h2>${state.profile.name}</h2><p>${state.profile.sub}</p><p>${state.profile.contact||''}</p><hr><p style="text-align:left"><b>${code}</b> | ${document.getElementById('doc-date').value}<br>To: ${client}</p><hr><table>${rows}</table><hr><table><tr><td>Subtotal</td><td style="text-align:right">${fmt(totals.subtotal)}</td></tr><tr><td>Tax (${totals.taxPct}%)</td><td style="text-align:right">${fmt(totals.taxAmt)}</td></tr><tr><td><b>GRAND TOTAL</b></td><td style="text-align:right"><b>${fmt(totals.grandTotal)}</b></td></tr></table><hr><p>Thank You! Visit Again</p></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><style>@page{size:80mm auto;margin:4mm;}body{font-family:monospace;font-size:11px;width:72mm;margin:0 auto;color:#000;}h2,p{margin:2px 0;text-align:center;}hr{border:none;border-top:1px dashed #000;margin:6px 0;}table{width:100%;border-collapse:collapse;}td{padding:2px 0;}</style></head><body><h2>${state.profile.name}</h2><p>${state.profile.sub}</p><p>${state.profile.contact||''}</p><hr><p style="text-align:left"><b>${code}</b> | ${document.getElementById('doc-date').value}<br>To: ${client}</p><hr><table>${rows}</table><hr><table><tr><td>Subtotal</td><td style="text-align:right">${fmt(totals.subtotal)}</td></tr><tr><td>Tax (${totals.taxPct}%)</td><td style="text-align:right">${fmt(totals.taxAmt)}</td></tr><tr><td><b>GRAND TOTAL</b></td><td style="text-align:right"><b>${fmt(totals.grandTotal)}</b></td></tr></table><hr><p>Thank You! Visit Again</p><p style="font-size:9px;margin-top:4px">Powered by QuoteFlow Pro App</p></body></html>`);
       w.document.close();
       setTimeout(() => { w.focus(); w.print(); }, 250);
     });
