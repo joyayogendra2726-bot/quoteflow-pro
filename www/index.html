@@ -3509,21 +3509,31 @@ button{cursor:pointer;}
       const pin = document.getElementById('sync-pin').value.trim();
       const url = document.getElementById('sync-url').value.trim();
       if (!id || !pin || !url) { showToast('Enter Sync ID, PIN, and Apps Script URL!'); return; }
+      if (!url.includes('/exec')) { showToast('Use Web App /exec URL (Deploy -> Web app -> Anyone)!'); return; }
       state.syncConfig = { id, pin, url };
       saveStorage();
+      let payload = JSON.parse(JSON.stringify(getFullBackupPayload()));
+      if (JSON.stringify(payload).length > 45000) {
+        if (payload.profile) { delete payload.profile.logo; delete payload.profile.signImg; }
+        if (Array.isArray(payload.businesses)) payload.businesses.forEach(b => { delete b.logo; delete b.signImg; });
+      }
       try {
-        await fetch(url, {
+        const res = await fetch(url, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'backup', id, pin, payload: getFullBackupPayload() })
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'backup', id, pin, payload })
         });
+        const txt = await res.text();
+        if (!res.ok || !txt.includes('OK')) {
+          showToast('Sheet rejected backup — check Deploy -> Anyone!');
+          return;
+        }
         state.lastSync = new Date().toLocaleString();
         saveStorage();
         document.getElementById('last-sync-badge').textContent = 'Cloud Synced: ' + state.lastSync;
         showToast('Uploaded backup to your Cloud Sheet!');
       } catch (e) {
-        showToast('Cloud upload failed — check URL/internet.');
+        showToast('Cloud upload failed — check /exec URL, internet, or Deploy -> Anyone.');
       }
     });
 
