@@ -445,19 +445,28 @@ button{cursor:pointer;}
     body.dark-ui .field-input { background-color: #0f172a; border-color: #334155; color: #f8fafc; }
     body.dark-ui .nav-tab:not(.tab-active) { background-color: #111827; border-color: #1f2937; color: #cbd5e1; }
     body.dark-ui .mob-nav { background-color: #111827; border-color: #1f2937; }
+    @page { size: A4 portrait; margin: 10mm; }
     @media print {
+      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
       body * { visibility: hidden; }
       #printable-doc, #printable-doc * { visibility: visible; }
       #printable-doc {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 188mm !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
         box-shadow: none !important;
-        border: none !important;
+        border: 1.5px solid #1e293b !important;
+        border-radius: 0 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
+      #printable-doc table { width: 100% !important; }
+      #printable-doc th, #printable-doc td { padding: 5px 4px !important; font-size: 9.5pt !important; word-break: break-word !important; }
+      #btn-upi-pay { display: none !important; }
     }
   </style>
 </head>
@@ -1219,6 +1228,10 @@ button{cursor:pointer;}
             </div>
           </div>
 
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200 cursor-pointer text-xs font-semibold text-emerald-900">
+            <input id="sync-auto-toggle" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded" />
+            <span>Auto-Backup Daily &amp; When Saving Bills (Automatic Cloud Sync)</span>
+          </label>
           <div class="flex flex-wrap gap-2 pt-1">
             <button id="btn-cloud-upload" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/></svg> Backup Now
@@ -1572,7 +1585,7 @@ button{cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1.5">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Sync, બેકઅપ, Recovery Key &amp; Secure Reset (Sync ટેબ)</span>
-          <p class="text-slate-700">• <strong>Google Sheet Cloud Sync (ઓનલાઇન બેકઅપ):</strong> ફોન ખોવાઈ જાય કે બદલાય ત્યારે તમારા જ Google Drive માં ડેટા સાચવવા માટે. <em>રીત:</em> (1) નવી Google Sheet માં <code>Extensions → Apps Script</code> ખોલી <strong>Copy Apps Script Code</strong> પેસ્ટ કરી Save કરો, <code>setupSheet</code> Run કરી Allow કરો. (2) <code>Deploy → New deployment → Web app</code> (Access: <code>Anyone</code>) થી મળેલી URL, તમારો Sync ID (મોબાઇલ/ઇમેઇલ) અને તમારો Secret PIN નાખી <strong>Backup Now</strong> દબાવો. નવા ફોનમાં એ જ URL + ID + PIN નાખી <strong>Restore Phone</strong> દબાવતા બધો ડેટા પાછો આવશે.</p>
+          <p class="text-slate-700">• <strong>Google Sheet Cloud Sync (ઓનલાઇન બેકઅપ):</strong> ફોન ખોવાઈ જાય કે બદલાય ત્યારે તમારા જ Google Drive માં ડેટા સાચવવા માટે. <em>રીત:</em> (1) નવી Google Sheet માં <code>Extensions → Apps Script</code> ખોલી <strong>Copy Apps Script Code</strong> પેસ્ટ કરી Save કરો, <code>setupSheet</code> Run કરી Allow કરો. (2) <code>Deploy → New deployment → Web app</code> (Access: <code>Anyone</code>) થી મળેલી URL, તમારો Sync ID (મોબાઇલ/ઇમેઇલ) અને તમારો Secret PIN નાખી <strong>Backup Now</strong> દબાવો (અને <strong>Auto-Backup</strong> ચાલુ રાખશો તો દરરોજ તથા દરેક બિલ સેવ પર ઓટો બેકઅપ થશે). નવા ફોનમાં એ જ URL + ID + PIN નાખી <strong>Restore Phone</strong> દબાવતા બધો ડેટા પાછો આવશે.</p>
           <p class="text-slate-700">• <strong>File Vault (<code>Download .json</code> / <code>Restore File</code>):</strong> Google Sheet વગર આખા ડેટાની ઓફલાઇન ફાઇલ WhatsApp/Drive માં સાચવવા. નવા ફોનમાં <strong>Restore File</strong> થી એ ફાઇલ પસંદ કરતા બધો ડેટા પાછો આવશે.</p>
           <p class="text-slate-700">• <strong>1-Tap Recovery Key:</strong> ફાઇલ વગર માત્ર એક ટેક્સ્ટ કોડથી ટ્રાન્સફર કરવા <strong>Generate &amp; Copy Key</strong> દબાવી કોડ સાચવો; નવા ફોનમાં પેસ્ટ કરી <strong>Restore from Key</strong> દબાવો.</p>
           <p class="text-slate-700">• <strong>Secure Reset &amp; 7-Day Reminder:</strong> <strong>Reset App</strong> થી <em>Clear Trial/Demo Data Only</em> (પ્રોફાઇલ/લોગો સાચવીને) અથવા <em>Full Factory Reset</em> માટે <code>RESET</code> / <code>REST</code> ટાઇપ કરો. 7 દિવસથી બેકઅપ ન હોય તો રિમાઇન્ડર આવશે; 2 વાર Back થી એપ બંધ થશે.</p>
@@ -1626,7 +1639,7 @@ button{cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1.5">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Sync, Backup Vault, Recovery Key &amp; Reset (Sync Tab)</span>
-          <p class="text-slate-700">• <strong>Google Sheet Cloud Sync:</strong> Keeps your entire shop data safely in your own Google Sheet. <em>How:</em> (1) Open a Google Sheet → <code>Extensions → Apps Script</code>, paste <strong>Copy Apps Script Code</strong>, Save, Run <code>setupSheet</code> &amp; Allow. (2) <code>Deploy → New deployment → Web app</code> (Access: <code>Anyone</code>), paste the URL + your Sync ID + your chosen Secret PIN, and tap <strong>Backup Now</strong>. On a new phone, enter the same URL + ID + PIN and tap <strong>Restore Phone</strong>.</p>
+          <p class="text-slate-700">• <strong>Google Sheet Cloud Sync:</strong> Keeps your entire shop data safely in your own Google Sheet. <em>How:</em> (1) Open a Google Sheet → <code>Extensions → Apps Script</code>, paste <strong>Copy Apps Script Code</strong>, Save, Run <code>setupSheet</code> &amp; Allow. (2) <code>Deploy → New deployment → Web app</code> (Access: <code>Anyone</code>), paste the URL + your Sync ID + your chosen Secret PIN, and tap <strong>Backup Now</strong> (keep <strong>Auto-Backup</strong> ON for automatic daily &amp; on-save cloud sync). On a new phone, enter the same URL + ID + PIN and tap <strong>Restore Phone</strong>.</p>
           <p class="text-slate-700">• <strong>Offline File Vault (<code>Download .json</code> / <code>Restore File</code>):</strong> Save a full offline <code>.json</code> backup file to Google Drive/WhatsApp and restore it on any phone via <strong>Restore File</strong>.</p>
           <p class="text-slate-700">• <strong>1-Tap Recovery Key:</strong> Tap <strong>Generate &amp; Copy Key</strong> to copy a single text backup code; paste it in a new phone and tap <strong>Restore from Key</strong>.</p>
           <p class="text-slate-700">• <strong>Secure Reset &amp; 7-Day Reminder:</strong> Tap <strong>Reset App</strong> and type <code>RESET</code> / <code>REST</code> for <em>Clear Trial/Demo Only</em> (keeps Logo/Profile) or <em>Full Factory Reset</em>. Weekly reminder alerts after 7 days without backup; double-tap Back on Quote to exit.</p>
@@ -1895,7 +1908,7 @@ button{cursor:pointer;}
       docYearSuffix: '26-27',
       isPro: false,
       lastSync: '',
-      syncConfig: { id: '', pin: '', url: '' },
+      syncConfig: { id: '', pin: '', url: '', autoBackup: true },
       items: [
         { id: 1, name: '500ml HDPE Plastic Container', qty: 500, rate: 45, cost: 31 }
       ],
@@ -2854,6 +2867,7 @@ button{cursor:pointer;}
       state.docCounters[state.docType] = (Number(state.docCounters[state.docType]) || 1) + 1;
       syncDocSettingsInputs();
       saveStorage();
+      silentCloudBackup(false);
       updatePreview();
       renderLedger();
       renderStockPage();
@@ -3502,6 +3516,45 @@ button{cursor:pointer;}
       } catch (e) {
         showToast('Invalid Recovery Key!');
       }
+    });
+
+
+    let lastAutoSyncTs = 0;
+    async function silentCloudBackup(force = false) {
+      try {
+        const cfg = state.syncConfig || {};
+        if (cfg.autoBackup === false) return;
+        if (!cfg.id || !cfg.pin || !cfg.url || !cfg.url.includes('/exec')) return;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+        const now = Date.now();
+        if (!force && now - lastAutoSyncTs < 60000) return;
+        lastAutoSyncTs = now;
+        let payload = JSON.parse(JSON.stringify(getFullBackupPayload()));
+        if (JSON.stringify(payload).length > 45000) {
+          if (payload.profile) { delete payload.profile.logo; delete payload.profile.signImg; }
+          if (Array.isArray(payload.businesses)) payload.businesses.forEach(b => { delete b.logo; delete b.signImg; });
+        }
+        await fetch(cfg.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'backup', id: cfg.id, pin: cfg.pin, payload })
+        });
+        state.lastSync = new Date().toLocaleString();
+        localStorage.setItem('quoteflow_last_backup_ts', String(now));
+        localStorage.setItem('quoteflow_auto_sync_date', new Date().toISOString().slice(0, 10));
+        saveStorage();
+        const b = document.getElementById('last-sync-badge');
+        if (b) b.textContent = 'Auto-Synced: ' + state.lastSync;
+        const bar = document.getElementById('backup-reminder-bar');
+        if (bar) bar.style.display = 'none';
+      } catch (e) {}
+    }
+    document.getElementById('sync-auto-toggle')?.addEventListener('change', (e) => {
+      if (!state.syncConfig) state.syncConfig = { id: '', pin: '', url: '', autoBackup: true };
+      state.syncConfig.autoBackup = !!e.target.checked;
+      saveStorage();
+      showToast(state.syncConfig.autoBackup ? 'Automatic Daily & On-Save Backup ON' : 'Automatic Backup OFF');
     });
 
     document.getElementById('btn-cloud-upload').addEventListener('click', async () => {
@@ -4236,6 +4289,8 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
     document.getElementById('sync-id').value = state.syncConfig.id || '';
     document.getElementById('sync-pin').value = state.syncConfig.pin || '';
     document.getElementById('sync-url').value = state.syncConfig.url || '';
+    if (document.getElementById('sync-auto-toggle')) document.getElementById('sync-auto-toggle').checked = (state.syncConfig.autoBackup !== false);
+    if (localStorage.getItem('quoteflow_auto_sync_date') !== new Date().toISOString().slice(0, 10)) setTimeout(() => silentCloudBackup(true), 2000);
     if (state.lastSync) document.getElementById('last-sync-badge').textContent = 'Synced: ' + state.lastSync;
     document.getElementById('plan-badge').textContent = state.isPro ? 'Pro' : 'Free';
     applyTheme();
