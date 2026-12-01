@@ -3541,16 +3541,18 @@ button{cursor:pointer;}
       }
     });
 
-    document.getElementById('btn-copy-gas').addEventListener('click', () => {
-      const gasCode = `function doPost(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();var d=JSON.parse(e.postData.contents);s.appendRow([d.id,d.pin,JSON.stringify(d.payload),new Date()]);return ContentService.createTextOutput("OK");}
-function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();for(var i=s.length-1;i>=0;i--){if(s[i][0]==e.parameter.id&&s[i][1]==e.parameter.pin){return ContentService.createTextOutput(JSON.stringify({payload:JSON.parse(s[i][2])})).setMimeType(ContentService.MimeType.JSON);}}return ContentService.createTextOutput("{}").setMimeType(ContentService.MimeType.JSON);}`;
+    document.getElementById('btn-copy-gas').addEventListener('click', async () => {
+      const gasCode = `function setupSheet(){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();if(s.getLastRow()===0)s.appendRow(["SyncID","PIN","Payload","UpdatedAt"]);return "QuoteFlow Cloud Sync Ready";}
+function doPost(e){if(!e||!e.postData||!e.postData.contents)return ContentService.createTextOutput("Ready");var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();var d=JSON.parse(e.postData.contents);s.appendRow([String(d.id||""),String(d.pin||""),JSON.stringify(d.payload),new Date()]);return ContentService.createTextOutput("OK");}
+function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.createTextOutput("QuoteFlow Cloud Sync Active");var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().getDataRange().getValues();for(var i=s.length-1;i>=1;i--){if(String(s[i][0])==String(e.parameter.id)&&String(s[i][1])==String(e.parameter.pin)){return ContentService.createTextOutput(JSON.stringify({payload:JSON.parse(s[i][2])})).setMimeType(ContentService.MimeType.JSON);}}return ContentService.createTextOutput("{}").setMimeType(ContentService.MimeType.JSON);}`;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(gasCode); } catch (err) {}
       const ta = document.createElement('textarea');
       ta.value = gasCode;
       document.body.appendChild(ta);
       ta.select();
       try { document.execCommand('copy'); } catch (err) {}
       document.body.removeChild(ta);
-      showToast('Copied Google Apps Script code! Paste in script.google.com');
+      showToast('Copied Apps Script! Paste in Sheet -> Extensions -> Apps Script -> Deploy as Web App (Anyone)');
     });
 
     // Settings & Pro Modal
