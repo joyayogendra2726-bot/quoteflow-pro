@@ -745,7 +745,11 @@ button{cursor:pointer;}
                 <button id="btn-scan-bill" type="button" onclick="window.openBarcodeScanner && window.openBarcodeScanner('bill')" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
                   <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8"/><path d="M12 8v8"/><path d="M17 8v8"/></svg> Scan
                 </button>
-                <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[150px]">
+                <select id="price-tier-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-bold bg-amber-50 text-amber-900">
+                  <option value="retail">Retail Rate</option>
+                  <option value="wholesale">Wholesale Rate</option>
+                </select>
+                <select id="quick-catalog-select" class="field-input px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-semibold bg-slate-50 max-w-[140px]">
                   <option value="">+ Catalog Item</option>
                 </select>
                 <button id="btn-add-item" class="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1">
@@ -840,7 +844,15 @@ button{cursor:pointer;}
         <!-- Right: Live Color-Coded Branded Preview -->
         <div class="lg:col-span-6 space-y-3 min-w-0">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Branded Preview</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Preview</span>
+              <select id="doc-copy-type" class="field-input px-2 py-1 rounded-lg border border-slate-200 bg-white text-[10px] font-bold">
+                <option value="ORIGINAL | DUPLICATE">Original | Duplicate</option>
+                <option value="ORIGINAL FOR RECIPIENT">Original for Recipient</option>
+                <option value="DUPLICATE FOR TRANSPORTER">Duplicate for Transporter</option>
+                <option value="TRIPLICATE FOR SUPPLIER">Triplicate for Supplier</option>
+              </select>
+            </div>
             <div class="flex items-center gap-1.5">
               <button id="btn-native-print" class="text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">A4 Print</button>
               <button id="btn-thermal-print" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">80mm POS</button>
@@ -854,7 +866,7 @@ button{cursor:pointer;}
             <!-- Top Title & Copy Strip -->
             <div id="pdf-banner" class="px-4 py-2 text-white flex items-center justify-between" style="background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);">
               <span id="prev-doc-type" class="text-sm sm:text-base font-extrabold uppercase tracking-wider">QUOTATION</span>
-              <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded">ORIGINAL | DUPLICATE</span>
+              <span id="prev-copy-badge" class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-white/15 px-2 py-0.5 rounded">ORIGINAL | DUPLICATE</span>
             </div>
 
             <!-- Seller Header Box -->
@@ -1046,9 +1058,13 @@ button{cursor:pointer;}
                 <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Purchase Cost</label>
                 <input id="stk-cost" type="number" min="0" step="any" placeholder="e.g. 30" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
               </div>
-              <div class="col-span-2">
-                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Selling Rate</label>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Retail Rate</label>
                 <input id="stk-rate" type="number" min="0" step="any" placeholder="e.g. 45" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Wholesale Rate</label>
+                <input id="stk-wholesale" type="number" min="0" step="any" placeholder="e.g. 38" class="field-input w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
               </div>
             </div>
             <button id="btn-stk-manual-add" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold py-2.5 rounded-xl transition">
@@ -1099,6 +1115,20 @@ button{cursor:pointer;}
           </div>
           <button id="btn-add-crm" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm">+ Add Client</button>
           <div id="crm-list" class="space-y-2 pt-2"></div>
+
+          <div class="pt-3 border-t border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-slate-900">Suppliers (Payable Udhar)</h3>
+              <span id="sup-total-due" class="text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">Payable: ₹0</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <input id="sup-name" type="text" placeholder="Supplier Name" class="field-input px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs" />
+              <input id="sup-phone" type="tel" placeholder="Phone (+91...)" class="field-input px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs" />
+              <input id="sup-due" type="number" min="0" placeholder="Payable ₹" class="field-input px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs" />
+            </div>
+            <button id="btn-add-sup" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-sm">+ Add Supplier</button>
+            <div id="sup-list" class="space-y-2"></div>
+          </div>
         </div>
 
         <!-- Product Catalog & Godown Stock -->
@@ -1109,7 +1139,8 @@ button{cursor:pointer;}
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="cat-name" type="text" placeholder="Product Name" class="field-input col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-            <input id="cat-rate" type="number" placeholder="Sell Rate" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="cat-rate" type="number" placeholder="Retail Rate" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+            <input id="cat-wholesale" type="number" placeholder="Wholesale Rate" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="cat-cost" type="number" placeholder="Your Cost" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="cat-stock" type="number" placeholder="Stock Qty" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
             <input id="cat-barcode" type="text" placeholder="Barcode / SKU" class="field-input px-3 py-2 rounded-xl border border-slate-200 text-xs" />
@@ -1561,7 +1592,7 @@ button{cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-indigo-50 border-l-4 border-indigo-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">3. 10 સેકન્ડમાં બિલ, Voice &amp; HSN (Quote ટેબ)</span>
-          <p class="text-slate-700">• <strong>4 બિલ મોડ:</strong> <strong>Quote</strong>, <strong>Proforma</strong>, <strong>Invoice</strong>, <strong>POS</strong>, <strong>Delivery Challan (DC)</strong>, <strong>Credit Note (CN)</strong> અને <strong>Purchase Order (PO)</strong>.</p>
+          <p class="text-slate-700">• <strong>4 બિલ મોડ:</strong> <strong>Quote</strong>, <strong>Proforma</strong>, <strong>Invoice</strong>, <strong>POS</strong>, <strong>Delivery Challan (DC)</strong>, <strong>Credit Note (CN)</strong> <strong>Purchase Order (PO)</strong>, <strong>Retail/Wholesale Rate</strong> સ્વિચ અને <strong>Original/Duplicate/Triplicate</strong> કોપી સિલેક્ટર.</p>
           <p class="text-slate-700">• <strong>Voice &amp; Auto-Fill:</strong> <strong>Voice</strong> થી બોલો અથવા <strong>Scan</strong> બટનથી Camera / USB Barcode સ્કેન કરો. CRM માંથી ગ્રાહક, Catalog માંથી આઇટમ, <strong>HSN</strong>, UOM અને <strong>Your Cost</strong> નાખી દરેક આઇટમ માટે અલગ <strong>GST %</strong> અને લાઇવ Net Profit &amp; Margin % જુઓ.</p>
         </div>
 
@@ -1585,8 +1616,8 @@ button{cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-teal-50 border-l-4 border-teal-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-teal-600 text-white">7. CRM ખાતાવહી, Staff &amp; Profit ખર્ચા</span>
-          <p class="text-slate-700">• <strong>CRM &amp; WhatsApp Store:</strong> દરેક ગ્રાહકનું કુલ બાકી (<strong>Due</strong>), <strong>Statement</strong> (ખાતાવહી WhatsApp) અને <strong>Settle</strong> બટન; <strong>WhatsApp Store</strong> થી આખું પ્રાઇસ-લિસ્ટ મોકલો.</p>
-          <p class="text-slate-700">• <strong>Staff &amp; Expenses:</strong> સ્ટાફની <strong>+P / +H</strong> હાજરીથી ઓટો પગાર ગણો, અને <strong>Profit</strong> ટેબમાં દુકાન ખર્ચા ઉમેરી <strong>True Net Profit</strong> ચાર્ટ જુઓ.</p>
+          <p class="text-slate-700">• <strong>CRM &amp; WhatsApp Store:</strong> દરેક ગ્રાહકનું કુલ બાકી (<strong>Due</strong>), <strong>Statement</strong> (ખાતાવહી), <strong>Settle</strong>, <strong>Suppliers (Payable Udhar)</strong>; <strong>WhatsApp Store</strong> થી આખું પ્રાઇસ-લિસ્ટ મોકલો.</p>
+          <p class="text-slate-700">• <strong>Staff &amp; Expenses:</strong> સ્ટાફની <strong>+P / +H</strong> હાજરીથી ઓટો પગાર ગણો, અને <strong>Profit</strong> ટેબમાં દુકાન ખર્ચા ઉમેરી <strong>True Net Profit 3D Round Chart</strong> જુઓ.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1.5">
@@ -1640,7 +1671,7 @@ button{cursor:pointer;}
 
         <div class="p-3 rounded-2xl bg-teal-50 border-l-4 border-teal-600 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-teal-600 text-white">7. CRM Khata, Staff &amp; True Net Profit</span>
-          <p class="text-slate-700">• Track client Udhar dues with <strong>Settle</strong> &amp; <strong>Statement</strong> (Party Ledger), share <strong>WhatsApp Store</strong> catalog, mark staff <strong>+P / +H</strong> wages, and log shop expenses in <strong>Profit</strong> for True Net Profit.</p>
+          <p class="text-slate-700">• Track client Udhar dues with <strong>Settle</strong> &amp; <strong>Statement</strong> (Party Ledger), <strong>Suppliers (Payable)</strong>, share <strong>WhatsApp Store</strong> catalog, mark staff <strong>+P / +H</strong> wages, and log shop expenses in <strong>Profit</strong> for True Net Profit <strong>3D Round Chart</strong>.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1.5">
@@ -1937,15 +1968,18 @@ button{cursor:pointer;}
         { id: 1, name: 'Ramesh Patel', wage: 600, days: 22 },
         { id: 2, name: 'Suresh Parmar', wage: 550, days: 24 }
       ],
+      suppliers: [
+        { id: 1, name: 'Reliance Polymers', phone: '+919825099887', due: 12500 }
+      ],
       clients: [
         { id: 1, name: 'Patel Traders', phone: '+919876543210' },
         { id: 2, name: 'Apex Pharma Ltd', phone: '+919876500112' },
         { id: 3, name: 'FitZone Nutrition', phone: '+919825011223' }
       ],
       catalog: [
-        { id: 1, name: '500ml HDPE Plastic Container', rate: 45, cost: 31, stock: 1200, barcode: '890101' },
-        { id: 2, name: 'Whey Protein Isolate 2kg', rate: 3200, cost: 2450, stock: 18, barcode: '890102' },
-        { id: 3, name: 'Custom Mold Job Work', rate: 1500, cost: 900, stock: 8, barcode: '890103' }
+        { id: 1, name: '500ml HDPE Plastic Container', rate: 45, wholesale: 39, cost: 31, stock: 1200, barcode: '890101' },
+        { id: 2, name: 'Whey Protein Isolate 2kg', rate: 3200, wholesale: 2950, cost: 2450, stock: 18, barcode: '890102' },
+        { id: 3, name: 'Custom Mold Job Work', rate: 1500, wholesale: 1300, cost: 900, stock: 8, barcode: '890103' }
       ],
       ledger: [
         { id: 'INV-1039', type: 'invoice', client: 'Apex Pharma Ltd', phone: '+919876500112', date: '2026-11-18', due: '2026-11-25', total: 42480, paidAmt: 10000, profit: 11200, currency: 'INR', status: 'pending' },
@@ -1968,6 +2002,7 @@ button{cursor:pointer;}
           if (p.profile) state.profile = { ...state.profile, ...p.profile };
           if (Array.isArray(p.ledger)) state.ledger = p.ledger;
           if (Array.isArray(p.clients)) state.clients = p.clients;
+          if (Array.isArray(p.suppliers)) state.suppliers = p.suppliers;
           if (Array.isArray(p.catalog)) state.catalog = p.catalog;
           if (p.currency) state.currency = p.currency;
           if (p.theme && THEMES[p.theme]) state.theme = p.theme;
@@ -1988,6 +2023,7 @@ button{cursor:pointer;}
           businesses: state.businesses, activeBizIdx: state.activeBizIdx, staff: state.staff, expenses: state.expenses, profile: state.profile,
           ledger: state.ledger,
           clients: state.clients,
+          suppliers: state.suppliers,
           catalog: state.catalog,
           currency: state.currency,
           theme: state.theme,
@@ -2275,6 +2311,7 @@ button{cursor:pointer;}
       document.getElementById('prev-grand-total').textContent = fmt(totals.grandTotal);
       document.getElementById('prev-words').textContent = 'Amount in Words: ' + amountInWords(totals.grandTotal, state.currency);
       document.getElementById('prev-sign-biz').textContent = state.profile.name;
+      const cpEl = document.getElementById('prev-copy-badge'); if (cpEl && document.getElementById('doc-copy-type')) cpEl.textContent = document.getElementById('doc-copy-type').value;
       document.getElementById('prev-bank-details').textContent = state.profile.bank || (state.profile.upi ? 'UPI: ' + state.profile.upi : state.profile.contact);
       const cAddr = document.getElementById('client-address').value.trim();
       const cAttn = document.getElementById('client-attn').value.trim();
@@ -2518,22 +2555,90 @@ button{cursor:pointer;}
       document.getElementById('kpi-profit').textContent = fmt(trueNetProfit);
       renderExpenses();
 
-      const ctx = document.getElementById('cashflow-chart').getContext('2d');
-      if (chartInstance) chartInstance.destroy();
+      const cvs = document.getElementById('cashflow-chart');
+      const ctx = cvs.getContext('2d');
+      if (chartInstance) { try { chartInstance.destroy(); } catch (e) {} chartInstance = null; }
       const th = THEMES[state.theme] || THEMES.emerald;
-      try { if (typeof Chart !== 'undefined') { chartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['Collected', 'Pending', 'Expenses', 'True Net Profit'],
-          datasets: [{
-            label: `Amount (${state.currency})`,
-            data: [round2(paid), round2(pending), round2(totalExp), round2(trueNetProfit)],
-            backgroundColor: [th.accent, '#f43f5e', '#f59e0b', th.primary],
-            borderRadius: 8
-          }]
+      const vals = [Math.max(0, round2(paid)), Math.max(0, round2(pending)), Math.max(0, round2(totalExp)), Math.max(0, round2(trueNetProfit))];
+      const labels = ['Collected', 'Pending', 'Expenses', 'Net Profit'];
+      const cols = ['#10b981', '#f43f5e', '#f59e0b', th.primary || '#1e293b'];
+      const shadowPlugin = {
+        id: 'doughnut3d',
+        beforeDatasetDraw(chart) {
+          const c = chart.ctx;
+          c.save();
+          c.shadowColor = 'rgba(15, 23, 42, 0.28)';
+          c.shadowBlur = 14;
+          c.shadowOffsetX = 0;
+          c.shadowOffsetY = 8;
         },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-      }); } } catch (e) {}
+        afterDatasetDraw(chart) {
+          chart.ctx.restore();
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data || !meta.data.length) return;
+          const arc = meta.data[0];
+          const cx = arc.x, cy = arc.y, c = chart.ctx;
+          c.save();
+          c.textAlign = 'center';
+          c.fillStyle = state.darkMode ? '#cbd5e1' : '#64748b';
+          c.font = 'bold 11px sans-serif';
+          c.fillText('NET PROFIT', cx, cy - 8);
+          c.fillStyle = state.darkMode ? '#ffffff' : '#0f172a';
+          c.font = 'extrabold 16px sans-serif';
+          c.fillText(fmt(trueNetProfit), cx, cy + 12);
+          c.restore();
+        }
+      };
+      if (typeof Chart !== 'undefined') {
+        try {
+          chartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels,
+              datasets: [{
+                data: vals.some(v => v > 0) ? vals : [1, 0, 0, 0],
+                backgroundColor: cols,
+                borderColor: '#ffffff',
+                borderWidth: 3,
+                hoverOffset: 10
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '58%',
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11, weight: 'bold' } } } }
+            },
+            plugins: [shadowPlugin]
+          });
+          return;
+        } catch (e) {}
+      }
+      // Offline 3D Round Doughnut Fallback (works even without Chart.js CDN)
+      const w = cvs.width = cvs.parentElement.clientWidth || 320, h = cvs.height = 260;
+      const cx = w / 2, cy = h / 2 - 10, R = Math.min(w, h) * 0.36, rIn = R * 0.56;
+      const total = vals.reduce((a, b) => a + b, 0) || 1;
+      ctx.clearRect(0, 0, w, h);
+      // 3D base extrusion
+      let a0 = -Math.PI / 2;
+      vals.forEach((v, i) => {
+        const ang = (v / total) * Math.PI * 2;
+        if (ang <= 0) return;
+        ctx.beginPath(); ctx.arc(cx, cy + 8, R, a0, a0 + ang); ctx.arc(cx, cy + 8, rIn, a0 + ang, a0, true); ctx.closePath();
+        ctx.fillStyle = '#0f172a33'; ctx.fill();
+        a0 += ang;
+      });
+      a0 = -Math.PI / 2;
+      vals.forEach((v, i) => {
+        const ang = (v / total) * Math.PI * 2;
+        if (ang <= 0) return;
+        ctx.beginPath(); ctx.arc(cx, cy, R, a0, a0 + ang); ctx.arc(cx, cy, rIn, a0 + ang, a0, true); ctx.closePath();
+        ctx.fillStyle = cols[i]; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+        a0 += ang;
+      });
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#64748b'; ctx.font = 'bold 11px sans-serif'; ctx.fillText('NET PROFIT', cx, cy - 6);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 15px sans-serif'; ctx.fillText(fmt(trueNetProfit), cx, cy + 14);
     }
 
     function renderInvoiceCanvas(recOverride = null) {
@@ -2592,7 +2697,7 @@ button{cursor:pointer;}
       ctx.font = 'bold 20px sans-serif';
       ctx.fillText(docLabel, pad + 18, pad + 29);
       ctx.font = 'bold 12px sans-serif';
-      ctx.fillText('ORIGINAL  |  DUPLICATE', pad + cw - 175, pad + 27);
+      const cpTxt = document.getElementById('doc-copy-type')?.value || 'ORIGINAL | DUPLICATE'; ctx.fillText(cpTxt, pad + cw - Math.max(175, cpTxt.length * 7.5), pad + 27);
 
       // Seller Header Box
       const logoImg = document.getElementById('prev-biz-logo') || document.getElementById('app-logo');
@@ -2738,7 +2843,7 @@ button{cursor:pointer;}
       ctx.fillText(`For, ${state.profile.name}`, pad + 560, tcY + 28);
       const signImgEl = document.getElementById('prev-sign-img');
       if (state.profile.signImg && signImgEl && signImgEl.complete && signImgEl.naturalWidth > 0) {
-        try { ctx.drawImage(signImgEl, pad + 560, tcY + 38, 130, 54); } catch (e) {}
+        try { ctx.drawImage(signImgEl, pad + 560, tcY + 30, 124, 44); } catch (e) {}
       }
       ctx.fillStyle = '#64748b';
       ctx.font = '13px sans-serif';
@@ -2888,6 +2993,7 @@ button{cursor:pointer;}
       renderLedger();
       renderStockPage();
       renderCRMAndCatalog();
+      if (typeof renderSuppliers === "function") renderSuppliers();
       renderQuickDropdowns();
       if (!silent) showToast(`Saved ${id} & updated stock!`);
       return rec;
@@ -3227,7 +3333,7 @@ button{cursor:pointer;}
     document.getElementById('quick-catalog-select').addEventListener('change', (e) => {
       const p = state.catalog.find(x => String(x.id) === e.target.value);
       if (p) {
-        state.items.push({ id: Date.now(), name: p.name, qty: 1, rate: p.rate, cost: p.cost });
+        state.items.push({ id: Date.now(), name: p.name, qty: 1, rate: (document.getElementById('price-tier-select')?.value === 'wholesale' && p.wholesale) ? p.wholesale : p.rate, cost: p.cost });
         e.target.value = '';
         renderItemsEditor();
         updatePreview();
@@ -3430,7 +3536,7 @@ button{cursor:pointer;}
       const cost = Number(document.getElementById('cat-cost').value) || 0;
       const stock = Number(document.getElementById('cat-stock').value) || 0;
       if (!name) return;
-      const bc = (document.getElementById('cat-barcode')?.value || '').trim(); state.catalog.unshift({ id: Date.now(), name, rate, cost, stock, barcode: bc }); if(document.getElementById('cat-barcode')) document.getElementById('cat-barcode').value='';
+      const bc = (document.getElementById('cat-barcode')?.value || '').trim(); const ws = Number(document.getElementById('cat-wholesale')?.value) || Math.round(rate * 0.9); state.catalog.unshift({ id: Date.now(), name, rate, wholesale: ws, cost, stock, barcode: bc }); if(document.getElementById('cat-wholesale')) document.getElementById('cat-wholesale').value=''; if(document.getElementById('cat-barcode')) document.getElementById('cat-barcode').value='';
       document.getElementById('cat-stock').value = '';
       document.getElementById('cat-name').value = '';
       document.getElementById('cat-rate').value = '';
@@ -3468,6 +3574,8 @@ button{cursor:pointer;}
         exportedAt: new Date().toISOString(),
         profile: state.profile,
         clients: state.clients,
+        suppliers: state.suppliers,
+          suppliers: state.suppliers,
         catalog: state.catalog,
         ledger: state.ledger,
         currency: state.currency,
@@ -3480,6 +3588,7 @@ button{cursor:pointer;}
       if (!data || !Array.isArray(data.ledger)) throw new Error('Invalid backup data');
       if (data.profile) state.profile = { ...state.profile, ...data.profile };
       if (Array.isArray(data.clients)) state.clients = data.clients;
+      if (Array.isArray(data.suppliers)) state.suppliers = data.suppliers;
       if (Array.isArray(data.catalog)) state.catalog = data.catalog;
       state.ledger = data.ledger;
       if (data.currency) state.currency = data.currency;
@@ -4076,6 +4185,78 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
       } catch (e) {}
     })();
 
+    
+    // Suppliers (Payable Udhar) Khata
+    function renderSuppliers() {
+      const list = document.getElementById('sup-list');
+      const pill = document.getElementById('sup-total-due');
+      if (!list) return;
+      if (!Array.isArray(state.suppliers)) state.suppliers = [];
+      let totalDue = 0;
+      list.innerHTML = '';
+      state.suppliers.forEach(s => {
+        const d = Math.max(0, Number(s.due) || 0);
+        totalDue += d;
+        const row = document.createElement('div');
+        row.className = 'surface-sub p-2.5 rounded-xl bg-amber-50/50 border border-amber-200 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-xs font-bold break-words">${s.name}</p>
+            <p class="text-[11px] text-slate-600">${s.phone || 'No phone'} • <strong class="${d > 0 ? 'text-rose-600' : 'text-emerald-700'}">Payable: ${fmt(d)}</strong></p>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            ${d > 0 ? `<button data-pay-sup="${s.id}" class="text-[11px] font-bold bg-emerald-600 text-white px-2 py-1 rounded-lg">Paid</button>` : ''}
+            <button data-add-sup-due="${s.id}" class="text-[11px] font-bold bg-amber-600 text-white px-2 py-1 rounded-lg">+Due</button>
+            <button data-del-sup="${s.id}" class="text-[11px] text-rose-500 px-1.5 py-1">×</button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+      if (pill) pill.textContent = 'Payable: ' + fmt(totalDue);
+    }
+    document.getElementById('btn-add-sup')?.addEventListener('click', () => {
+      const name = document.getElementById('sup-name').value.trim();
+      const phone = document.getElementById('sup-phone').value.trim();
+      const due = Math.max(0, Number(document.getElementById('sup-due').value) || 0);
+      if (!name) { showToast('Enter Supplier Name!'); return; }
+      if (!Array.isArray(state.suppliers)) state.suppliers = [];
+      state.suppliers.unshift({ id: Date.now(), name, phone, due });
+      document.getElementById('sup-name').value = '';
+      document.getElementById('sup-phone').value = '';
+      document.getElementById('sup-due').value = '';
+      saveStorage(); renderSuppliers();
+      showToast('Supplier added!');
+    });
+    document.getElementById('sup-list')?.addEventListener('click', (e) => {
+      const payBtn = e.target.closest('[data-pay-sup]');
+      if (payBtn) {
+        const s = state.suppliers.find(x => String(x.id) === payBtn.dataset.paySup);
+        if (s) { s.due = 0; saveStorage(); renderSuppliers(); showToast('Marked payable cleared for ' + s.name); }
+      }
+      const addBtn = e.target.closest('[data-add-sup-due]');
+      if (addBtn) {
+        const s = state.suppliers.find(x => String(x.id) === addBtn.dataset.addSupDue);
+        if (s) { s.due = (Number(s.due) || 0) + 1000; saveStorage(); renderSuppliers(); showToast('Added +₹1,000 payable to ' + s.name); }
+      }
+      const delBtn = e.target.closest('[data-del-sup]');
+      if (delBtn) {
+        state.suppliers = state.suppliers.filter(x => String(x.id) !== delBtn.dataset.delSup);
+        saveStorage(); renderSuppliers();
+      }
+    });
+
+    // Retail / Wholesale Tier Switcher + Copy Type Listener
+    document.getElementById('price-tier-select')?.addEventListener('change', (e) => {
+      const tier = e.target.value;
+      state.items.forEach(it => {
+        const cat = state.catalog.find(c => c.name.trim().toLowerCase() === String(it.name).trim().toLowerCase());
+        if (cat) it.rate = (tier === 'wholesale' && cat.wholesale) ? cat.wholesale : cat.rate;
+      });
+      renderItemsEditor(); updatePreview();
+      showToast('Switched prices to ' + (tier === 'wholesale' ? 'Wholesale Rate' : 'Retail Rate'));
+    });
+    document.getElementById('doc-copy-type')?.addEventListener('change', updatePreview);
+
     // Secure App Reset Logic
     window.openResetModal = function() {
       const m = document.getElementById('reset-modal');
@@ -4097,6 +4278,7 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
         state.ledger = [];
         state.expenses = [];
         state.clients = [];
+        state.suppliers = [];
         state.catalog = [];
         state.docCounters = { quote: 1, proforma: 1, invoice: 1, pos: 1, challan: 1, credit: 1 };
         saveStorage();
@@ -4113,6 +4295,7 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
             profile: { ...blankBiz },
             ledger: [],
             clients: [],
+            suppliers: [],
             catalog: [],
             expenses: [],
             staff: [],
@@ -4162,7 +4345,7 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
       if (prod) {
         const existing = state.items.find(it => it.name.trim().toLowerCase() === prod.name.trim().toLowerCase());
         if (existing) { existing.qty = (Number(existing.qty) || 0) + 1; }
-        else { state.items.push({ id: Date.now(), name: prod.name, qty: 1, rate: prod.rate, cost: prod.cost, hsn: prod.hsn || '', uom: prod.uom || 'Nos.' }); }
+        else { state.items.push({ id: Date.now(), name: prod.name, qty: 1, rate: (document.getElementById('price-tier-select')?.value === 'wholesale' && prod.wholesale) ? prod.wholesale : prod.rate, cost: prod.cost, hsn: prod.hsn || '', uom: prod.uom || 'Nos.' }); }
         renderItemsEditor();
         updatePreview();
         showToast('Scanned & Added: ' + prod.name);
@@ -4552,6 +4735,7 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
     renderBizSwitcher();
     renderStaff();
     renderCRMAndCatalog();
+    if (typeof renderSuppliers === "function") renderSuppliers();
     safeIcons();
 
     window.handleAppBack = function handleAppBack() {
