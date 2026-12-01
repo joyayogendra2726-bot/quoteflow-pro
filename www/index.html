@@ -1570,10 +1570,12 @@ button{cursor:pointer;}
           <p class="text-slate-700">• <strong>Staff &amp; Expenses:</strong> સ્ટાફની <strong>+P / +H</strong> હાજરીથી ઓટો પગાર ગણો, અને <strong>Profit</strong> ટેબમાં દુકાન ખર્ચા ઉમેરી <strong>True Net Profit</strong> ચાર્ટ જુઓ.</p>
         </div>
 
-        <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Google Sheet Cloud Sync &amp; સ્માર્ટ Back</span>
-          <p class="text-slate-700">• <strong>Google Sheet Sync:</strong> <strong>Copy Apps Script Code</strong> Google Sheet ના <code>Extensions → Apps Script</code> માં પેસ્ટ કરી Web App (<code>Anyone</code>) Deploy કરો અને URL + Sync ID + PIN થી <strong>Backup / Restore</strong> કરો (<strong>.json</strong>, <strong>Recovery Key</strong> અને <strong>Secure Reset</strong> અને <strong>7-Day Backup Reminder</strong> પણ છે).</p>
-          <p class="text-slate-700">• <strong>સ્માર્ટ Back:</strong> એપમાં Back દબાવતા Quote ટેબ પર આવશો અને 2 વાર Back થી જ એપ બંધ થશે.</p>
+        <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1.5">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Sync, બેકઅપ, Recovery Key &amp; Secure Reset (Sync ટેબ)</span>
+          <p class="text-slate-700">• <strong>Google Sheet Cloud Sync (ઓનલાઇન બેકઅપ):</strong> ફોન ખોવાઈ જાય કે બદલાય ત્યારે તમારા જ Google Drive માં ડેટા સાચવવા માટે. <em>રીત:</em> (1) નવી Google Sheet માં <code>Extensions → Apps Script</code> ખોલી <strong>Copy Apps Script Code</strong> પેસ્ટ કરી Save કરો, <code>setupSheet</code> Run કરી Allow કરો. (2) <code>Deploy → New deployment → Web app</code> (Access: <code>Anyone</code>) થી મળેલી URL, તમારો Sync ID (મોબાઇલ/ઇમેઇલ) અને તમારો Secret PIN નાખી <strong>Backup Now</strong> દબાવો. નવા ફોનમાં એ જ URL + ID + PIN નાખી <strong>Restore Phone</strong> દબાવતા બધો ડેટા પાછો આવશે.</p>
+          <p class="text-slate-700">• <strong>File Vault (<code>Download .json</code> / <code>Restore File</code>):</strong> Google Sheet વગર આખા ડેટાની ઓફલાઇન ફાઇલ WhatsApp/Drive માં સાચવવા. નવા ફોનમાં <strong>Restore File</strong> થી એ ફાઇલ પસંદ કરતા બધો ડેટા પાછો આવશે.</p>
+          <p class="text-slate-700">• <strong>1-Tap Recovery Key:</strong> ફાઇલ વગર માત્ર એક ટેક્સ્ટ કોડથી ટ્રાન્સફર કરવા <strong>Generate &amp; Copy Key</strong> દબાવી કોડ સાચવો; નવા ફોનમાં પેસ્ટ કરી <strong>Restore from Key</strong> દબાવો.</p>
+          <p class="text-slate-700">• <strong>Secure Reset &amp; 7-Day Reminder:</strong> <strong>Reset App</strong> થી <em>Clear Trial/Demo Data Only</em> (પ્રોફાઇલ/લોગો સાચવીને) અથવા <em>Full Factory Reset</em> માટે <code>RESET</code> / <code>REST</code> ટાઇપ કરો. 7 દિવસથી બેકઅપ ન હોય તો રિમાઇન્ડર આવશે; 2 વાર Back થી એપ બંધ થશે.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
@@ -1622,9 +1624,12 @@ button{cursor:pointer;}
           <p class="text-slate-700">• Track client Udhar dues with <strong>Settle</strong>, share <strong>WhatsApp Store</strong> catalog, mark staff <strong>+P / +H</strong> wages, and log shop expenses in <strong>Profit</strong> for True Net Profit.</p>
         </div>
 
-        <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1">
-          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Google Sheet Cloud Sync &amp; Smart Back</span>
-          <p class="text-slate-700">• Paste <strong>Apps Script Code</strong> in Google Sheets (<code>Extensions → Apps Script</code>), deploy Web App (<code>Anyone</code>), and sync across phone &amp; PC. Includes <strong>.json</strong>, <strong>Recovery Key</strong>, <strong>Secure Reset</strong>, <strong>7-Day Backup Reminder</strong> &amp; double-tap Back protection.</p>
+        <div class="p-3 rounded-2xl bg-cyan-50 border-l-4 border-cyan-600 space-y-1.5">
+          <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-cyan-700 text-white">8. Sync, Backup Vault, Recovery Key &amp; Reset (Sync Tab)</span>
+          <p class="text-slate-700">• <strong>Google Sheet Cloud Sync:</strong> Keeps your entire shop data safely in your own Google Sheet. <em>How:</em> (1) Open a Google Sheet → <code>Extensions → Apps Script</code>, paste <strong>Copy Apps Script Code</strong>, Save, Run <code>setupSheet</code> &amp; Allow. (2) <code>Deploy → New deployment → Web app</code> (Access: <code>Anyone</code>), paste the URL + your Sync ID + your chosen Secret PIN, and tap <strong>Backup Now</strong>. On a new phone, enter the same URL + ID + PIN and tap <strong>Restore Phone</strong>.</p>
+          <p class="text-slate-700">• <strong>Offline File Vault (<code>Download .json</code> / <code>Restore File</code>):</strong> Save a full offline <code>.json</code> backup file to Google Drive/WhatsApp and restore it on any phone via <strong>Restore File</strong>.</p>
+          <p class="text-slate-700">• <strong>1-Tap Recovery Key:</strong> Tap <strong>Generate &amp; Copy Key</strong> to copy a single text backup code; paste it in a new phone and tap <strong>Restore from Key</strong>.</p>
+          <p class="text-slate-700">• <strong>Secure Reset &amp; 7-Day Reminder:</strong> Tap <strong>Reset App</strong> and type <code>RESET</code> / <code>REST</code> for <em>Clear Trial/Demo Only</em> (keeps Logo/Profile) or <em>Full Factory Reset</em>. Weekly reminder alerts after 7 days without backup; double-tap Back on Quote to exit.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-slate-100 border-l-4 border-slate-800 space-y-1">
