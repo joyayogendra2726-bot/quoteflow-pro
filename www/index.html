@@ -2851,7 +2851,13 @@ button{cursor:pointer;}
       saveStorage();
       updatePreview();
       renderLedger();
-  
+      renderStockPage();
+      renderCRMAndCatalog();
+      renderQuickDropdowns();
+      if (!silent) showToast(`Saved ${id} & updated stock!`);
+      return rec;
+    }
+
     // Dedicated Stock Page + Auto PDF Reader
     let parsedPdfItems = [];
 
@@ -3058,13 +3064,6 @@ button{cursor:pointer;}
       showToast(`Imported ${cnt} items to Stock!`);
     });
 
-    renderStockPage();
-    renderCRMAndCatalog();
-      renderQuickDropdowns();
-      if (!silent) showToast(`Saved ${id} & updated stock!`);
-      return rec;
-    }
-
     async function shareColoredPdf(openWhatsAppFallback = false, recOverride = null) {
       let targetRec = recOverride;
       if (!targetRec && openWhatsAppFallback) {
@@ -3206,7 +3205,13 @@ button{cursor:pointer;}
       const field = e.target.dataset.field;
       const item = state.items.find(i => i.id === id);
       if (item && field) {
-        item[field] = field === 'name' ? e.target.value : Number(e.target.value);
+        if (field === 'name' || field === 'hsn' || field === 'uom') {
+          item[field] = e.target.value;
+        } else if (field === 'gstPct') {
+          item[field] = String(e.target.value).trim() === '' ? '' : Number(e.target.value);
+        } else {
+          item[field] = Number(e.target.value);
+        }
         updatePreview();
       }
     });
@@ -4433,17 +4438,13 @@ function doGet(e){var s=SpreadsheetApp.getActiveSpreadsheet().getActiveSheet().g
     }
 
     try {
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-        window.Capacitor.Plugins.App.addListener('backButton', window.handleAppBack);
-      }
-    } catch (e) {}
-
-    try {
-      history.pushState({ qf: 1 }, '');
-      window.addEventListener('popstate', () => {
+      if (!window.Capacitor) {
         history.pushState({ qf: 1 }, '');
-        window.handleAppBack();
-      });
+        window.addEventListener('popstate', () => {
+          history.pushState({ qf: 1 }, '');
+          window.handleAppBack();
+        });
+      }
     } catch (e) {}
   </script>
 </body>
