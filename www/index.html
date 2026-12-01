@@ -4097,12 +4097,18 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
         return;
       }
       try {
-        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+        barcodeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
         const vid = document.getElementById('barcode-video');
         vid.srcObject = barcodeStream;
+        try {
+          const tr = barcodeStream.getVideoTracks()[0];
+          if (tr && tr.applyConstraints) tr.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+        } catch (ce) {}
         if ('BarcodeDetector' in window) {
-          if (st) st.textContent = 'Point camera at Barcode / QR (or use USB Gun below)';
-          const det = new window.BarcodeDetector({ formats: ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','qr_code'] });
+          if (st) st.textContent = 'Point camera at Barcode / QR / DataMatrix (or use USB Gun)';
+          let fmts = ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','code_93','itf','codabar','qr_code','data_matrix','aztec','pdf417'];
+          try { if (window.BarcodeDetector.getSupportedFormats) fmts = await window.BarcodeDetector.getSupportedFormats(); } catch (fe) {}
+          const det = new window.BarcodeDetector({ formats: fmts });
           barcodeTimer = setInterval(async () => {
             try {
               if (vid.readyState >= 2) {
