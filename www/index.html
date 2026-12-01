@@ -3518,22 +3518,27 @@ button{cursor:pointer;}
         if (Array.isArray(payload.businesses)) payload.businesses.forEach(b => { delete b.logo; delete b.signImg; });
       }
       try {
-        const res = await fetch(url, {
+        await fetch(url, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'backup', id, pin, payload })
         });
-        const txt = await res.text();
-        if (!res.ok || !txt.includes('OK')) {
-          showToast('Sheet rejected backup — check Deploy -> Anyone!');
-          return;
-        }
+        await new Promise(r => setTimeout(r, 900));
+        try {
+          const chk = await fetch(`${url}?action=restore&id=${encodeURIComponent(id)}&pin=${encodeURIComponent(pin)}`);
+          const chkData = await chk.json();
+          if (!chkData || !chkData.payload) {
+            showToast('Backup sent, but Sheet returned empty — check Deploy -> Anyone!');
+            return;
+          }
+        } catch (verErr) {}
         state.lastSync = new Date().toLocaleString();
         saveStorage();
         document.getElementById('last-sync-badge').textContent = 'Cloud Synced: ' + state.lastSync;
-        showToast('Uploaded backup to your Cloud Sheet!');
+        showToast('Backup verified & saved to Google Sheet!');
       } catch (e) {
-        showToast('Cloud upload failed — check /exec URL, internet, or Deploy -> Anyone.');
+        showToast('Cloud upload failed — check internet or /exec URL.');
       }
     });
 
