@@ -1538,27 +1538,32 @@ button{cursor:pointer;}
         </button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <div class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 space-y-1.5">
           <span class="text-[10px] font-bold uppercase text-emerald-700">Pro Plan • Launch Offer</span>
           <p class="text-base font-extrabold text-slate-900">₹699<span class="text-[11px] font-normal text-slate-500">/yr</span> <span class="text-[10px] line-through text-slate-400 font-normal">₹999</span></p>
-          <p class="text-[10px] text-slate-500">Global: $9.99/mo</p>
-          <ul class="text-[10px] text-slate-700 space-y-1 pt-1">
-            <li>• Unlimited Bills &amp; PDFs</li>
-            <li>• All 7 Color Themes</li>
-            <li>• Stock &amp; CA CSV Export</li>
-            <li>• Cloud Sync &amp; Restore</li>
+          <p class="text-[10px] text-slate-500">Global: $9.99/mo • 1 Business (Mobile)</p>
+          <ul class="text-[10px] text-slate-700 space-y-1 pt-1 leading-snug">
+            <li>• Unlimited 7 Doc Types (Quote, Invoice, POS, Challan, CN, PO)</li>
+            <li>• Custom Logo, Sign/Stamp &amp; Auto UPI QR</li>
+            <li>• A4 Print, 80mm Thermal POS &amp; Colored PDF</li>
+            <li>• Camera &amp; USB Barcode / DataMatrix Scan</li>
+            <li>• Stock PDF Reader, GSTR-1 &amp; CA/Tally CSV</li>
+            <li>• Google Sheet Auto-Backup &amp; 3D Profit Chart</li>
           </ul>
         </div>
         <div class="p-3 rounded-xl border-2 border-indigo-500 bg-indigo-50/70 space-y-1.5">
-          <span class="text-[10px] font-bold uppercase text-indigo-700">Pro Max</span>
-          <p class="text-base font-extrabold text-slate-900">₹1,999<span class="text-[11px] font-normal text-slate-500">/yr</span></p>
-          <p class="text-[10px] text-slate-500">Global: $19.99/mo</p>
-          <ul class="text-[10px] text-slate-700 space-y-1 pt-1">
-            <li>• Everything in Pro</li>
-            <li>• Multi-Business (2+)</li>
-            <li>• Staff &amp; Attendance</li>
-            <li>• WhatsApp Store Link</li>
+          <span class="text-[10px] font-bold uppercase text-indigo-700">Pro Max • Business + PC</span>
+          <p class="text-base font-extrabold text-slate-900">₹1,999<span class="text-[11px] font-normal text-slate-500">/yr</span> <span class="text-[10px] line-through text-slate-400 font-normal">₹3,999</span></p>
+          <p class="text-[10px] text-slate-500">Global: $19.99/mo • Mobile + Shop PC</p>
+          <ul class="text-[10px] text-slate-700 space-y-1 pt-1 leading-snug">
+            <li>• <b>Everything in Pro Plan included</b></li>
+            <li>• <b>Shop PC / Laptop Unlock</b> (<code>QFMAX-...</code> Key)</li>
+            <li>• Multi-Business (2+ Separate Companies)</li>
+            <li>• Staff Attendance &amp; Auto Salary Register</li>
+            <li>• Suppliers (Payable) &amp; Party Statement</li>
+            <li>• Wholesale/Retail Tier &amp; Part-Pay Receipts</li>
+            <li>• WhatsApp Digital Store Catalog Link</li>
           </ul>
         </div>
       </div>
@@ -3425,9 +3430,24 @@ button{cursor:pointer;}
       showToast('Listening... speak your quote');
     });
 
+    function resetBuilderForm() {
+      ['client-name','client-phone','client-address','client-attn','doc-subject','doc-transporter','doc-vehicle','doc-eway','smart-input','quick-client-select'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['doc-discount','doc-shipping','doc-advance'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = 0;
+      });
+      state.items = [{ id: Date.now(), name: '', qty: 1, rate: 0, cost: 0 }];
+      initDates();
+      renderItemsEditor();
+      updatePreview();
+    }
     document.getElementById('btn-save-doc').addEventListener('click', () => {
-      lastSavedDocNum = null;
+      lastSavedDocCode = null;
       saveCurrentDocAndDeductStock(false);
+      resetBuilderForm();
     });
 
     document.getElementById('btn-download-png').addEventListener('click', downloadPngReceipt);
