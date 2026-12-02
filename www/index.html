@@ -447,17 +447,32 @@ button{cursor:pointer;}
     body.dark-ui .mob-nav { background-color: #111827; border-color: #1f2937; }
     @page { size: A4 portrait; margin: 10mm; }
     @media print {
-      html, body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
-      body * { visibility: hidden; }
-      #printable-doc, #printable-doc * { visibility: visible; }
-      #printable-doc {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 188mm !important;
+      html, body, main, #tab-builder, #tab-builder > div, #tab-builder > div > div:last-child {
+        display: block !important;
+        width: 100% !important;
         max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+      }
+      #app-header, nav, #hero-parser-card, #backup-reminder-bar,
+      #tab-builder > div > div:first-child,
+      #tab-builder > div > div:last-child > div:first-child,
+      .mob-nav, #toast, #btn-upi-pay {
+        display: none !important;
+      }
+      #printable-doc {
+        position: static !important;
+        width: 100% !important;
+        max-width: 190mm !important;
+        margin: 0 auto !important;
         box-sizing: border-box !important;
         overflow: visible !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
         box-shadow: none !important;
         border: 1.5px solid #1e293b !important;
         border-radius: 0 !important;
@@ -466,7 +481,6 @@ button{cursor:pointer;}
       }
       #printable-doc table { width: 100% !important; }
       #printable-doc th, #printable-doc td { padding: 5px 4px !important; font-size: 9.5pt !important; word-break: break-word !important; }
-      #btn-upi-pay { display: none !important; }
     }
   </style>
 </head>
