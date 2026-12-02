@@ -3432,7 +3432,20 @@ button{cursor:pointer;}
 
     document.getElementById('btn-download-png').addEventListener('click', downloadPngReceipt);
     document.getElementById('btn-print-pdf').addEventListener('click', () => shareColoredPdf(false));
-    document.getElementById('btn-native-print').addEventListener('click', () => window.print());
+    document.getElementById('btn-native-print').addEventListener('click', async () => {
+      const canvas = renderInvoiceCanvas();
+      const dataUrl = canvas.toDataURL('image/png');
+      const isCap = !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Share);
+      if (isCap) {
+        const pdfBlob = buildColoredPdfBlob(canvas);
+        await shareOrDownloadFile(pdfBlob, `${getDocCode(state.docType)}-A4.pdf`, 'A4 Invoice Print', 'Open in Print / PDF Viewer');
+        return;
+      }
+      const w = window.open('', '_blank', 'width=840,height=1000');
+      if (!w) { window.print(); return; }
+      w.document.write(`<!DOCTYPE html><html><head><title>${getDocCode(state.docType)}</title><style>@page{size:A4 portrait;margin:8mm;}html,body{margin:0;padding:0;background:#fff;text-align:center;}img{width:100%;max-width:190mm;max-height:275mm;object-fit:contain;display:block;margin:0 auto;}</style></head><body><img src="${dataUrl}" onload="setTimeout(()=>{window.focus();window.print();},120)"/></body></html>`);
+      w.document.close();
+    });
 
     document.getElementById('btn-whatsapp').addEventListener('click', () => shareColoredPdf(true));
 
