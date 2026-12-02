@@ -868,6 +868,7 @@ button{cursor:pointer;}
               </select>
             </div>
             <div class="flex items-center gap-1.5">
+              <button id="btn-view-pdf" type="button" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">View PDF</button>
               <button id="btn-native-print" class="text-xs font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-300 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">A4 Print</button>
               <button id="btn-thermal-print" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">80mm POS</button>
               <button id="btn-print-pdf" class="text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 px-2.5 py-1.5 rounded-lg flex items-center gap-1 shadow-sm shrink-0">
@@ -1622,7 +1623,7 @@ button{cursor:pointer;}
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">4. GST, Transport/E-Way, UPI QR &amp; PDF</span>
           <p class="text-slate-700">• <strong>Transport &amp; E-Way Bill:</strong> B2B/ટ્રાન્સપોર્ટ બિલ માટે <strong>Transporter</strong>, <b>Vehicle No.</b> અને <strong>E-Way Bill No.</strong> ઉમેરો.</p>
-          <p class="text-slate-700">• <strong>ઓટો Scannable UPI QR:</strong> બિલ પર Balance Due રકમ સાથેનો UPI QR Code ઓટો પ્રિન્ટ થાય છે. <strong>A4 Print</strong>, <strong>80mm POS</strong>, <strong>Save Color PDF</strong> કે <strong>WhatsApp</strong> થી બોક્સ્ડ ટેબલવાળી કલર PDF મોકલો.</p>
+          <p class="text-slate-700">• <strong>ઓટો Scannable UPI QR:</strong> બિલ પર Balance Due રકમ સાથેનો UPI QR Code ઓટો પ્રિન્ટ થાય છે. <strong>View PDF</strong> (1-ક્લિક જુઓ &amp; ડાઉનલોડ + ટ્રેકિંગ), <strong>A4 Print</strong>, <strong>80mm POS</strong>, <strong>Save Color PDF</strong> કે <strong>WhatsApp</strong> થી બોક્સ્ડ ટેબલવાળી કલર PDF મોકલો.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-violet-50 border-l-4 border-violet-600 space-y-1">
@@ -1679,7 +1680,7 @@ button{cursor:pointer;}
         <div class="p-3 rounded-2xl bg-amber-50 border-l-4 border-amber-500 space-y-1">
           <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">4. GST, Transport/E-Way, UPI QR &amp; PDF</span>
           <p class="text-slate-700">• Add optional <strong>Transporter</strong>, <strong>Vehicle No.</strong> &amp; <strong>E-Way Bill No.</strong> for B2B dispatch.</p>
-          <p class="text-slate-700">• Auto-generated <strong>Scannable UPI QR Code</strong> prints on INR bills for the exact Balance Due. Tap <strong>A4 Print</strong>, <strong>80mm POS</strong>, <strong>Save Color PDF</strong>, or <strong>WhatsApp</strong>.</p>
+          <p class="text-slate-700">• Auto-generated <strong>Scannable UPI QR Code</strong> prints on INR bills for the exact Balance Due. Tap <strong>View PDF</strong> (1-ક્લિક જુઓ &amp; ડાઉનલોડ + ટ્રેકિંગ), <strong>A4 Print</strong>, <strong>80mm POS</strong>, <strong>Save Color PDF</strong>, or <strong>WhatsApp</strong>.</p>
         </div>
 
         <div class="p-3 rounded-2xl bg-violet-50 border-l-4 border-violet-600 space-y-1">
@@ -1798,6 +1799,29 @@ button{cursor:pointer;}
       <div class="grid grid-cols-2 gap-2 pt-1">
         <button id="btn-pp-save" type="button" class="bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Save Payment</button>
         <button id="btn-pp-wa" type="button" class="bg-emerald-600 text-white text-xs font-bold py-2.5 rounded-xl">Save &amp; WA Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-Click PDF Viewer & Direct Download Modal (Mobile + PC + Tracking) -->
+  <div id="pdf-viewer-modal" style="display:none;z-index:999;position:fixed;inset:0;background:rgba(2,6,23,0.86);align-items:center;justify-content:center;padding:12px;">
+    <div class="surface-card bg-white text-slate-900 rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <h3 id="pdf-viewer-title" class="text-sm font-extrabold truncate">PDF Preview</h3>
+          <p id="pdf-viewer-sub" class="text-[10px] text-slate-300 truncate">Inspect before downloading or sharing</p>
+        </div>
+        <button id="btn-close-pdf-viewer" type="button" onclick="document.getElementById('pdf-viewer-modal').style.display='none'" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Close</button>
+      </div>
+      <div class="p-3 bg-slate-100 overflow-y-auto flex-1 flex justify-center">
+        <img id="pdf-viewer-img" src="" alt="PDF Preview" class="w-full max-w-[540px] h-auto rounded-lg shadow-md border border-slate-300 bg-white" />
+      </div>
+      <div class="p-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span id="pdf-track-status" class="text-[11px] font-semibold text-slate-500">Ready to download</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-pdf-download-one" type="button" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm">1-Click Download PDF</button>
+          <button id="btn-pdf-share-one" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-sm">Share / WhatsApp</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2467,6 +2491,7 @@ button{cursor:pointer;}
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-mono text-xs font-bold">${rec.id}</span>
               <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${badgeClass}">${rec.status}</span>
+              ${rec.pdfSavedAt ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-sky-100 text-sky-700">PDF Saved</span>` : ''}
             </div>
             <p class="text-sm font-bold mt-1 break-words">${rec.client}</p>
             <p class="text-[11px] text-slate-500">Issued: ${rec.date} • Due: ${rec.due}</p>
@@ -2483,6 +2508,7 @@ button{cursor:pointer;}
             ${rec.status === 'quote' ? `<button data-convert="${rec.id}" class="bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">To Invoice</button>` : ''}
             ${rec.status !== 'paid' ? `<button data-part-pay="${rec.id}" class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">+ Part Pay</button>` : ''}
             ${rec.status !== 'paid' ? `<button data-mark-paid="${rec.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg">Mark Paid</button>` : ''}
+            <button data-view-pdf="${rec.id}" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">View</button>
             <button data-send-pdf="${rec.id}" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">PDF</button>
             <button data-del-bill="${rec.id}" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold px-2 py-1.5 rounded-lg">Del</button>
             <button data-chase="${rec.id}" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1">
@@ -4311,6 +4337,66 @@ function doGet(e){if(!e||!e.parameter||!e.parameter.id)return ContentService.cre
       showToast('Switched prices to ' + (tier === 'wholesale' ? 'Wholesale Rate' : 'Retail Rate'));
     });
     document.getElementById('doc-copy-type')?.addEventListener('change', updatePreview);
+
+    
+    // 1-Click PDF Viewer + Direct Download (Mobile & PC) + Tracking
+    let activeViewerCanvas = null, activeViewerCode = '', activeViewerRec = null;
+    function openPdfViewer(recOverride = null) {
+      const canvas = renderInvoiceCanvas(recOverride);
+      const code = recOverride ? recOverride.id : getDocCode(state.docType);
+      activeViewerCanvas = canvas;
+      activeViewerCode = code;
+      activeViewerRec = recOverride;
+      document.getElementById('pdf-viewer-title').textContent = `PDF View — #${code}`;
+      document.getElementById('pdf-viewer-sub').textContent = recOverride ? `${recOverride.client} • ${fmt(recOverride.total, recOverride.currency)}` : `${document.getElementById('client-name').value || 'Client'} • Live Document`;
+      document.getElementById('pdf-viewer-img').src = canvas.toDataURL('image/png');
+      const stEl = document.getElementById('pdf-track-status');
+      if (stEl) stEl.textContent = (recOverride && recOverride.pdfSavedAt) ? `Downloaded: ${recOverride.pdfSavedAt}` : 'Ready to download';
+      document.getElementById('pdf-viewer-modal').style.display = 'flex';
+    }
+    async function directDownloadPdf(canvas, code, recObj) {
+      const filename = `QuoteFlow-${code}.pdf`;
+      const pdfBlob = buildColoredPdfBlob(canvas);
+      const savedTime = new Date().toLocaleString();
+      if (recObj) { recObj.pdfSavedAt = savedTime; saveStorage(); renderLedger(); }
+      const stEl = document.getElementById('pdf-track-status');
+      if (stEl) stEl.textContent = `Downloaded: ${savedTime}`;
+      try {
+        const Cap = window.Capacitor;
+        if (Cap && Cap.Plugins && Cap.Plugins.Filesystem) {
+          const b64 = await blobToBase64(pdfBlob);
+          try {
+            await Cap.Plugins.Filesystem.writeFile({ path: filename, data: b64, directory: 'DOCUMENTS' });
+            showToast(`Saved ${filename} to Documents!`);
+            return;
+          } catch (docErr) {
+            await shareOrDownloadFile(pdfBlob, filename, `QuoteFlow ${code}`, `Invoice #${code}`);
+            return;
+          }
+        }
+      } catch (e) {}
+      const url = URL.createObjectURL(pdfBlob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(`Downloaded ${filename}!`);
+    }
+    document.getElementById('btn-view-pdf')?.addEventListener('click', () => openPdfViewer(null));
+    document.getElementById('btn-pdf-download-one')?.addEventListener('click', () => {
+      if (activeViewerCanvas) directDownloadPdf(activeViewerCanvas, activeViewerCode, activeViewerRec);
+    });
+    document.getElementById('btn-pdf-share-one')?.addEventListener('click', async () => {
+      if (!activeViewerCanvas) return;
+      const pdfBlob = buildColoredPdfBlob(activeViewerCanvas);
+      await shareOrDownloadFile(pdfBlob, `QuoteFlow-${activeViewerCode}.pdf`, `QuoteFlow ${activeViewerCode}`, `Invoice #${activeViewerCode}`);
+    });
+    document.getElementById('ledger-list').addEventListener('click', (e) => {
+      const vBtn = e.target.closest('[data-view-pdf]');
+      if (!vBtn) return;
+      const rec = state.ledger.find(r => r.id === vBtn.dataset.viewPdf);
+      if (rec) openPdfViewer(rec);
+    });
 
     // Secure App Reset Logic
     window.openResetModal = function() {
